@@ -12,7 +12,7 @@ Système de gestion commerciale (vente et après-vente) de **Ventauto**, distrib
 | Feuille de route (phases P1 → P10) | [docs/PHASES.md](docs/PHASES.md) |
 | Étape 1 — étude préalable | [docs/etape1/](docs/etape1/README.md) |
 | Décisions d'architecture | [docs/adr/](docs/adr/) |
-| Rapport Word | construit par la CI (artefact `rapport-etape1`) ou `make report` |
+| Rapport (PDF, DOCX) | [Releases](https://github.com/titiabdelghafour8-lab/ventauto/releases) — publié par la CI sur chaque tag `etape1-v*` ; localement `make report` |
 | Guide des diagrammes | [docs/guide-diagrammes.md](docs/guide-diagrammes.md) |
 | Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |
 

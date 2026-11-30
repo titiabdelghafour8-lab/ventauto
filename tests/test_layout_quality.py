@@ -154,6 +154,8 @@ def test_pinned_flows(make_study: Callable[..., Path], flux_data: dict[str, Any]
     flux_data["layout"] = {"positions": {"CLIENT": [2, 8], "VENTE": [0, 0], "CHEF": [6, 0], "LOIN": [9, 9]}}
     dot = flows_to_dot(load_study(make_study(flux=flux_data, mcd=None)).flows["vue"])
     assert '"domaine" [shape=box' in dot
+    assert '"externes" [shape=box' in dot
+    assert "labelloc=b" in dot  # the external frame's title stays clear of incoming flows
     assert '"X:VENTE" -> "X:CLIENT" [label="2, 3", tailport=se]' in dot
     assert '"X:CLIENT" -> "X:VENTE" [label="1", headport=sw]' in dot
     assert '"X:VENTE" -> "X:CHEF" [label="4", tailport=s, headport=s]' in dot
@@ -172,6 +174,7 @@ def test_pinned_flows_horizontal_external_and_missing_positions(
     partial = flows_to_dot(load_study(make_study(flux=flux_data, mcd=None)).flows["vue"])
     assert "->" not in partial
     assert '"domaine"' not in partial
+    assert '"externes" [shape=box' in partial  # CLIENT still framed
 
 
 # --- geometry and metrics ------------------------------------------------------------------

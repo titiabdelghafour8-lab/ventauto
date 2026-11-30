@@ -37,14 +37,14 @@ flows:
   - {num: 19, from: VENTE, to: DIRECTION, label: Statistiques des commandes (tableaux de bord), document: doc. 3, frequency: hebdomadaire et mensuel}
 
 # Plan : le vendeur à gauche, le service vente à droite, le chef au centre ; les acteurs externes
-# hors du cadre, en face de ceux avec qui ils échangent.
+# dans leur propre cadre, sous les acteurs avec qui ils échangent.
 layout:
   scale: 0.55
   positions:
-    DIRECTION: [10, -0.5]
-    CHEF: [4.5, 0.5]
+    COMPTA: [0, 0]
+    CHEF: [5, 0]
+    DIRECTION: [10, 0]
     VENDEUR: [0, 5]
     VENTE: [10, 5]
-    COMPTA: [-2, 0.5]
-    CONSTRUCTEUR: [17.5, 5]
-    CLIENT: [5, 10.8]
+    CLIENT: [2.5, 11]
+    CONSTRUCTEUR: [10, 11]

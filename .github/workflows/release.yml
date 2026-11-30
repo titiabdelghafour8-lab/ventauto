@@ -1,0 +1,48 @@
+name: Release
+
+# Publie le rapport (DOCX et PDF) construit depuis les sources, sur chaque tag `etape1-v*`.
+# Un tag contenant un suffixe (ex. etape1-v0.2) est publié en pré-version ; etape1-v1.0 est la remise.
+on:
+  push:
+    tags: ["etape1-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    name: Rapport de l'Étape 1
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Graphviz, Pandoc, LibreOffice et polices
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q graphviz fonts-liberation fonts-crosextra-carlito libreoffice-writer-nogui
+          wget -q https://github.com/jgm/pandoc/releases/download/3.6.4/pandoc-3.6.4-1-amd64.deb
+          sudo dpkg -i pandoc-3.6.4-1-amd64.deb
+      - run: python -m pip install -e .
+      - name: Contrôles du modèle et des diagrammes
+        run: |
+          python -m merise check model --strict
+          python -m merise build model docs/generated --check --strict
+          python -m merise quality docs/generated docs/sources
+      - name: Rapport DOCX
+        run: python -m report build report/etape1.yaml
+      - name: Rapport PDF
+        run: soffice --headless --convert-to pdf --outdir build/rapport build/rapport/Ventauto-Etape1.docx
+      - name: Publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          prerelease=""
+          if [[ "$TAG" != "etape1-v1.0" ]]; then prerelease="--prerelease"; fi
+          cp build/rapport/Ventauto-Etape1.docx "Ventauto-Etape1-$TAG.docx"
+          cp build/rapport/Ventauto-Etape1.pdf "Ventauto-Etape1-$TAG.pdf"
+          gh release create "$TAG" "Ventauto-Etape1-$TAG.pdf" "Ventauto-Etape1-$TAG.docx" \
+            --title "Étape 1 — rapport ($TAG)" --notes-file docs/releases/$TAG.md $prerelease

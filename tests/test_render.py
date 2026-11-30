@@ -120,10 +120,15 @@ def test_mcd_view_dot(make_study: Callable[..., Path], mcd_data: dict[str, Any],
     from merise.model import McdView
 
     mcd = _study(make_study, mcd_data, flux_data).mcds["vue"]
-    dot = mcd_to_dot(mcd, McdView("ventes", "ventes", ("COMMANDE", "LIGNE")))
+    dot = mcd_to_dot(mcd, McdView("ventes", "ventes", ("COMMANDE", "LIGNE"), context=("CLIENT",)))
     assert 'label="MCD test — ventes"' in dot
     assert '"E:COMMANDE" [shape=plaintext' in dot
-    assert '"E:CLIENT" [shape=box, style=dashed' in dot  # reached through PASSER, shown as context
+    assert '"E:CLIENT" [shape=box, style=dashed' in dot  # declared context, linked through PASSER
+    assert "A:SUIVRE" in dot
+    assert "A:PASSER" in dot
+    bare = mcd_to_dot(mcd, McdView("ventes", "ventes", ("COMMANDE", "LIGNE")))
+    assert "E:CLIENT" not in bare
+    assert "A:PASSER" not in bare
     assert "E:VIP" not in dot  # unrelated to the view
     assert "S:CLIENT" not in dot  # specialisation of an entity outside the view
     assert "C:CI1" not in dot  # constraints belong to the whole MCD

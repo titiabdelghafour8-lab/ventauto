@@ -50,10 +50,15 @@ def mcd_to_dot(mcd: Mcd, view: McdView | None = None) -> str:
     """Whole MCD, or one view: its entities plus, greyed, the entities its associations reach.
 
     Inter-association constraints are drawn on the whole MCD only, where all their associations appear.
+    With a layout in the model, the author's placement is used instead (see ``render_layout``).
     """
+    if mcd.layout is not None:
+        from .render_layout import pinned_mcd_to_dot
+
+        return pinned_mcd_to_dot(mcd, mcd.layout, view)
     shown = set(view.entities) if view else {e.code for e in mcd.entities}
-    associations = [a for a in mcd.associations if any(r.entity in shown for r in a.roles)]
-    reached = {r.entity for a in associations for r in a.roles} - shown
+    associations = view.scope(mcd)[1] if view else list(mcd.associations)
+    reached = set(view.context) if view else set()
     title = f"{mcd.name} — {view.label}" if view else mcd.name
 
     lines = [
@@ -108,6 +113,10 @@ def mcd_to_dot(mcd: Mcd, view: McdView | None = None) -> str:
 
 
 def flows_to_dot(d: FlowDiagram) -> str:
+    if d.layout is not None:
+        from .render_layout import pinned_flows_to_dot
+
+        return pinned_flows_to_dot(d, d.layout)
     lines = [
         f"// {d.name} — généré par merise, ne pas modifier à la main",
         "digraph FLUX {",

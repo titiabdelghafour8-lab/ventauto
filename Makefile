@@ -3,9 +3,9 @@ MODEL := model
 GEN := docs/generated
 SRC := docs/sources
 
-.PHONY: check lint type test model images docs render report
+.PHONY: check lint type test model images quality docs render report
 
-check: lint type test model images
+check: lint type test model images quality
 
 lint:
 	$(PY) -m ruff check tools tests
@@ -23,6 +23,9 @@ model:
 
 docs:
 	$(PY) -m merise build $(MODEL) $(GEN)
+
+quality:
+	$(PY) -m merise quality $(GEN) $(SRC) --details
 
 images:
 	$(PY) -m merise render $(GEN) $(SRC) -o docs/diagrams --check

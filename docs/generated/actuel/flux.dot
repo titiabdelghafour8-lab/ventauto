@@ -1,35 +1,27 @@
-// Diagramme des flux — situation actuelle — généré par merise, ne pas modifier à la main
+// Diagramme des flux — situation actuelle — généré par merise (plan fixé par l'auteur), ne pas modifier à la main
 digraph FLUX {
-  rankdir=LR; nodesep=0.6; ranksep=1.4; splines=true;
-  graph [fontname="Helvetica", label="Diagramme des flux — situation actuelle", labelloc=t, fontsize=18, pad=0.4];
-  node [fontname="Helvetica", fontsize=11, shape=ellipse];
-  edge [fontname="Helvetica", fontsize=10];
-  subgraph cluster_domain {
-    label="Gestion commerciale Ventauto (vente et après-vente)"; style=rounded; color="#335c99"; penwidth=2;
-    "X:VENDEUR" [label="Vendeur"];
-    "X:CHEF" [label="Chef de territoire (service marketing)"];
-    "X:VENTE" [label="Service vente"];
-    "X:COMPTA" [label="Comptabilité"];
-    "X:DIRECTION" [label="Direction"];
-  }
-  "X:CLIENT" [label="Client-prospect", style="filled,dashed", fillcolor="#eeeeee"];
-  "X:CONSTRUCTEUR" [label="Constructeur", style="filled,dashed", fillcolor="#eeeeee"];
-  "X:CHEF" -> "X:VENDEUR" [label="1", tooltip="Liste des clients à prospecter"];
-  "X:VENDEUR" -> "X:CLIENT" [label="2", tooltip="Prise de rendez-vous ou visite"];
-  "X:CLIENT" -> "X:VENDEUR" [label="3", tooltip="Réponse à la visite (commande, essai, rendez-vous, documentation, refus)"];
-  "X:VENDEUR" -> "X:CLIENT" [label="4", tooltip="Bon de commande signé (exemplaire 1)"];
-  "X:VENDEUR" -> "X:CHEF" [label="5", tooltip="Rapport de visite (exemplaire 2)"];
-  "X:VENDEUR" -> "X:CHEF" [label="6", tooltip="Bon de commande (exemplaire 3)"];
-  "X:CHEF" -> "X:VENTE" [label="7", tooltip="Commandes vérifiées"];
-  "X:VENTE" -> "X:CONSTRUCTEUR" [label="8", tooltip="Relevé de commandes"];
-  "X:CONSTRUCTEUR" -> "X:VENTE" [label="9", tooltip="Avis d'expédition des véhicules"];
-  "X:VENTE" -> "X:CLIENT" [label="10", tooltip="Avis de livraison et facture"];
-  "X:VENDEUR" -> "X:CHEF" [label="11", tooltip="Notes de frais accompagnées des rapports de visite"];
-  "X:CHEF" -> "X:COMPTA" [label="12", tooltip="Notes de frais vérifiées et bons de commande"];
-  "X:COMPTA" -> "X:VENDEUR" [label="13", tooltip="Bulletin de paie, commissions et remboursement des frais"];
-  "X:CHEF" -> "X:VENDEUR" [label="14", tooltip="Liste des clients d'après-vente à visiter"];
-  "X:VENDEUR" -> "X:CLIENT" [label="15", tooltip="Visite après-vente"];
-  "X:VENDEUR" -> "X:CHEF" [label="16", tooltip="Rapport de visite après-vente"];
-  "X:CHEF" -> "X:DIRECTION" [label="17", tooltip="État mensuel de suivi après-vente"];
-  "X:VENTE" -> "X:DIRECTION" [label="18", tooltip="État des commandes par période"];
+  layout=neato; splines=false; overlap=true; outputorder=edgesfirst;
+  graph [fontname="Helvetica", label="Diagramme des flux — situation actuelle", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, shape=ellipse, style=filled, fillcolor=white];
+  edge [fontname="Helvetica", fontsize=11, fontcolor="#335c99"];
+  "domaine" [shape=box, style="rounded", color="#335c99", penwidth=2, label="Gestion commerciale Ventauto (vente et après-vente)", labelloc=t, fontsize=13, width=8.360, height=5.115, pos="2.200,-1.073!"];
+  "X:CLIENT" [label="Client-prospect", pos="2.750,-5.940!", style="filled,dashed", fillcolor="#eeeeee"];
+  "X:CONSTRUCTEUR" [label="Constructeur", pos="9.625,-2.750!", style="filled,dashed", fillcolor="#eeeeee"];
+  "X:VENDEUR" [label="Vendeur", pos="0.000,-2.750!"];
+  "X:CHEF" [label="Chef de territoire (service marketing)", pos="2.475,-0.275!"];
+  "X:VENTE" [label="Service vente", pos="5.500,-2.750!"];
+  "X:COMPTA" [label="Comptabilité", pos="-1.100,-0.275!"];
+  "X:DIRECTION" [label="Direction", pos="5.500,0.275!"];
+  "X:CHEF" -> "X:VENDEUR" [label="1, 14", tailport=n, headport=n];
+  "X:VENDEUR" -> "X:CLIENT" [label="2, 4, 15", tailport=se];
+  "X:CLIENT" -> "X:VENDEUR" [label="3", headport=sw];
+  "X:VENDEUR" -> "X:CHEF" [label="5, 6, 11, 16", tailport=s, headport=s];
+  "X:CHEF" -> "X:VENTE" [label="7"];
+  "X:VENTE" -> "X:CONSTRUCTEUR" [label="8", tailport=n];
+  "X:CONSTRUCTEUR" -> "X:VENTE" [label="9", headport=s];
+  "X:VENTE" -> "X:CLIENT" [label="10"];
+  "X:CHEF" -> "X:COMPTA" [label="12"];
+  "X:COMPTA" -> "X:VENDEUR" [label="13"];
+  "X:CHEF" -> "X:DIRECTION" [label="17"];
+  "X:VENTE" -> "X:DIRECTION" [label="18"];
 }

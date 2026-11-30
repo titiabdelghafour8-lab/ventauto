@@ -33,6 +33,7 @@ from .model import (
     Flow,
     FlowDiagram,
     Hypothesis,
+    Layout,
     Mcd,
     McdView,
     Role,
@@ -224,6 +225,7 @@ def _mcd(n: _Node) -> Mcd:
         "calculated",
         "views",
         "mld",
+        "layout",
     )
     return Mcd(
         name=n.str_("name"),
@@ -235,15 +237,43 @@ def _mcd(n: _Node) -> Mcd:
         calculated=n.items("calculated", _calculated),
         views=n.items("views", _view),
         mld=n.bool_("mld"),
+        layout=_layout(n),
     )
 
 
+def _layout(parent: _Node) -> Layout | None:
+    raw = parent.opt("layout")
+    if raw is None:
+        return None
+    n = _Node(raw, f"{parent.where}.layout")
+    n.only("scale", "positions")
+    scale = n.opt("scale", 0.6)
+    if not isinstance(scale, (int, float)) or isinstance(scale, bool) or not 0.1 <= scale <= 3:
+        raise ModelError(n.where, "'scale' doit être un nombre entre 0,1 et 3")
+    return Layout(_positions(n.req("positions"), n.where), float(scale))
+
+
+def _positions(raw: Any, where: str) -> dict[str, tuple[float, float]]:
+    if not isinstance(raw, Mapping):
+        raise ModelError(where, "'positions' associe un code à [x, y]")
+    parsed: dict[str, tuple[float, float]] = {}
+    for code, xy in raw.items():
+        ok = isinstance(xy, list) and len(xy) == 2
+        if not ok or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in xy):
+            raise ModelError(where, f"position de '{code}' : [x, y] numériques attendus")
+        parsed[str(code)] = (float(xy[0]), float(xy[1]))
+    return parsed
+
+
 def _view(n: _Node) -> McdView:
-    n.only("code", "label", "entities")
+    n.only("code", "label", "entities", "context", "positions")
     entities = n.codes("entities")
     if not entities:
         raise ModelError(n.where, "une vue doit lister au moins une entité")
-    return McdView(code=n.str_("code"), label=n.str_("label"), entities=entities)
+    positions = _positions(n.opt("positions", {}), n.where) if n.opt("positions") is not None else {}
+    return McdView(
+        code=n.str_("code"), label=n.str_("label"), entities=entities, positions=positions, context=n.codes("context")
+    )
 
 
 def _actor(n: _Node) -> Actor:
@@ -272,13 +302,14 @@ def _flow(n: _Node) -> Flow:
 
 
 def _flow_diagram(n: _Node) -> FlowDiagram:
-    n.only("name", "domain", "description", "actors", "flows")
+    n.only("name", "domain", "description", "actors", "flows", "layout")
     return FlowDiagram(
         name=n.str_("name"),
         domain=n.str_("domain"),
         description=n.str_("description", ""),
         actors=n.items("actors", _actor, required=True),
         flows=n.items("flows", _flow, required=True),
+        layout=_layout(n),
     )
 
 

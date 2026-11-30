@@ -193,6 +193,35 @@ def cmd_render(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_quality(args: argparse.Namespace) -> int:
+    from .quality import layout_of, load_thresholds, measure, violations
+
+    sources = _dot_sources(args.src)
+    if not sources:
+        print(f"Aucun fichier .dot dans {', '.join(map(str, args.src))}", file=sys.stderr)
+        return 1
+    defaults, per = load_thresholds(args.config)
+    failed = 0
+    print(f"{'diagramme':38} {'texte':>7} {'crois.':>6} {'trav.':>5} {'chev.':>5}  verdict")
+    for root, src in sources:
+        name = _image_path(root, src, Path(), "svg").stem
+        metrics = measure(name, layout_of(src))
+        problems = violations(metrics, per.get(name, defaults))
+        failed += bool(problems)
+        turned = " ↻" if metrics.rotated else ""
+        verdict = "OK" if not problems else "ÉCHEC : " + " ; ".join(problems)
+        print(
+            f"{name:38} {metrics.font_pt:>5}pt{turned:2} {metrics.crossings:>4} {metrics.through:>5} "
+            f"{metrics.overlaps:>5}  {verdict}"
+        )
+        if args.details and problems:
+            for detail in metrics.details:
+                print(f"    {detail}")
+    if failed:
+        print(f"{failed} diagramme(s) en dessous du seuil de lisibilité.", file=sys.stderr)
+    return 1 if failed else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="merise", description="Outillage MERISE de Ventauto")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -215,6 +244,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_render.add_argument("--formats", nargs="+", default=["svg"], choices=["svg", "png", "pdf"])
     p_render.add_argument("--check", action="store_true", help="vérifier que les SVG correspondent aux sources")
     p_render.set_defaults(func=cmd_render)
+
+    p_quality = sub.add_parser("quality", help="mesurer la lisibilité des diagrammes (Graphviz)")
+    p_quality.add_argument("src", type=Path, nargs="+", help="répertoires contenant des .dot")
+    p_quality.add_argument("--config", type=Path, default=Path("model/qualite.yaml"))
+    p_quality.add_argument("--details", action="store_true", help="lister les éléments en cause")
+    p_quality.set_defaults(func=cmd_quality)
     return parser
 
 

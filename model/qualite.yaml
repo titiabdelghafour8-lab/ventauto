@@ -1,0 +1,25 @@
+# Seuils de lisibilité des diagrammes (`python -m merise quality`), vérifiés en CI.
+# Mesures sur la géométrie calculée par Graphviz, figure ajustée à la zone de texte A4 (16,6 × 24 cm),
+# rotation d'un quart de tour autorisée pour les figures larges (le rapport les tourne).
+# Toute exception est justifiée ici ; elle ne doit jamais servir à masquer un diagramme confus.
+
+defaults:
+  min_font_pt: 7.0   # taille du texte du diagramme (10 pt) une fois la figure mise à l'échelle
+  max_crossings: 0   # lignes qui se croisent
+  max_through: 0     # lignes passant sur une boîte qu'elles ne relient pas
+  max_overlaps: 0    # boîtes qui se chevauchent
+
+diagrams:
+  actuel-mcd:
+    min_font_pt: 4.5
+    reason: >-
+      MCD complet (15 entités), figure d'ensemble placée en annexe ; la lecture détaillée se fait
+      sur les deux vues (≥ 7 pt) et sur le SVG zoomable. Aucun croisement toléré.
+  futur-mcd:
+    min_font_pt: 4.0
+    max_crossings: 2
+    reason: >-
+      MCD complet (23 entités), figure d'ensemble en annexe ; lecture détaillée sur les trois vues
+      (≥ 7 pt, sans croisement). Les 2 croisements viennent de NOTE_DE_LA_SEMAINE : SEMAINE est liée
+      à la fois aux listes de prospection (à gauche du vendeur) et aux notes de frais (à droite), ce
+      qui impose de couper les liens du vendeur vers les visites dans tout plan essayé.

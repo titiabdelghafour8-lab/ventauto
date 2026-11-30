@@ -5,7 +5,7 @@
 Procédure organisant le processus **P2** du MCT.
 
 | Phase | Moment | Poste | Nature | Opération(s) du MCT |
-|---|---|---|---|---|
+|----------------------------------------|------------------------------|--------------------------------|---------------|----------------------------------------|
 | **PH1** Saisir la commande | Chez le client, à la signature | Vendeur (sur le terrain) | conversationnel | OP21 Enregistrer la commande |
 | **PH2** Contrôler et valider la commande | Le jour même | Chef de territoire | conversationnel | OP22 Valider la commande |
 | **PH3** Confirmer au client | À la validation | Système (traitement automatique) | automatique | OP23 Confirmer la commande au client |

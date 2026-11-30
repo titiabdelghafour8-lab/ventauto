@@ -105,3 +105,23 @@ def test_l3_central_actor_figures_match_the_flows() -> None:
     text = (ROOT / "docs" / "etape1" / "03-flux-actuel.md").read_text(encoding="utf-8")
     assert f"{len(via_chef)} des {len(flux.flows)} flux le traversent" in text
     assert "(" + ", ".join(map(str, via_chef)) + ")" in text
+
+
+def test_l8_figures_match_the_model() -> None:
+    from merise.mld import derive
+
+    mcd = _study().mcds["futur"]
+    text = (ROOT / "docs" / "etape1" / "08-mcd-mld.md").read_text(encoding="utf-8")
+    assert f"compte {len(mcd.entities)} entités" in text
+    assert f"et {len(mcd.associations)} associations" in text
+    assert f"complet ({len(derive(mcd).tables)} tables)" in text
+
+
+def test_future_treatments_are_consistent() -> None:
+    from merise.treatments import validate_mct, validate_mot
+
+    study = _study()
+    mct, mot = study.mcts["futur"], study.mots["futur"]
+    assert list(validate_mct(mct, study.mcds["futur"], study)) == []
+    assert list(validate_mot(mot, mct)) == []
+    assert mot.process == "P2"

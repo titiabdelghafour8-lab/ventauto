@@ -5,7 +5,7 @@
 Horizon : **3 ans** (stock initial + croissance annuelle × horizon). Taille de ligne : somme des tailles logiques des colonnes (texte : longueur maximale ; nombre : chiffres compactés ; date : 7 octets).
 
 | Table | Ligne (o) | Occurrences | Volume | Base de l'estimation |
-|---|---|---|---|---|
+|-------------------|---------|-----------|--------|----------------------------------------|
 | RAPPORT_VISITE | 553 | 324 000 | 170,9 Mo | 100 000 prospection + 8 000 après-vente (L2) |
 | CLIENT_PROSPECT | 648 | 230 000 | 142,1 Mo | énoncé ; renouvellement estimé à 5 %/an |
 | RENDEZ_VOUS | 124 | 60 000 | 7,1 Mo | ≈ 20 % des visites (sociétés, rappels) |

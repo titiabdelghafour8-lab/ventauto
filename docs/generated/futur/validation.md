@@ -5,7 +5,7 @@
 Matrice des accès des opérations du MCT aux objets du MCD futur (C créer, R lire, U modifier, D supprimer). Une ligne sans **C** signale un objet que rien ne crée ; une colonne vide, une opération sans donnée.
 
 | Objet | OP11 | OP12 | OP13 | OP14 | OP21 | OP22 | OP23 | OP24 | OP25 | OP31 | OP32 | OP41 | OP51 | OP61 | OP62 | Créé |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|---------------------|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|----|
 | `REGION` |  |  |  |  |  |  |  |  |  |  |  |  |  | CU |  | ✔ |
 | `TERRITOIRE` |  |  |  |  |  |  |  |  |  |  |  |  | R | CU |  | ✔ |
 | `CHEF_TERRITOIRE` |  |  |  |  |  |  |  |  |  |  |  |  |  | CU |  | ✔ |
@@ -36,7 +36,7 @@ Matrice des accès des opérations du MCT aux objets du MCD futur (C créer, R l
 ## Contrôles
 
 | Contrôle | Résultat |
-|---|---|
+|----------------------------------------|--------|
 | Chaque entité du MCD est créée par une opération | ✔ |
 | Chaque opération n'accède qu'à des objets du MCD | ✔ |
 | Chaque règle de traitement est prise en compte (10 règles) | ✔ |

@@ -78,8 +78,43 @@ def raster_images(text: str, images: Path) -> str:
     return _outside_fences(text, lambda line: _IMAGE.sub(repl, line))
 
 
+_SEPARATOR = re.compile(r"^\|(\s*:?-+:?\s*\|)+\s*$")
+_CELL_SPLIT = re.compile(r"(?<!\\)\|")
+
+
+def _cells(line: str) -> list[str]:
+    return [c.strip() for c in _CELL_SPLIT.split(line.strip())[1:-1]]
+
+
+def proportional_tables(text: str, *, cap: int = 40) -> str:
+    """Rewrite pipe-table separators so that dash counts follow the column contents.
+
+    Pandoc sizes Word table columns from the separator line; equal ``---`` separators give
+    every column the same width, which wraps short codes letter by letter.
+    """
+    lines = text.split("\n")
+    for i, line in enumerate(lines):
+        if i == 0 or not _SEPARATOR.match(line) or not lines[i - 1].lstrip().startswith("|"):
+            continue
+        block = [lines[i - 1]]
+        j = i + 1
+        while j < len(lines) and lines[j].lstrip().startswith("|"):
+            block.append(lines[j])
+            j += 1
+        specs = _cells(line)
+        rows = [_cells(row) for row in block]
+        new = []
+        for k, spec in enumerate(specs):
+            width = min(cap, max([6, *(len(r[k]) for r in rows if k < len(r))]))
+            left, right = spec.startswith(":"), spec.endswith(":")
+            new.append((":" if left else "") + "-" * width + (":" if right else ""))
+        lines[i] = "|" + "|".join(new) + "|"
+    return "\n".join(lines)
+
+
 def prepare(text: str, *, images: Path, shift: int = 0) -> str:
-    return raster_images(unlink_internal(shift_headings(strip_comments(text), shift)), images).strip() + "\n"
+    text = proportional_tables(shift_headings(strip_comments(text), shift))
+    return raster_images(unlink_internal(text), images).strip() + "\n"
 
 
 def assemble(

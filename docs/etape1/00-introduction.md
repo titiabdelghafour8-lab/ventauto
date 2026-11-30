@@ -7,7 +7,8 @@ commerciale repose aujourd'hui sur des fichiers et des documents papier. La dire
 d'**automatiser la gestion des activités de vente et d'après-vente**.
 
 Ce rapport présente l'**étude préalable** du futur système d'information, conduite selon la
-méthode **MERISE**. Il comprend, dans sa version actuelle, la **phase de recueil** :
+méthode **MERISE**. Il comprend, dans sa version actuelle, la **phase de recueil** et la **phase de
+conception globale** :
 
 | Chapitre | Livrable | Contenu |
 |---|---|---|
@@ -16,9 +17,15 @@ méthode **MERISE**. Il comprend, dans sa version actuelle, la **phase de recuei
 | Diagramme des flux actuel | L3 | Flux entre acteurs internes et externes |
 | MCD actuel | L4 | Modèle conceptuel des données et hypothèses complémentaires |
 | Synthèse et bilan | L5 | Points forts, faiblesses, axes d'amélioration |
+| Choix d'orientation | L6 | Choix organisationnels, de gestion et techniques |
+| Nouveau diagramme des flux | L7 | Flux de la solution future |
+| MCD actualisé et MLD | L8 | Modèle des données futur et modèle relationnel |
+| Récapitulatif des volumes | L9 | Occurrences et stockage à prévoir |
+| MCT | L10 | Processus, opérations et synchronisations |
+| MOT de la procédure VENTE | L11 | Organisation de la vente par poste |
+| Validation données-traitements | L12 | Cohérence MCD / MCT / MOT |
 
-Les phases de conception globale (L6 à L12) et d'étude détaillée (L13 à L16) compléteront ce
-document.
+La phase d'étude détaillée (L13 à L16) complétera ce document.
 
 **Méthode de travail.** Le modèle MERISE (entités, associations, cardinalités, contraintes, règles
 de gestion, hypothèses et flux) est décrit dans des fichiers texte versionnés. Un outil développé

@@ -3,7 +3,7 @@
 # Hypothèses complémentaires
 
 | Code | Hypothèse | Justification |
-|---|---|---|
+|----|----------------------------------------|----------------------------------------|
 | H01 | Un vendeur est affecté à un seul territoire à un instant donné. | L'énoncé parle d'« une équipe de vendeurs » par territoire et le doc. 1 associe un représentant à un territoire. Un multicarte travaille pour d'autres sociétés, pas sur plusieurs territoires de Ventauto. |
 | H02 | Un client-prospect est rattaché à un seul territoire, déterminé par son adresse. | Le doc. 4 porte un seul territoire par fiche ; le découpage est géographique. |
 | H03 | Un client-prospect est suivi par au plus un vendeur (le « représentant » de sa fiche), appartenant au territoire du client. Un prospect jamais visité n'a pas de représentant. | Le doc. 4 comporte un seul champ « Nom représentant ». |

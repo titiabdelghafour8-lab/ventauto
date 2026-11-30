@@ -7,7 +7,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 ## Entités (23)
 
 | Entité | Libellé | Identifiant | Description | Règles / hypothèses |
-|---|---|---|---|---|
+|---------------------|----------------------------------------|-------------------|----------------------------------------|----------------------------------------|
 | `REGION` | Région | code_region | Région commerciale regroupant des territoires. | RG37 |
 | `TERRITOIRE` | Territoire de vente | code_territoire |  | RG01 |
 | `CHEF_TERRITOIRE` | Chef de territoire | num_chef |  | RG02 |
@@ -35,7 +35,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 ## Associations (32)
 
 | Association | Libellé | Rôles (cardinalités) | Propriétés | Règles / hypothèses |
-|---|---|---|---|---|
+|--------------------|------------------------------|----------------------------------------|--------------------|-------------------|
 | `APPARTENIR` | appartient à | TERRITOIRE (1,1) ; REGION (1,n) |  | RG37 |
 | `RESPONSABLE` | est responsable de | CHEF_TERRITOIRE (1,n) ; TERRITOIRE (1,1) |  | RG02 |
 | `AFFECTER` | concerne le vendeur | AFFECTATION (1,1) ; VENDEUR (1,n) |  | RG31 |
@@ -72,13 +72,13 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 ## Spécialisations
 
 | Sur-type | Sous-types | Contrainte | Règles |
-|---|---|---|---|
+|--------|------------------------------------|----------|------|
 | VENDEUR | VENDEUR_SALARIE, VENDEUR_INDEPENDANT | XT | RG05 |
 
 ## Propriétés (106)
 
 | Code | Libellé | Type | Porteur | Id. | Oblig. | Remarque |
-|---|---|---|---|---|---|---|
+|--------------------------|----------------------------------------|----------------------------------------|-------------------|---|------|---------------------------------|
 | `code_region` | Code région | Texte(10) | REGION | ✔ | ✔ |  |
 | `nom_region` | Nom de la région | Texte(60) | REGION |  | ✔ |  |
 | `code_territoire` | Code territoire | Texte(10) | TERRITOIRE | ✔ | ✔ |  |
@@ -189,7 +189,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 ## Contraintes d'intégrité
 
 | Code | Type | Description | Objets | Règles |
-|---|---|---|---|---|
+|----|----|----------------------------------------|----------------------------------------|----------------------|
 | CI01 | I | Les options d'une commande appartiennent au modèle commandé. | COMPORTER, PROPOSER_OPTION, PORTER_SUR | RG13 |
 | CI02 | I | Les couleurs d'une commande sont proposées pour le modèle commandé ; extérieure de type EXTERIEURE, intérieure de type INTERIEURE. | TEINTE_EXTERIEURE, TEINTE_INTERIEURE, PROPOSER_COULEUR, PORTER_SUR | RG25 |
 | CI03 | I | Un relevé ne contient que des commandes de modèles du constructeur destinataire. | FIGURER, ADRESSER, PORTER_SUR, FABRIQUER | RG17 |
@@ -208,7 +208,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 ## Données calculées (non mémorisées)
 
 | Code | Libellé | Règle de calcul | Règles |
-|---|---|---|---|
+|----------------------------|-------------------------------------|----------------------------------------|----------|
 | `total_options` | Total des options (DH) | Σ prix_option_applique des options de la commande | RG23 |
 | `total_commande` | Total (DH) | prix_vehicule_ttc + total_options | RG23 |
 | `montant_remise` | Montant de la remise (DH) | total_commande × taux_remise / 100 | RG23 |

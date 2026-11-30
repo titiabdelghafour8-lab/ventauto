@@ -40,7 +40,7 @@ Notation : clé primaire en **gras**, clé étrangère préfixée par `#`. 26 ta
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-------------|---------|---|----|------|-----------|
 | `code_region` | Texte(10) | ✔ |  | ✔ | code_region |
 | `nom_region` | Texte(60) |  |  | ✔ | nom_region |
 
@@ -49,7 +49,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-----------------|---------|---|------------------------|------|-----------------------------|
 | `code_territoire` | Texte(10) | ✔ |  | ✔ | code_territoire |
 | `nom_territoire` | Texte(60) |  |  | ✔ | nom_territoire |
 | `code_region` | Texte(10) |  | REGION.code_region | ✔ | APPARTENIR → REGION |
@@ -60,7 +60,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-------------|----------|---|----|------|-----------|
 | `num_chef` | Entier | ✔ |  | ✔ | num_chef |
 | `nom_chef` | Texte(60) |  |  | ✔ | nom_chef |
 | `prenom_chef` | Texte(60) |  |  | ✔ | prenom_chef |
@@ -72,7 +72,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-----------------|------------|---|----|------|---------------|
 | `num_vendeur` | Entier | ✔ |  | ✔ | num_vendeur |
 | `nom_vendeur` | Texte(60) |  |  | ✔ | nom_vendeur |
 | `prenom_vendeur` | Texte(60) |  |  | ✔ | prenom_vendeur |
@@ -86,7 +86,7 @@ _Origine : entité._
 _Origine : sous-type de VENDEUR._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|---------------|---------|---|-------------------|------|------------------------|
 | `num_vendeur` | Entier | ✔ | VENDEUR.num_vendeur | ✔ | spécialisation → VENDEUR |
 | `num_cnss` | Texte(20) |  |  | ✔ | num_cnss |
 | `date_embauche` | Date |  |  | ✔ | date_embauche |
@@ -96,7 +96,7 @@ _Origine : sous-type de VENDEUR._
 _Origine : sous-type de VENDEUR._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------------|---------|---|-------------------|------|------------------------|
 | `num_vendeur` | Entier | ✔ | VENDEUR.num_vendeur | ✔ | spécialisation → VENDEUR |
 | `ice_independant` | Texte(15) |  |  | ✔ | ice_independant |
 | `date_debut_contrat` | Date |  |  | ✔ | date_debut_contrat |
@@ -106,7 +106,7 @@ _Origine : sous-type de VENDEUR._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|------------------------|---------|---|--------------------------|------|---------------------------|
 | `num_affectation` | Entier | ✔ |  | ✔ | num_affectation |
 | `date_debut_affectation` | Date |  |  | ✔ | date_debut_affectation |
 | `date_fin_affectation` | Date |  |  |  | date_fin_affectation |
@@ -118,7 +118,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------------------|-----------------------------|---|--------------------------|------|------------------------|
 | `num_client` | Entier | ✔ |  | ✔ | num_client |
 | `civilite` | Énuméré{M, MME, MLLE} |  |  |  | civilite |
 | `nom_client` | Texte(100) |  |  | ✔ | nom_client |
@@ -140,7 +140,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|------------|----|---|----|------|----------|
 | `date_lundi` | Date | ✔ |  | ✔ | date_lundi |
 
 ### RENDEZ_VOUS
@@ -148,7 +148,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-------------|----------|---|--------------------------|------|--------------------------|
 | `num_rdv` | Entier | ✔ |  | ✔ | num_rdv |
 | `date_rdv` | Date |  |  | ✔ | date_rdv |
 | `heure_rdv` | Texte(5) |  |  | ✔ | heure_rdv |
@@ -161,7 +161,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-------------------------|---------------------------------|---|--------------------------|------|----------------------------|
 | `num_rapport` | Entier | ✔ |  | ✔ | num_rapport |
 | `date_visite` | Date |  |  | ✔ | date_visite |
 | `type_visite` | Énuméré{PROSPECTION, APRES_VENTE} |  |  | ✔ | type_visite |
@@ -181,7 +181,7 @@ Unicité : (num_rdv).
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|----------------------|------------------------------------|---|--------------------------|------|----------------------------|
 | `num_note` | Entier | ✔ |  | ✔ | num_note |
 | `statut_note` | Énuméré{SAISIE, VALIDEE, REMBOURSEE} |  |  | ✔ | statut_note |
 | `date_validation_note` | Date |  |  |  | date_validation_note |
@@ -194,7 +194,7 @@ _Origine : entité._
 _Origine : entité identifiée relativement à NOTE_FRAIS._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------------|--------------------------------|---|--------------------------|------|--------------------------|
 | `num_note` | Entier | ✔ | NOTE_FRAIS.num_note | ✔ | COMPOSER → NOTE_FRAIS |
 | `num_ligne` | Entier | ✔ |  | ✔ | num_ligne |
 | `date_frais` | Date |  |  | ✔ | date_frais |
@@ -208,7 +208,7 @@ _Origine : entité identifiée relativement à NOTE_FRAIS._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|----------------------|----------|---|----|------|--------------------|
 | `code_constructeur` | Texte(10) | ✔ |  | ✔ | code_constructeur |
 | `nom_constructeur` | Texte(60) |  |  | ✔ | nom_constructeur |
 | `pays_constructeur` | Texte(60) |  |  | ✔ | pays_constructeur |
@@ -220,7 +220,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------------|-------------|---|------------------------------|------|------------------------|
 | `code_modele` | Texte(10) | ✔ |  | ✔ | code_modele |
 | `lib_modele` | Texte(60) |  |  | ✔ | lib_modele |
 | `prix_catalogue_ttc` | Décimal(12,2) |  |  | ✔ | prix_catalogue_ttc |
@@ -231,7 +231,7 @@ _Origine : entité._
 _Origine : entité identifiée relativement à MODELE._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-----------------|-------------|---|------------------|------|------------------------|
 | `code_modele` | Texte(10) | ✔ | MODELE.code_modele | ✔ | PROPOSER_OPTION → MODELE |
 | `num_option` | Entier | ✔ |  | ✔ | num_option |
 | `lib_option` | Texte(80) |  |  | ✔ | lib_option |
@@ -242,7 +242,7 @@ _Origine : entité identifiée relativement à MODELE._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------|-------------------------------|---|----|------|------------|
 | `code_couleur` | Texte(10) | ✔ |  | ✔ | code_couleur |
 | `lib_couleur` | Texte(40) |  |  | ✔ | lib_couleur |
 | `type_couleur` | Énuméré{EXTERIEURE, INTERIEURE} |  |  | ✔ | type_couleur |
@@ -252,7 +252,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------------------------|----------------------------------------|---|---------------------------|------|---------------------------|
 | `num_commande` | Entier | ✔ |  | ✔ | num_commande |
 | `date_commande` | Date |  |  | ✔ | date_commande |
 | `annee_vehicule` | Entier |  |  | ✔ | annee_vehicule |
@@ -279,7 +279,7 @@ Unicité : (num_rapport).
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-------------------------|-----------------------------|---|---------------------|------|-----------------------|
 | `num_confirmation` | Entier | ✔ |  | ✔ | num_confirmation |
 | `date_envoi_confirmation` | Date |  |  | ✔ | date_envoi_confirmation |
 | `canal_confirmation` | Énuméré{EMAIL, SMS, COURRIER} |  |  | ✔ | canal_confirmation |
@@ -291,7 +291,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|-------------------|---------|---|------------------------------|------|-----------------------|
 | `num_releve` | Entier | ✔ |  | ✔ | num_releve |
 | `date_releve` | Date |  |  | ✔ | date_releve |
 | `code_constructeur` | Texte(10) |  | CONSTRUCTEUR.code_constructeur | ✔ | ADRESSER → CONSTRUCTEUR |
@@ -301,7 +301,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------|-------------|---|---------------------|------|-------------------|
 | `num_facture` | Entier | ✔ |  | ✔ | num_facture |
 | `date_facture` | Date |  |  | ✔ | date_facture |
 | `montant_ht` | Décimal(12,2) |  |  | ✔ | montant_ht |
@@ -317,7 +317,7 @@ Unicité : (num_commande).
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|----------------------|-------------|---|----|------|--------------------|
 | `date_effet_smig` | Date | ✔ |  | ✔ | date_effet_smig |
 | `montant_smig_mensuel` | Décimal(10,2) |  |  | ✔ | montant_smig_mensuel |
 
@@ -326,7 +326,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------------------|-------------|---|--------------------|------|------------------------|
 | `num_bulletin` | Entier | ✔ |  | ✔ | num_bulletin |
 | `mois_paie` | Date |  |  | ✔ | mois_paie |
 | `taux_commission_applique` | Décimal(5,2) |  |  | ✔ | taux_commission_applique |
@@ -342,7 +342,7 @@ _Origine : entité._
 _Origine : association._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|----------------|------------|---|--------------------------|------|----------------------------|
 | `num_vendeur` | Entier |  | VENDEUR.num_vendeur | ✔ | PROGRAMMER → VENDEUR |
 | `num_client` | Entier | ✔ | CLIENT_PROSPECT.num_client | ✔ | PROGRAMMER → CLIENT_PROSPECT |
 | `date_lundi` | Date | ✔ | SEMAINE.date_lundi | ✔ | PROGRAMMER → SEMAINE |
@@ -353,7 +353,7 @@ _Origine : association._
 _Origine : association._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|--------------|---------|---|--------------------|------|--------------------------|
 | `code_modele` | Texte(10) | ✔ | MODELE.code_modele | ✔ | PROPOSER_COULEUR → MODELE |
 | `code_couleur` | Texte(10) | ✔ | COULEUR.code_couleur | ✔ | PROPOSER_COULEUR → COULEUR |
 
@@ -362,7 +362,7 @@ _Origine : association._
 _Origine : association._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|---|---|---|---|---|---|
+|----------------------|-------------|---|---------------------|------|--------------------|
 | `num_commande` | Entier | ✔ | COMMANDE.num_commande | ✔ | COMPORTER → COMMANDE |
 | `code_modele` | Texte(10) | ✔ | OPTION.code_modele | ✔ | COMPORTER → OPTION |
 | `num_option` | Entier | ✔ | OPTION.num_option | ✔ | COMPORTER → OPTION |

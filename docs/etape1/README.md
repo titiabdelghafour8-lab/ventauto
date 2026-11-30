@@ -16,15 +16,15 @@ voir la [feuille de route](../PHASES.md).
 
 ## Phase 2 — Conception globale
 
-| Livrable | État |
-|---|---|
-| L6 Choix d'orientation | P2 |
-| L7 Nouveau diagramme des flux | P2 |
-| L8 MCD actualisé et MLD | P2 |
-| L9 Récapitulatif des volumes | P2 |
-| L10 MCT | P2 |
-| L11 MOT de la procédure VENTE | P2 |
-| L12 Validation données-traitements | P2 |
+| Livrable | Document | État |
+|---|---|---|
+| L6 Choix d'orientation | [06-choix-orientation.md](06-choix-orientation.md) | ✅ |
+| L7 Nouveau diagramme des flux | [07-flux-futur.md](07-flux-futur.md) | ✅ |
+| L8 MCD actualisé et MLD | [08-mcd-mld.md](08-mcd-mld.md) | ✅ |
+| L9 Récapitulatif des volumes | [09-volumes.md](09-volumes.md) | ✅ |
+| L10 MCT | [10-mct.md](10-mct.md) | ✅ |
+| L11 MOT de la procédure VENTE | [11-mot-vente.md](11-mot-vente.md) | ✅ |
+| L12 Validation données-traitements | [12-validation.md](12-validation.md) | ✅ |
 
 ## Phase 3 — Étude détaillée
 
@@ -38,4 +38,7 @@ voir la [feuille de route](../PHASES.md).
 ## Références générées
 
 [Règles de gestion](../generated/regles.md) · [Hypothèses](../generated/hypotheses.md) ·
-[Dictionnaire MCD actuel](../generated/actuel/mcd.md) · [Flux actuels](../generated/actuel/flux.md)
+[Dictionnaire MCD actuel](../generated/actuel/mcd.md) · [Flux actuels](../generated/actuel/flux.md) ·
+[Dictionnaire MCD futur](../generated/futur/mcd.md) · [MLD](../generated/futur/mld.md) ·
+[Volumes](../generated/futur/volumes.md) · [MCT](../generated/futur/mct.md) · [MOT](../generated/futur/mot.md) ·
+[Validation](../generated/futur/validation.md) · [Flux futurs](../generated/futur/flux.md)

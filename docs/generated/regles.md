@@ -3,7 +3,7 @@
 # Règles de gestion
 
 | Code | Règle | Nature | Source | Prise en compte |
-|---|---|---|---|---|
+|----|----------------------------------------|------------|-----------------|----------------------------------------|
 | RG01 | La région de Casablanca-Settat est découpée en 20 territoires de vente. | Données | §2 | actuel:TERRITOIRE, futur:TERRITOIRE |
 | RG02 | Chaque territoire est placé sous la responsabilité d'un seul chef de territoire ; un chef de territoire est responsable de 5 territoires. | Données | §1, §2 | actuel:CHEF_TERRITOIRE, actuel:RESPONSABLE, futur:CHEF_TERRITOIRE, futur:RESPONSABLE |
 | RG03 | Le service marketing regroupe l'ensemble des chefs de territoire. | Organisation | §2 |  |

@@ -14,8 +14,15 @@ def _cell(text: str) -> str:
 
 
 def table_md(headers: Sequence[str], rows: Iterable[Sequence[str]]) -> str:
-    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
-    out += ["| " + " | ".join(_cell(c) for c in row) + " |" for row in rows]
+    """Pipe table whose separator dashes are proportional to the column contents.
+
+    Pandoc derives relative column widths from the separator line, so short code columns stay
+    narrow and descriptive columns get the room (GitHub ignores the dash count).
+    """
+    body = [[_cell(c) for c in row] for row in rows]
+    widths = [min(40, max(3, len(h), *(len(r[i]) for r in body if i < len(r)))) for i, h in enumerate(headers)]
+    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("-" * w for w in widths) + "|"]
+    out += ["| " + " | ".join(row) + " |" for row in body]
     return "\n".join(out) + "\n"
 
 

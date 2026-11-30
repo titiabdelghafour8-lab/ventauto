@@ -28,6 +28,8 @@ def generate(study: Study) -> dict[str, str]:
         files["hypotheses.md"] = hypotheses_markdown(study.hypotheses)
     for view, mcd in study.mcds.items():
         files[f"{view}/mcd.dot"] = mcd_to_dot(mcd)
+        for part in mcd.views:
+            files[f"{view}/mcd-{part.code}.dot"] = mcd_to_dot(mcd, part)
         files[f"{view}/mcd.md"] = mcd_dictionary(mcd)
     for view, diagram in study.flows.items():
         files[f"{view}/flux.dot"] = flows_to_dot(diagram)
@@ -125,8 +127,13 @@ def _stamp_svg(svg: Path, digest: str) -> None:
     svg.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def _check_images(sources: list[Path], src_root: Path, out: Path) -> int:
-    expected = {_image_path(src_root, src, out, "svg"): source_hash(src) for src in sources}
+def _dot_sources(roots: Sequence[Path]) -> list[tuple[Path, Path]]:
+    """``(root, file)`` for every DOT file under the given roots, in a stable order."""
+    return [(root, src) for root in roots for src in sorted(root.rglob("*.dot"))]
+
+
+def _check_images(sources: list[tuple[Path, Path]], out: Path) -> int:
+    expected = {_image_path(root, src, out, "svg"): source_hash(src) for root, src in sources}
     problems = [f"orphelin : {svg}" for svg in sorted(out.glob("*.svg")) if svg not in expected]
     for svg, digest in expected.items():
         if not svg.exists():
@@ -143,19 +150,19 @@ def _check_images(sources: list[Path], src_root: Path, out: Path) -> int:
 
 
 def cmd_render(args: argparse.Namespace) -> int:
-    sources = sorted(args.src.rglob("*.dot"))
+    sources = _dot_sources(args.src)
     if not sources:
-        print(f"Aucun fichier .dot dans {args.src}", file=sys.stderr)
+        print(f"Aucun fichier .dot dans {', '.join(map(str, args.src))}", file=sys.stderr)
         return 1
     if args.check:
-        return _check_images(sources, args.src, args.out)
+        return _check_images(sources, args.out)
     dot = shutil.which("dot")
     if dot is None:
         print("Graphviz (`dot`) introuvable dans le PATH.", file=sys.stderr)
         return 1
-    for src in sources:
+    for root, src in sources:
         for fmt in args.formats:
-            target = _image_path(args.src, src, args.out, fmt)
+            target = _image_path(root, src, args.out, fmt)
             target.parent.mkdir(parents=True, exist_ok=True)
             extra = ["-Gdpi=160"] if fmt == "png" else []
             subprocess.run([dot, f"-T{fmt}", *extra, "-o", str(target), str(src)], check=True)
@@ -182,8 +189,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_build.set_defaults(func=cmd_build)
 
     p_render = sub.add_parser("render", help="rendre les .dot en images (Graphviz)")
-    p_render.add_argument("src", type=Path)
-    p_render.add_argument("out", type=Path)
+    p_render.add_argument("src", type=Path, nargs="+", help="répertoires contenant des .dot")
+    p_render.add_argument("-o", "--out", type=Path, required=True, help="répertoire des images")
     p_render.add_argument("--formats", nargs="+", default=["svg"], choices=["svg", "png", "pdf"])
     p_render.add_argument("--check", action="store_true", help="vérifier que les SVG correspondent aux sources")
     p_render.set_defaults(func=cmd_render)

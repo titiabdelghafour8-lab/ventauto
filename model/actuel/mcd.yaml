@@ -81,13 +81,13 @@ entities:
     label: Rapport de visite
     description: Compte rendu d'une visite de prospection ou d'après-vente (doc. 5), portant la note de frais.
     rules: [RG10]
-    hypotheses: [H11, H12]
+    hypotheses: [H11, H12, H23]
     attributes:
       - {code: num_rapport, label: Numéro du rapport, type: integer, identifier: true}
       - {code: date_visite, label: Date de la visite, type: date}
       - {code: type_visite, label: Type de visite, type: enum, values: [PROSPECTION, APRES_VENTE]}
       - {code: resultat_visite, label: Résultat de la visite, type: enum, values: [C, E, R, N, D],
-         description: "C commande, E essai, R rendez-vous, N refus, D documentation."}
+         description: "Résultat commercial, pour tout type de visite (H23) : C commande, E essai, R rendez-vous, N refus, D documentation."}
       - {code: montant_frais, label: Montant de la note de frais (DH), type: decimal, precision: 8, scale: 2, optional: true}
       - {code: justificatif_frais, label: Justificatif fourni, type: boolean, description: "O / N sur le doc. 5."}
 
@@ -345,18 +345,20 @@ constraints:
     associations: [FIGURER, ADRESSER, PORTER_SUR, FABRIQUER]
     rules: [RG17]
   - code: CI04
-    kind: X
+    kind: CIF
     description: >-
-      Un rapport de visite conclut une commande (CONCLURE) ou assure un suivi après-vente
-      (SUIVI_APRES_VENTE), jamais les deux.
-    associations: [CONCLURE, SUIVI_APRES_VENTE]
-    rules: [RG10, RG20]
+      Contrainte d'intégrité fonctionnelle sur la ternaire PROGRAMMER : (CLIENT_PROSPECT, SEMAINE) →
+      VENDEUR. Une semaine donnée, un client figure sur la liste d'un seul vendeur.
+    associations: [PROGRAMMER]
+    rules: [RG09]
   - code: CI05
     kind: V
     description: >-
-      Un rapport qui conclut une commande est de type PROSPECTION et de résultat C ; un rapport de
-      suivi après-vente est de type APRES_VENTE.
+      Un rapport qui conclut une commande a pour résultat C ; un rapport de suivi après-vente est de
+      type APRES_VENTE et un rapport de type APRES_VENTE assure le suivi d'une commande. Un même
+      rapport après-vente peut conclure une nouvelle commande (réachat, H23).
     entities: [RAPPORT_VISITE]
+    associations: [CONCLURE, SUIVI_APRES_VENTE]
     rules: [RG10, RG20]
   - code: CI06
     kind: V
@@ -427,3 +429,12 @@ calculated:
     label: Chiffre d'affaires d'un vendeur sur une période
     formula: Σ total_a_payer des commandes conclues par le vendeur sur la période
     rules: [RG06, RG07]
+
+views:
+  - code: organisation-prospection
+    label: organisation commerciale et prospection
+    entities: [CHEF_TERRITOIRE, TERRITOIRE, VENDEUR, VENDEUR_SALARIE, VENDEUR_INDEPENDANT,
+               CLIENT_PROSPECT, SEMAINE, RAPPORT_VISITE]
+  - code: commande-catalogue
+    label: commandes, catalogue et constructeurs
+    entities: [COMMANDE, MODELE, OPTION, COULEUR, CONSTRUCTEUR, RELEVE_COMMANDES, FACTURE]

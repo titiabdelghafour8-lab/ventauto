@@ -64,3 +64,37 @@ def test_generated_documentation_is_up_to_date() -> None:
         path = GENERATED / rel
         assert path.exists(), f"{rel} manquant : lancer `python -m merise build model docs/generated`"
         assert path.read_text(encoding="utf-8") == content, f"{rel} périmé"
+
+
+def test_l4_figures_match_the_model() -> None:
+    """The counts written in deliverable L4 are those of the model."""
+    import re
+
+    study = _study()
+    mcd = study.mcds["actuel"]
+    text = (ROOT / "docs" / "etape1" / "04-mcd-actuel.md").read_text(encoding="utf-8")
+    figures = text[text.index("## 4.8") :]
+
+    def count(label: str) -> int:
+        match = re.search(rf"(\d+) {label}", figures)
+        assert match, label
+        return int(match.group(1))
+
+    by_kind = {kind: sum(r.kind is kind for r in study.rules) for kind in RuleKind}
+    assert count("entités") == len(mcd.entities)
+    assert count("associations") == len(mcd.associations)
+    assert count("contraintes") == len(mcd.constraints)
+    assert count("données calculées") == len(mcd.calculated)
+    assert count("règles de gestion") == len(study.rules)
+    assert count("portant sur les données") == by_kind[RuleKind.DATA]
+    assert count("sur les traitements") == by_kind[RuleKind.PROCESSING]
+    assert count("d'organisation") == by_kind[RuleKind.ORGANISATION]
+    assert count("hypothèses") == len(study.hypotheses)
+
+
+def test_l3_central_actor_figures_match_the_flows() -> None:
+    flux = _study().flows["actuel"]
+    via_chef = [f.num for f in flux.flows if "CHEF" in (f.source, f.target)]
+    text = (ROOT / "docs" / "etape1" / "03-flux-actuel.md").read_text(encoding="utf-8")
+    assert f"{len(via_chef)} des {len(flux.flows)} flux le traversent" in text
+    assert "(" + ", ".join(map(str, via_chef)) + ")" in text

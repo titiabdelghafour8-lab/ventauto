@@ -8,24 +8,27 @@ leur description complète (émetteur, récepteur, support, fréquence) est gén
 
 ![Diagramme des flux — situation actuelle](../diagrams/actuel-flux.svg)
 
-## Lecture par processus
+## 3.1 Lecture par processus
 
 | Processus | Flux | Description |
 |---|---|---|
 | Prospection | 1 → 2 → 3 | Le chef remet la liste hebdomadaire ; le vendeur prend rendez-vous ou visite ; le client répond. |
 | Prise de commande | 4, 5, 6 | Le bon signé est remis au client ; rapport et bon remontent au chef. |
-| Traitement des commandes | 7 → 8 → 9 → 10 → 11 | Commandes vérifiées au service vente ; relevé bi-hebdomadaire au constructeur ; expédition ; livraison, facture et règlement. |
-| Frais et paie | 12 → 13 → 14 | Notes de frais hebdomadaires vérifiées par le chef, transmises avec les bons à la comptabilité ; paie mensuelle. |
-| Après-vente | 15 → 16 → 17 → 18 | Liste mensuelle des visites ; visite ; rapport ; état mensuel de suivi. |
-| Pilotage | 19 | État des commandes par période (doc. 3). |
+| Traitement des commandes | 7 → 8 → 9 → 10 | Commandes vérifiées au service vente ; relevé bi-hebdomadaire au constructeur ; expédition ; livraison et facture. |
+| Frais et paie | 11 → 12 → 13 | Notes de frais hebdomadaires vérifiées par le chef, transmises avec les bons à la comptabilité ; paie mensuelle. |
+| Après-vente | 14 → 15 → 16 → 17 | Liste mensuelle des visites ; visite ; rapport ; état mensuel de suivi. |
+| Pilotage | 18 | État des commandes par période (doc. 3). |
 
-## Observations
+Les encaissements (acompte à la commande, solde à la livraison) relèvent de la trésorerie,
+exclue du domaine ([L1](01-champ-etude.md)) : ils ne figurent pas sur le diagramme.
 
-- Le **chef de territoire est le nœud central** du système : 9 des 19 flux le traversent
-  (1, 5, 6, 7, 12, 13, 15, 17, 18), ce que confirme la charge calculée au
+## 3.2 Observations
+
+- Le **chef de territoire est le nœud central** du système : 9 des 18 flux le traversent
+  (1, 5, 6, 7, 11, 12, 14, 16, 17), ce que confirme la charge calculée au
   [livrable L2](02-activite-structure.md) (≈ 135 rapports par jour et par chef).
-- Les flux 5 et 6 (puis 12) transportent **les mêmes informations en plusieurs exemplaires** ;
-  les flux 7 et 13 recopient une partie des bons de commande.
+- Les flux 5 et 6 (puis 11) transportent **les mêmes informations en plusieurs exemplaires** ;
+  les flux 7 et 12 recopient une partie des bons de commande.
 - Aucun flux ne **confirme la commande au client** entre la signature (4) et la livraison (10) :
   le besoin 5 de l'énoncé y répond.
-- Le flux 19 suppose une **consolidation manuelle** des bons par territoire, modèle et vendeur.
+- Le flux 18 suppose une **consolidation manuelle** des bons par territoire, modèle et vendeur.

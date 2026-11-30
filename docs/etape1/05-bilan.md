@@ -7,7 +7,7 @@ claire (20 territoires, 4 chefs, ≈ 50 vendeurs) et des procédures formalisée
 normalisés. L'ensemble repose cependant sur des **fichiers et documents papier** : un fichier de
 ≈ 200 000 fiches, ≈ 108 000 rapports de visite et 4 000 bons de commande par an, recopiés,
 dupliqués et consolidés à la main. Le **chef de territoire** concentre la plupart des traitements
-(9 flux sur 19, ≈ 135 rapports à traiter par jour).
+(9 flux sur 18, ≈ 135 rapports à traiter par jour).
 
 ## 5.2 Points forts
 

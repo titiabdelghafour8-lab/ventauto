@@ -39,6 +39,7 @@ def _study(make_study: Callable[..., Path], mcd: dict[str, Any], flux: dict[str,
     mcd["constraints"] = [
         {"code": "CI1", "kind": "I", "description": "inclusion", "associations": ["PASSER", "SUIVRE"]},
         {"code": "CI2", "kind": "V", "description": "valeur", "entities": ["COMMANDE"]},
+        {"code": "CI3", "kind": "CIF", "description": "fonctionnelle", "associations": ["SUIVRE"]},
     ]
     mcd["calculated"] = [{"code": "total", "label": "Total", "formula": "Σ montant", "rules": ["RG01"]}]
     return load_study(make_study(mcd=mcd, flux=flux))
@@ -54,6 +55,7 @@ def test_mcd_dot(make_study: Callable[..., Path], mcd_data: dict[str, Any], flux
     assert '"S:CLIENT" [shape=triangle, label="X"' in dot
     assert '"C:CI1" -- "A:SUIVRE" [style=dashed' in dot
     assert "C:CI2" not in dot  # value constraints are documented, not drawn
+    assert '"C:CI3" [shape=circle, label="CIF"' in dot
     assert dot.rstrip().endswith("}")
 
 
@@ -112,3 +114,16 @@ def test_flows_markdown(flux_data: dict[str, Any], make_study: Callable[..., Pat
     assert "Desc." in md
     assert "| 2 | Service vente | Client | Facture \\| avoir |" in md
     assert "| 3 | Service vente | INCONNU | x |" in md
+
+
+def test_mcd_view_dot(make_study: Callable[..., Path], mcd_data: dict[str, Any], flux_data: dict[str, Any]) -> None:
+    from merise.model import McdView
+
+    mcd = _study(make_study, mcd_data, flux_data).mcds["vue"]
+    dot = mcd_to_dot(mcd, McdView("ventes", "ventes", ("COMMANDE", "LIGNE")))
+    assert 'label="MCD test — ventes"' in dot
+    assert '"E:COMMANDE" [shape=plaintext' in dot
+    assert '"E:CLIENT" [shape=box, style=dashed' in dot  # reached through PASSER, shown as context
+    assert "E:VIP" not in dot  # unrelated to the view
+    assert "S:CLIENT" not in dot  # specialisation of an entity outside the view
+    assert "C:CI1" not in dot  # constraints belong to the whole MCD

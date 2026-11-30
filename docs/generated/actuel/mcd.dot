@@ -1,9 +1,9 @@
 // MCD — situation actuelle — généré par merise, ne pas modifier à la main
 graph MCD {
-  layout=neato; overlap=false; sep="+18"; splines=true; esep="+6";
+  layout=neato; overlap=vpsc; sep="+6"; splines=true; esep="+3"; mode=major;
   graph [fontname="Helvetica", label="MCD — situation actuelle", labelloc=t, fontsize=18, pad=0.4];
   node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=10, len=1.6];
+  edge [fontname="Helvetica", fontsize=10, len=0.55];
   "E:CHEF_TERRITOIRE" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>CHEF_TERRITOIRE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_chef</U><BR/>nom_chef<BR/>prenom_chef<BR/>tel_chef</TD></TR></TABLE>>];
   "E:TERRITOIRE" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>TERRITOIRE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>code_territoire</U><BR/>nom_territoire</TD></TR></TABLE>>];
   "E:VENDEUR" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>VENDEUR</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_vendeur</U><BR/>nom_vendeur<BR/>prenom_vendeur<BR/>adresse_vendeur<BR/>tel_vendeur<BR/>taux_commission</TD></TR></TABLE>>];
@@ -81,21 +81,20 @@ graph MCD {
   "S:VENDEUR" -- "E:VENDEUR" [dir=forward, arrowhead=normal];
   "E:VENDEUR_SALARIE" -- "S:VENDEUR";
   "E:VENDEUR_INDEPENDANT" -- "S:VENDEUR";
-  "C:CI01" [shape=circle, label="I", width=0.35, fixedsize=true];
-  "C:CI01" -- "A:COMPORTER" [style=dashed, len=1.0];
-  "C:CI01" -- "A:PROPOSER_OPTION" [style=dashed, len=1.0];
-  "C:CI01" -- "A:PORTER_SUR" [style=dashed, len=1.0];
-  "C:CI02" [shape=circle, label="I", width=0.35, fixedsize=true];
-  "C:CI02" -- "A:TEINTE_EXTERIEURE" [style=dashed, len=1.0];
-  "C:CI02" -- "A:TEINTE_INTERIEURE" [style=dashed, len=1.0];
-  "C:CI02" -- "A:PROPOSER_COULEUR" [style=dashed, len=1.0];
-  "C:CI02" -- "A:PORTER_SUR" [style=dashed, len=1.0];
-  "C:CI03" [shape=circle, label="I", width=0.35, fixedsize=true];
-  "C:CI03" -- "A:FIGURER" [style=dashed, len=1.0];
-  "C:CI03" -- "A:ADRESSER" [style=dashed, len=1.0];
-  "C:CI03" -- "A:PORTER_SUR" [style=dashed, len=1.0];
-  "C:CI03" -- "A:FABRIQUER" [style=dashed, len=1.0];
-  "C:CI04" [shape=circle, label="X", width=0.35, fixedsize=true];
-  "C:CI04" -- "A:CONCLURE" [style=dashed, len=1.0];
-  "C:CI04" -- "A:SUIVI_APRES_VENTE" [style=dashed, len=1.0];
+  "C:CI01" [shape=circle, label="I", width=0.4, fixedsize=true, fontsize=8, color="#8a8a8a", fontcolor="#8a8a8a"];
+  "C:CI01" -- "A:COMPORTER" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI01" -- "A:PROPOSER_OPTION" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI01" -- "A:PORTER_SUR" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI02" [shape=circle, label="I", width=0.4, fixedsize=true, fontsize=8, color="#8a8a8a", fontcolor="#8a8a8a"];
+  "C:CI02" -- "A:TEINTE_EXTERIEURE" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI02" -- "A:TEINTE_INTERIEURE" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI02" -- "A:PROPOSER_COULEUR" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI02" -- "A:PORTER_SUR" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI03" [shape=circle, label="I", width=0.4, fixedsize=true, fontsize=8, color="#8a8a8a", fontcolor="#8a8a8a"];
+  "C:CI03" -- "A:FIGURER" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI03" -- "A:ADRESSER" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI03" -- "A:PORTER_SUR" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI03" -- "A:FABRIQUER" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
+  "C:CI04" [shape=circle, label="CIF", width=0.4, fixedsize=true, fontsize=8, color="#8a8a8a", fontcolor="#8a8a8a"];
+  "C:CI04" -- "A:PROGRAMMER" [style=dashed, color="#8a8a8a", penwidth=0.6, len=0.5];
 }

@@ -9,12 +9,13 @@ from __future__ import annotations
 
 from html import escape
 
-from .model import ActorKind, Association, ConstraintKind, Entity, FlowDiagram, Mcd
+from .model import ActorKind, Association, ConstraintKind, Entity, FlowDiagram, Mcd, McdView
 
 _FONT = "Helvetica"
 _ENTITY_HEADER = "#dbe7f5"
 _ASSOC_FILL = "#fdf3d8"
 _EXTERNAL_FILL = "#eeeeee"
+_CONSTRAINT = "#8a8a8a"  # constraints stay readable without competing with the structure
 
 
 def _q(*lines: str) -> str:
@@ -45,18 +46,33 @@ def _association_label(a: Association) -> str:
     return "<" + "<BR/>".join(parts) + ">"
 
 
-def mcd_to_dot(mcd: Mcd) -> str:
+def mcd_to_dot(mcd: Mcd, view: McdView | None = None) -> str:
+    """Whole MCD, or one view: its entities plus, greyed, the entities its associations reach.
+
+    Inter-association constraints are drawn on the whole MCD only, where all their associations appear.
+    """
+    shown = set(view.entities) if view else {e.code for e in mcd.entities}
+    associations = [a for a in mcd.associations if any(r.entity in shown for r in a.roles)]
+    reached = {r.entity for a in associations for r in a.roles} - shown
+    title = f"{mcd.name} — {view.label}" if view else mcd.name
+
     lines = [
-        f"// {mcd.name} — généré par merise, ne pas modifier à la main",
+        f"// {title} — généré par merise, ne pas modifier à la main",
         "graph MCD {",
-        '  layout=neato; overlap=false; sep="+18"; splines=true; esep="+6";',
-        f'  graph [fontname="{_FONT}", label={_q(mcd.name)}, labelloc=t, fontsize=18, pad=0.4];',
+        '  layout=neato; overlap=vpsc; sep="+6"; splines=true; esep="+3"; mode=major;',
+        f'  graph [fontname="{_FONT}", label={_q(title)}, labelloc=t, fontsize=18, pad=0.4];',
         f'  node [fontname="{_FONT}", fontsize=10];',
-        f'  edge [fontname="{_FONT}", fontsize=10, len=1.6];',
+        f'  edge [fontname="{_FONT}", fontsize=10, len=0.55];',
     ]
     for e in mcd.entities:
-        lines.append(f"  {_node_id('E', e.code)} [shape=plaintext, label={_entity_label(e)}];")
-    for a in mcd.associations:
+        if e.code in shown:
+            lines.append(f"  {_node_id('E', e.code)} [shape=plaintext, label={_entity_label(e)}];")
+        elif e.code in reached:
+            lines.append(
+                f'  {_node_id("E", e.code)} [shape=box, style=dashed, color="{_CONSTRAINT}", '
+                f'fontcolor="{_CONSTRAINT}", label={_q(e.code)}];'
+            )
+    for a in associations:
         lines.append(
             f'  {_node_id("A", a.code)} [shape=ellipse, style=filled, fillcolor="{_ASSOC_FILL}", '
             f"label={_association_label(a)}];"
@@ -68,18 +84,25 @@ def mcd_to_dot(mcd: Mcd) -> str:
                 f"  {_node_id('A', a.code)} -- {_node_id('E', role.entity)} [label={label}, id={_q(f'{a.code}.{i}')}];"
             )
     for s in mcd.specializations:
+        if s.parent not in shown:
+            continue
         spec = _node_id("S", s.parent)
         lines.append(f"  {spec} [shape=triangle, label={_q(s.kind.value or ' ')}, width=0.5, height=0.45];")
         lines.append(f"  {spec} -- {_node_id('E', s.parent)} [dir=forward, arrowhead=normal];")
         for child in s.children:
             lines.append(f"  {_node_id('E', child)} -- {spec};")
     for c in mcd.constraints:
-        if c.kind is ConstraintKind.VALUE or not c.associations:
-            continue  # value constraints are documented, not drawn
+        if view is not None or c.kind is ConstraintKind.VALUE or not c.associations:
+            continue  # views show structure only; value constraints are documented, not drawn
         node = _node_id("C", c.code)
-        lines.append(f"  {node} [shape=circle, label={_q(c.kind.value)}, width=0.35, fixedsize=true];")
+        lines.append(
+            f"  {node} [shape=circle, label={_q(c.kind.value)}, width=0.4, fixedsize=true, "
+            f'fontsize=8, color="{_CONSTRAINT}", fontcolor="{_CONSTRAINT}"];'
+        )
         for code in c.associations:
-            lines.append(f"  {node} -- {_node_id('A', code)} [style=dashed, len=1.0];")
+            lines.append(
+                f'  {node} -- {_node_id("A", code)} [style=dashed, color="{_CONSTRAINT}", penwidth=0.6, len=0.5];'
+            )
     lines.append("}")
     return "\n".join(lines) + "\n"
 

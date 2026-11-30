@@ -7,6 +7,7 @@ voir la [feuille de route](../PHASES.md).
 
 | Livrable | Document | État |
 |---|---|---|
+| Introduction | [00-introduction.md](00-introduction.md) | ✅ |
 | L1 Champ de l'étude | [01-champ-etude.md](01-champ-etude.md) | ✅ |
 | L2 Activité et structure (volumétrie, acteurs, unités) | [02-activite-structure.md](02-activite-structure.md) | ✅ |
 | L3 Diagramme des flux actuel | [03-flux-actuel.md](03-flux-actuel.md) | ✅ |

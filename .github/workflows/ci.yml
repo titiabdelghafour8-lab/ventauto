@@ -57,10 +57,33 @@ jobs:
       - name: Documentation générée à jour
         run: python -m merise build model docs/generated --check --strict
       - name: Diagrammes à jour
-        run: python -m merise render docs/generated docs/diagrams --check
+        run: python -m merise render docs/generated docs/sources -o docs/diagrams --check
       - name: Rendu PNG
-        run: python -m merise render docs/generated build/diagrams --formats png svg
+        run: python -m merise render docs/generated docs/sources -o build/diagrams --formats png svg
       - uses: actions/upload-artifact@v5
         with:
           name: diagrammes
           path: build/diagrams
+
+  report:
+    name: Rapport Word
+    runs-on: ubuntu-24.04
+    needs: [tooling, model]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Graphviz et Pandoc
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q graphviz
+          wget -q https://github.com/jgm/pandoc/releases/download/3.6.4/pandoc-3.6.4-1-amd64.deb
+          sudo dpkg -i pandoc-3.6.4-1-amd64.deb
+      - run: python -m pip install -e .
+      - name: Rapport de l'Étape 1
+        run: python -m report build report/etape1.yaml
+      - uses: actions/upload-artifact@v5
+        with:
+          name: rapport-etape1
+          path: build/rapport/Ventauto-Etape1.docx

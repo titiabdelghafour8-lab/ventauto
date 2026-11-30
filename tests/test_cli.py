@@ -85,12 +85,12 @@ def test_render_without_graphviz(model: Path, tmp_path: Path, monkeypatch: pytes
     out = tmp_path / "gen"
     cli.main(["build", str(model), str(out)])
     monkeypatch.setattr(shutil, "which", lambda _: None)
-    assert cli.main(["render", str(out), str(tmp_path / "img")]) == 1
+    assert cli.main(["render", str(out), "-o", str(tmp_path / "img")]) == 1
 
 
 def test_render_without_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(shutil, "which", lambda _: "dot")
-    assert cli.main(["render", str(tmp_path), str(tmp_path / "img")]) == 1
+    assert cli.main(["render", str(tmp_path), "-o", str(tmp_path / "img")]) == 1
 
 
 def test_render_invokes_graphviz(model: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -104,7 +104,7 @@ def test_render_invokes_graphviz(model: Path, tmp_path: Path, monkeypatch: pytes
         Path(cmd[cmd.index("-o") + 1]).write_text('<?xml version="1.0"?>\n<svg/>\n', encoding="utf-8")
 
     monkeypatch.setattr(cli.subprocess, "run", fake_run)
-    assert cli.main(["render", str(out), str(tmp_path / "img"), "--formats", "svg", "png"]) == 0
+    assert cli.main(["render", str(out), "-o", str(tmp_path / "img"), "--formats", "svg", "png"]) == 0
     targets = sorted(Path(c[c.index("-o") + 1]).name for c in calls)
     assert targets == ["vue-flux.png", "vue-flux.svg", "vue-mcd.png", "vue-mcd.svg"]
     assert all("-Gdpi=160" in c for c in calls if c[1] == "-Tpng")
@@ -114,7 +114,7 @@ def test_render_invokes_graphviz(model: Path, tmp_path: Path, monkeypatch: pytes
 def test_render_real_graphviz(model: Path, tmp_path: Path) -> None:
     out = tmp_path / "gen"
     cli.main(["build", str(model), str(out)])
-    assert cli.main(["render", str(out), str(tmp_path / "img"), "--formats", "svg"]) == 0
+    assert cli.main(["render", str(out), "-o", str(tmp_path / "img"), "--formats", "svg"]) == 0
     assert (tmp_path / "img" / "vue-mcd.svg").read_text(encoding="utf-8").lstrip().startswith("<?xml")
 
 
@@ -135,23 +135,23 @@ def test_svg_stamp_and_check(
 ) -> None:
     out, img = tmp_path / "gen", tmp_path / "img"
     cli.main(["build", str(model), str(out)])
-    assert cli.main(["render", str(out), str(img), "--check"]) == 1  # nothing rendered yet
+    assert cli.main(["render", str(out), "-o", str(img), "--check"]) == 1  # nothing rendered yet
 
     def fake_run(cmd: list[str], check: bool) -> None:
         Path(cmd[cmd.index("-o") + 1]).write_text("<svg/>", encoding="utf-8")
 
     monkeypatch.setattr(shutil, "which", lambda _: "dot")
     monkeypatch.setattr(cli.subprocess, "run", fake_run)
-    assert cli.main(["render", str(out), str(img)]) == 0
+    assert cli.main(["render", str(out), "-o", str(img)]) == 0
     stamped = (img / "vue-mcd.svg").read_text(encoding="utf-8")
     assert stamped.startswith("<!-- merise-source-sha256: ")
     capsys.readouterr()
-    assert cli.main(["render", str(out), str(img), "--check"]) == 0
+    assert cli.main(["render", str(out), "-o", str(img), "--check"]) == 0
     assert "2 image(s) à jour" in capsys.readouterr().out
 
     (out / "vue" / "mcd.dot").write_text("graph changed {}", encoding="utf-8")
     (img / "ancien.svg").write_text("<svg/>", encoding="utf-8")
-    assert cli.main(["render", str(out), str(img), "--check"]) == 1
+    assert cli.main(["render", str(out), "-o", str(img), "--check"]) == 1
     err = capsys.readouterr().err
     assert "périmé" in err
     assert "orphelin" in err
@@ -162,3 +162,23 @@ def test_source_hash_ignores_line_endings(tmp_path: Path) -> None:
     unix.write_bytes(b"graph {\n}\n")
     windows.write_bytes(b"graph {\r\n}\r\n")
     assert cli.source_hash(unix) == cli.source_hash(windows)
+
+
+def test_render_several_source_folders(
+    model: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out, extra, img = tmp_path / "gen", tmp_path / "sources", tmp_path / "img"
+    cli.main(["build", str(model), str(out)])
+    extra.mkdir()
+    (extra / "organigramme.dot").write_text("digraph O {}", encoding="utf-8")
+
+    def fake_run(cmd: list[str], check: bool) -> None:
+        Path(cmd[cmd.index("-o") + 1]).write_text("<svg/>", encoding="utf-8")
+
+    monkeypatch.setattr(shutil, "which", lambda _: "dot")
+    monkeypatch.setattr(cli.subprocess, "run", fake_run)
+    assert cli.main(["render", str(out), str(extra), "-o", str(img)]) == 0
+    assert sorted(p.name for p in img.glob("*.svg")) == ["organigramme.svg", "vue-flux.svg", "vue-mcd.svg"]
+    capsys.readouterr()
+    assert cli.main(["render", str(out), str(extra), "-o", str(img), "--check"]) == 0
+    assert cli.main(["render", str(out), "-o", str(img), "--check"]) == 1  # organigramme seen as orphan

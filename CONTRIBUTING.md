@@ -8,12 +8,15 @@
 | `dev/<membre>` | Branche de travail de chaque membre. Rebasée régulièrement sur `main`. |
 
 Flux : travailler sur sa branche → `make check` → push → PR vers `main` → revue d'un autre
-membre → fusion (squash) → rebase des autres branches.
+membre → fusion par **commit de merge** (pas de squash : les branches `dev/<membre>` sont
+durables et restent ainsi ancêtres de `main`) → chacun se met à jour en avance rapide.
 
 ```bash
 git fetch origin
-git rebase origin/main
+git merge --ff-only origin/main   # ou `git rebase origin/main` si des commits locaux non poussés existent
 ```
+
+Jamais de `push --force` sur une branche partagée ni sur `main`.
 
 ## Commits
 
@@ -26,7 +29,7 @@ Un commit = un changement cohérent. Jamais de secret (wallet Oracle, mot de pas
 ```bash
 python -m pip install -e ".[dev]"
 make check      # lint + typage + tests + validation du modèle + doc générée à jour
-make render     # rendu SVG des diagrammes dans build/ (nécessite Graphviz)
+make render     # régénère docs/generated et les SVG de docs/diagrams (nécessite Graphviz)
 ```
 
 Sous Windows sans `make` : `python -m merise check model` puis `python -m pytest`.
@@ -34,7 +37,7 @@ Sous Windows sans `make` : `python -m merise check model` puis `python -m pytest
 ## Modifier le modèle MERISE
 
 1. Éditer `model/**/*.yaml` (jamais les fichiers de `docs/generated/`).
-2. `python -m merise build model docs/generated` régénère diagrammes (DOT) et dictionnaires.
+2. `make render` régénère sources DOT, dictionnaires et images SVG.
 3. Committer modèle **et** fichiers générés ensemble — la CI échoue sinon.
 
 Toute nouvelle hypothèse va dans `model/hypotheses.yaml` avec sa justification ; toute

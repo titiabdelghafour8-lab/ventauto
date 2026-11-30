@@ -1,8 +1,9 @@
 PY ?= python
 MODEL := model
 GEN := docs/generated
+SRC := docs/sources
 
-.PHONY: check lint type test model images docs render
+.PHONY: check lint type test model images docs render report
 
 check: lint type test model images
 
@@ -24,8 +25,10 @@ docs:
 	$(PY) -m merise build $(MODEL) $(GEN)
 
 images:
-	$(PY) -m merise render $(GEN) docs/diagrams --check
+	$(PY) -m merise render $(GEN) $(SRC) -o docs/diagrams --check
 
 render: docs
-	$(PY) -m merise render $(GEN) docs/diagrams
-	$(PY) -m merise render $(GEN) build/diagrams --formats png
+	$(PY) -m merise render $(GEN) $(SRC) -o docs/diagrams
+
+report:
+	$(PY) -m report build report/etape1.yaml

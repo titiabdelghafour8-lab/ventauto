@@ -208,3 +208,13 @@ def test_duplicate_rules_and_orphan_data_rule(issues_for: Callable[..., list[Iss
 def test_issue_str() -> None:
     issue = Issue("MCD001", Severity.ERROR, "m", "msg")
     assert str(issue) == "[MCD001] erreur — m : msg"
+
+
+def test_views(issues_for: Callable[..., list[Issue]], mcd_data: dict[str, Any]) -> None:
+    mcd_data["views"] = [
+        {"code": "v1", "label": "Vue 1", "entities": ["CLIENT", "GHOST"]},
+        {"code": "v1", "label": "Doublon", "entities": ["CLIENT"]},
+    ]
+    issues = issues_for(mcd_data)
+    assert [i.code for i in issues if i.code == "MCD018"] == ["MCD018", "MCD018"]
+    assert [i.where for i in issues if i.code == "MCD019"] == ["MCD test › COMMANDE"]

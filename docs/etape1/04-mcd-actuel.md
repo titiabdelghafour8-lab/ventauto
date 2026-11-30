@@ -5,11 +5,19 @@ Source unique : [`model/actuel/mcd.yaml`](../../model/actuel/mcd.yaml). Le diagr
 et les [hypothèses](../generated/hypotheses.md) en sont générés ; leur cohérence est vérifiée
 automatiquement (identifiants, unicité des propriétés, cardinalités, références aux règles).
 
-![MCD — situation actuelle](../diagrams/actuel-mcd.svg)
+Pour rester lisible, le MCD est présenté en **deux vues** par domaine ; les entités d'une autre
+vue atteintes par une association apparaissent en pointillés gris. Le **MCD complet**, avec les
+contraintes inter-associations, suit les deux vues.
+
+![MCD — organisation commerciale et prospection](../diagrams/actuel-mcd-organisation-prospection.svg)
+
+![MCD — commandes, catalogue et constructeurs](../diagrams/actuel-mcd-commande-catalogue.svg)
+
+![MCD complet — situation actuelle](../diagrams/actuel-mcd.svg)
 
 **Notation** : entités en rectangles (identifiant souligné), associations en ellipses,
 cardinalités `min,max` côté entité, `(R)` pour l'identification relative, triangle `XT` pour
-une spécialisation avec partition, cercles `I` (inclusion) et `X` (exclusion) pour les contraintes
+une spécialisation avec partition, cercles gris `I` (inclusion) et `CIF` (intégrité fonctionnelle) pour les contraintes
 inter-associations.
 
 ## 4.1 Démarche
@@ -72,7 +80,7 @@ facture, constructeur.
 | PROGRAMMER (ternaire) | VENDEUR 0,n — CLIENT_PROSPECT 0,n — SEMAINE 1,n | Une ligne de liste = (vendeur, client, semaine) (RG09). Une semaine n'existe que si elle est programmée. |
 | ETABLIR | VENDEUR 0,n — RAPPORT_VISITE 1,1 | Un rapport a un seul auteur (H11). |
 | CONCERNER | RAPPORT_VISITE 1,1 — CLIENT_PROSPECT 0,n | Un rapport porte sur un client (H11). |
-| CONCLURE | RAPPORT_VISITE 0,1 — COMMANDE 1,1 | Toute commande naît d'une visite « C » ; une visite au plus une commande (H06). Le client et le vendeur de la commande se déduisent du rapport : pas d'association redondante. |
+| CONCLURE | RAPPORT_VISITE 0,1 — COMMANDE 1,1 | Toute commande naît d'une visite de résultat « C », de prospection ou d'après-vente (H06, H23) ; une visite au plus une commande. Le client et le vendeur de la commande se déduisent du rapport : pas d'association redondante. |
 | PORTER_SUR | COMMANDE 1,1 — MODELE 0,n | Un bon porte sur un véhicule d'un modèle (RG25). |
 | TEINTE_EXTERIEURE / TEINTE_INTERIEURE | COMMANDE 1,1 — COULEUR 0,n | Une couleur extérieure et une intérieure par bon (RG25). |
 | COMPORTER | COMMANDE 0,n — OPTION 0,n, porte `prix_option_applique` | Options choisies au prix de la signature (RG23, H08). La propriété dépend du couple (commande, option). |
@@ -97,7 +105,10 @@ Les plus structurantes :
 - **CI01 (inclusion)** — les options d'une commande appartiennent au modèle commandé.
 - **CI02 (inclusion)** — les couleurs de la commande sont proposées pour ce modèle et du bon type.
 - **CI03 (inclusion)** — un relevé ne contient que des commandes de modèles du constructeur destinataire.
-- **CI04 (exclusion)** — un rapport conclut une commande *ou* assure un suivi après-vente.
+- **CI04 (CIF)** — sur la ternaire PROGRAMMER, (client, semaine) → vendeur : une semaine donnée,
+  un client ne figure que sur la liste d'un seul vendeur.
+- **CI05** — un rapport qui conclut une commande a pour résultat C ; une visite après-vente porte
+  sur une commande et peut elle-même conclure une nouvelle commande (réachat, H23).
 - **CI07** — au plus deux visites après-vente par commande, par le vendeur de la vente, après livraison.
 
 ## 4.5 Données calculées
@@ -109,14 +120,27 @@ un bon de commande et ses totaux.
 
 ## 4.6 Hypothèses complémentaires
 
-L'énoncé laisse des points ouverts ; 22 hypothèses justifiées sont retenues et tracées dans
-[hypotheses.md](../generated/hypotheses.md). Les plus déterminantes pour le MCD : H01
+L'énoncé laisse des points ouverts ; 23 hypothèses justifiées sont retenues et tracées dans la [liste des hypothèses](../generated/hypotheses.md) (en annexe du rapport). Les plus déterminantes pour le MCD : H01
 (vendeur sur un territoire), H06 (commande issue d'une visite), H08 (prix figés), H09 (couleurs
-codifiées), H12 (frais portés par le rapport), H18 (200 jours ouvrés).
+codifiées), H12 (frais portés par le rapport), H18 (200 jours ouvrés), H23 (réachat lors d'une
+visite après-vente).
 
-## 4.7 Chiffres du modèle
+## 4.7 Limites du modèle actuel
+
+Ce MCD décrit fidèlement l'organisation papier ; il en reprend donc les limites, à lever dans le
+MCD actualisé (L8) :
+
+- **pas d'historique** : affectation vendeur → territoire, rattachement client → territoire et
+  tarifs (prix catalogue) ne gardent que la valeur courante ;
+- **frais non qualifiés** : la nature des frais (déplacement, restaurant) n'est pas mémorisée,
+  le plafond de 750 DH/semaine est invérifiable (H12) ;
+- **rendez-vous non mémorisés** (H17) ; **paie** hors domaine (pas de bulletin ni de paramètres
+  SMIG / taux datés) ;
+- **une seule région** implicite.
+
+## 4.8 Chiffres du modèle
 
 15 entités (dont 2 sous-types), 19 associations (dont 1 ternaire et 1 porteuse de propriété),
 1 spécialisation, 9 contraintes d'intégrité, 11 données calculées, 26 règles de gestion
 (16 portant sur les données, toutes rattachées au MCD ; 6 sur les traitements, reprises au MCT en
-phase 2 ; 4 d'organisation).
+phase 2 ; 4 d'organisation), 23 hypothèses.

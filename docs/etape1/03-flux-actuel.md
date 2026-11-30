@@ -8,7 +8,7 @@ leur description complète (émetteur, récepteur, support, fréquence) est gén
 
 ![Diagramme des flux — situation actuelle](../diagrams/actuel-flux.svg)
 
-## Lecture par processus
+## 3.1 Lecture par processus
 
 | Processus | Flux | Description |
 |---|---|---|
@@ -22,7 +22,7 @@ leur description complète (émetteur, récepteur, support, fréquence) est gén
 Les encaissements (acompte à la commande, solde à la livraison) relèvent de la trésorerie,
 exclue du domaine ([L1](01-champ-etude.md)) : ils ne figurent pas sur le diagramme.
 
-## Observations
+## 3.2 Observations
 
 - Le **chef de territoire est le nœud central** du système : 9 des 18 flux le traversent
   (1, 5, 6, 7, 11, 12, 14, 16, 17), ce que confirme la charge calculée au

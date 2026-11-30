@@ -31,6 +31,7 @@ livrables de recueil de la situation actuelle.
   vérification que la documentation générée est à jour, rendu SVG en artefact.
 - L1 champ de l'étude · L2 activité & structure (volumétrie) · L3 diagramme des flux actuel ·
   L4 MCD actuel + hypothèses justifiées · L5 synthèse et bilan.
+- Générateur du rapport Word (`report`) ; revue de phase ([revue P1](revues/2026-11-30-revue-P1.md)).
 
 **DoD** : `make check` vert en local et en CI ; modèle actuel sans erreur de validation ;
 chaque règle de gestion de l'énoncé recensée et rattachée au modèle.
@@ -49,7 +50,8 @@ chaque règle de gestion de l'énoncé recensée et rattachée au modèle.
 ## P3 — Étude détaillée & rapport Étape 1
 
 - L13–L16 : descriptions exhaustives (MCD, MLD avec PK/FK, MCT, MOT VENTE).
-- Rapport Étape 1 (Word) assemblé automatiquement depuis les sources ; présentation.
+- Rapport Étape 1 (Word) : assemblé automatiquement dès P1 ([ADR-0005](adr/0005-rapport-genere.md)) et
+  enrichi à chaque phase ; finalisation (gabarit, relecture) et présentation.
 - Revue croisée par l'équipe ; tag `etape1-v1.0`.
 
 ## P4 — Socle base de données

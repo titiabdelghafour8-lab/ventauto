@@ -7,17 +7,18 @@ name = "ventauto-merise"
 version = "0.1.0"
 description = "Outillage MERISE du projet Ventauto (validation, diagrammes, documentation)"
 requires-python = ">=3.12"
-dependencies = ["PyYAML>=6.0"]
+dependencies = ["PyYAML>=6.0", "python-docx>=1.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.8", "mypy>=1.13", "types-PyYAML"]
 
 [project.scripts]
 merise = "merise.cli:main"
+ventauto-report = "report.build:main"
 
 [tool.setuptools]
 package-dir = { "" = "tools" }
-packages = ["merise"]
+packages = ["merise", "report"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -25,9 +26,9 @@ pythonpath = ["tools"]
 addopts = "-ra --strict-markers"
 
 [tool.coverage.run]
-source = ["merise"]
+source_pkgs = ["merise", "report"]  # packages, not the report/ manifest folder
 branch = true
-omit = ["*/merise/__main__.py"]  # exercised in a subprocess by test_module_entry_point
+omit = ["*/__main__.py"]  # exercised in a subprocess by test_module_entry_point
 
 [tool.coverage.report]
 fail_under = 90
@@ -46,4 +47,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # French text legitimately uses typogra
 [tool.mypy]
 strict = true
 mypy_path = "tools"
-packages = ["merise"]
+packages = ["merise", "report"]
+
+[[tool.mypy.overrides]]
+module = ["docx", "docx.*"]
+ignore_missing_imports = true

@@ -112,8 +112,7 @@ un bon de commande et ses totaux.
 
 ## 4.6 Hypothèses complémentaires
 
-L'énoncé laisse des points ouverts ; 23 hypothèses justifiées sont retenues et tracées dans
-[hypotheses.md](../generated/hypotheses.md). Les plus déterminantes pour le MCD : H01
+L'énoncé laisse des points ouverts ; 23 hypothèses justifiées sont retenues et tracées dans la [liste des hypothèses](../generated/hypotheses.md) (en annexe du rapport). Les plus déterminantes pour le MCD : H01
 (vendeur sur un territoire), H06 (commande issue d'une visite), H08 (prix figés), H09 (couleurs
 codifiées), H12 (frais portés par le rapport), H18 (200 jours ouvrés), H23 (réachat lors d'une
 visite après-vente).

@@ -12,6 +12,7 @@ Système de gestion commerciale (vente et après-vente) de **Ventauto**, distrib
 | Feuille de route (phases P1 → P10) | [docs/PHASES.md](docs/PHASES.md) |
 | Étape 1 — étude préalable | [docs/etape1/](docs/etape1/README.md) |
 | Décisions d'architecture | [docs/adr/](docs/adr/) |
+| Rapport Word | construit par la CI (artefact `rapport-etape1`) ou `make report` |
 | Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
 ## Organisation du dépôt
@@ -28,6 +29,8 @@ docs/
   diagrams/           SVG rendus par Graphviz (marqués par le hash de leur source)
   specs/ adr/         spécifications et décisions d'architecture
 tools/merise/       outillage Python : validation, génération, rendu
+tools/report/       assemblage du rapport Word (manifestes dans report/)
+report/             manifestes des rapports (chapitres, annexes)
 tests/              tests de l'outillage, du modèle et de la documentation
 ```
 
@@ -37,6 +40,7 @@ tests/              tests de l'outillage, du modèle et de la documentation
 python -m pip install -e ".[dev]"
 make check     # lint, typage, tests, validation du modèle, docs et images à jour
 make render    # régénère docs/generated et docs/diagrams (Graphviz requis)
+make report    # construit build/rapport/Ventauto-Etape1.docx (Pandoc + Graphviz requis)
 ```
 
 Sous Windows sans `make` :
@@ -45,5 +49,6 @@ Sous Windows sans `make` :
 python -m merise check model --strict
 python -m merise build model docs/generated
 python -m merise render docs/generated docs/sources -o docs/diagrams
+python -m report build report/etape1.yaml
 python -m pytest
 ```

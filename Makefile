@@ -3,7 +3,7 @@ MODEL := model
 GEN := docs/generated
 SRC := docs/sources
 
-.PHONY: check lint type test model images docs render
+.PHONY: check lint type test model images docs render report
 
 check: lint type test model images
 
@@ -29,3 +29,6 @@ images:
 
 render: docs
 	$(PY) -m merise render $(GEN) $(SRC) -o docs/diagrams
+
+report:
+	$(PY) -m report build report/etape1.yaml

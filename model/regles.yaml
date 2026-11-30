@@ -1,0 +1,134 @@
+# Règles de gestion extraites de l'énoncé (situation actuelle).
+# kind : donnees (prise en compte par le MCD) | traitement (MCT/MOT, phase 2) | organisation (contexte)
+# source : section de l'énoncé ou document annexe.
+rules:
+  - code: RG01
+    kind: donnees
+    source: "§2"
+    text: La région de Casablanca-Settat est découpée en 20 territoires de vente.
+  - code: RG02
+    kind: donnees
+    source: "§1, §2"
+    text: >-
+      Chaque territoire est placé sous la responsabilité d'un seul chef de territoire ;
+      un chef de territoire est responsable de 5 territoires.
+  - code: RG03
+    kind: organisation
+    source: "§2"
+    text: Le service marketing regroupe l'ensemble des chefs de territoire.
+  - code: RG04
+    kind: donnees
+    source: "§2"
+    text: Sur chaque territoire opère une équipe de vendeurs.
+  - code: RG05
+    kind: donnees
+    source: "§2"
+    text: Un vendeur est soit salarié de la société, soit indépendant multicarte (travaillant aussi pour d'autres sociétés).
+  - code: RG06
+    kind: donnees
+    source: "§2 Rémunération"
+    text: Un vendeur salarié perçoit un fixe égal au SMIG et une commission sur le chiffre d'affaires réalisé.
+  - code: RG07
+    kind: donnees
+    source: "§2 Rémunération"
+    text: Un vendeur indépendant multicarte est rémunéré uniquement à la commission.
+  - code: RG08
+    kind: traitement
+    source: "§2 Rémunération"
+    text: >-
+      Les frais de tous les vendeurs sont remboursés de la même manière, sur note de frais
+      accompagnée du rapport de visite.
+  - code: RG09
+    kind: donnees
+    source: "§3.1, doc. 1"
+    text: >-
+      Chaque semaine, le chef de territoire établit pour chaque vendeur la liste des clients et
+      prospects à visiter, extraite du fichier général clients-prospects.
+  - code: RG10
+    kind: donnees
+    source: "§3.2, doc. 5"
+    text: >-
+      Toute visite donne lieu à un rapport de visite mentionnant le résultat : commande ferme (C),
+      demande d'essai (E), nouveau rendez-vous (R), envoi de documentation (D) ou refus (N).
+  - code: RG11
+    kind: organisation
+    source: "§3.2"
+    text: Le rapport de visite est établi en 2 exemplaires (vendeur, service marketing).
+  - code: RG12
+    kind: donnees
+    source: "§3.3, doc. 6"
+    text: >-
+      En cas de commande ferme, le vendeur rédige un bon de commande précisant notamment le modèle,
+      les couleurs et les options ; il est signé par le client et établi en 3 exemplaires
+      (client, vendeur, service marketing).
+  - code: RG13
+    kind: donnees
+    source: "§1"
+    text: Chaque modèle propose une dizaine d'options ; chaque option est propre à un seul modèle.
+  - code: RG14
+    kind: traitement
+    source: "§3.4"
+    text: >-
+      Chaque jour, le chef de territoire traite les rapports de visite : la fiche client-prospect est
+      mise à jour ; en cas de commande, un double du bon de commande est rangé avec la fiche.
+  - code: RG15
+    kind: organisation
+    source: "§3.4"
+    text: Les demandes d'essai et de documentation sont traitées par le chef de territoire et sont hors du périmètre de l'étude.
+  - code: RG16
+    kind: donnees
+    source: "§3.4"
+    text: >-
+      Après vérification, les commandes sont transmises au service vente qui met à jour l'échéancier
+      des véhicules à livrer.
+  - code: RG17
+    kind: donnees
+    source: "§3.4"
+    text: >-
+      Deux fois par semaine, un relevé de commandes est adressé au constructeur pour l'envoi des
+      véhicules, et les factures sont élaborées.
+  - code: RG18
+    kind: traitement
+    source: "§3.5, doc. 5"
+    text: >-
+      Chaque semaine, les vendeurs transmettent leurs notes de frais (déplacements, restaurant) ;
+      les frais de restaurant sont plafonnés à 750 DH par semaine.
+  - code: RG19
+    kind: traitement
+    source: "§3.5"
+    text: >-
+      Après vérification par le chef de territoire, les notes de frais sont remboursées mensuellement
+      par la comptabilité, avec les commissions et salaires calculés à partir des bons de commande.
+  - code: RG20
+    kind: donnees
+    source: "§4"
+    text: >-
+      Après livraison, le client est revisité par le vendeur concerné : une première visite dans les
+      3 mois suivant l'achat, une seconde 3 ans après l'achat.
+  - code: RG21
+    kind: traitement
+    source: "§4, doc. 2"
+    text: Chaque mois, la liste des visites après-vente à effectuer est éditée et remise aux vendeurs concernés.
+  - code: RG22
+    kind: traitement
+    source: "§4"
+    text: Les rapports de visite après-vente donnent lieu à un état mensuel de suivi après-vente.
+  - code: RG23
+    kind: donnees
+    source: "doc. 6"
+    text: >-
+      Le bon de commande indique le prix TTC du véhicule, le prix des options, le total, une remise
+      (taux) et/ou une reprise, le total à payer, l'acompte, le solde, la date de livraison prévue et
+      le mode de paiement (comptant, crédit ou leasing).
+  - code: RG24
+    kind: organisation
+    source: "§3.2"
+    text: Le vendeur peut prendre un rendez-vous préalable (notamment pour les sociétés) ou visiter directement le client.
+  - code: RG25
+    kind: donnees
+    source: "§3.3, doc. 6"
+    text: Une commande porte sur un seul véhicule d'un modèle donné, avec une couleur extérieure et une couleur intérieure.
+  - code: RG26
+    kind: donnees
+    source: "§1"
+    text: Ventauto distribue les véhicules de plusieurs constructeurs étrangers ; chaque modèle est celui d'un constructeur.

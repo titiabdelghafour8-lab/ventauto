@@ -453,7 +453,7 @@ layout:
     VENDEUR_INDEPENDANT: [12.5, 10.4]
     SUIVRE: [3.75, 6.6]
     PROGRAMMER: [3.75, 8.4]
-    SEMAINE: [3.75, 10.6]
+    SEMAINE: [3.75, 10.2]
     RAPPORT_VISITE: [3.75, 15.6]
     COMMANDE: [3.75, 21.2]
     FACTURE: [-3.5, 21.2]

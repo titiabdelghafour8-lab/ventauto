@@ -12,8 +12,8 @@ graph MCD {
   "E:NOTE_FRAIS" [shape=plaintext, pos="7.500,-6.200!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>NOTE_FRAIS</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_note</U><BR/>statut_note<BR/>date_validation_note</TD></TR></TABLE>>];
   "E:LIGNE_FRAIS" [shape=plaintext, pos="7.500,-10.100!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>LIGNE_FRAIS</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_ligne</U><BR/>date_frais<BR/>nature_frais<BR/>montant_frais<BR/>justificatif_frais</TD></TR></TABLE>>];
   "E:COMMANDE" [shape=box, style="dashed,filled", fillcolor=white, color="#8a8a8a", fontcolor="#8a8a8a", pos="1.875,-12.200!", label="COMMANDE"];
-  "E:SMIG" [shape=plaintext, pos="11.000,-9.300!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>SMIG</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>date_effet_smig</U><BR/>montant_smig_mensuel</TD></TR></TABLE>>];
-  "E:BULLETIN_PAIE" [shape=plaintext, pos="11.000,-5.800!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>BULLETIN_PAIE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_bulletin</U><BR/>mois_paie<BR/>taux_commission_applique<BR/>ca_realise<BR/>montant_commission<BR/>montant_frais_rembourses<BR/>date_cloture</TD></TR></TABLE>>];
+  "E:SMIG" [shape=plaintext, pos="11.400,-9.300!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>SMIG</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>date_effet_smig</U><BR/>montant_smig_mensuel</TD></TR></TABLE>>];
+  "E:BULLETIN_PAIE" [shape=plaintext, pos="11.400,-5.800!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>BULLETIN_PAIE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_bulletin</U><BR/>mois_paie<BR/>taux_commission_applique<BR/>ca_realise<BR/>montant_commission<BR/>montant_frais_rembourses<BR/>date_cloture</TD></TR></TABLE>>];
   "A:PRENDRE_RDV" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="2.950,-6.300!", label=<<B>PRENDRE_RDV</B>>];
   "A:PRENDRE_RDV" -- "E:VENDEUR" [headlabel="0,n", id="PRENDRE_RDV.0"];
   "A:PRENDRE_RDV" -- "E:RENDEZ_VOUS" [headlabel="1,1", id="PRENDRE_RDV.1"];
@@ -47,13 +47,13 @@ graph MCD {
   "A:SUIVI_APRES_VENTE" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="0.675,-11.150!", label=<<B>SUIVI_APRES_VENTE</B>>];
   "A:SUIVI_APRES_VENTE" -- "E:RAPPORT_VISITE" [headlabel="0,1", id="SUIVI_APRES_VENTE.0"];
   "A:SUIVI_APRES_VENTE" -- "E:COMMANDE" [headlabel="0,n", id="SUIVI_APRES_VENTE.1"];
-  "A:PAYER" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="7.375,-5.350!", label=<<B>PAYER</B>>];
+  "A:PAYER" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="7.575,-5.350!", label=<<B>PAYER</B>>];
   "A:PAYER" -- "E:BULLETIN_PAIE" [headlabel="1,1", id="PAYER.0"];
   "A:PAYER" -- "E:VENDEUR" [headlabel="0,n", id="PAYER.1"];
-  "A:APPLIQUER_SMIG" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="11.000,-7.550!", label=<<B>APPLIQUER_SMIG</B>>];
+  "A:APPLIQUER_SMIG" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="11.400,-7.550!", label=<<B>APPLIQUER_SMIG</B>>];
   "A:APPLIQUER_SMIG" -- "E:BULLETIN_PAIE" [headlabel="0,1", id="APPLIQUER_SMIG.0"];
   "A:APPLIQUER_SMIG" -- "E:SMIG" [headlabel="0,n", id="APPLIQUER_SMIG.1"];
-  "A:REMBOURSER" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="9.250,-6.000!", label=<<B>REMBOURSER</B>>];
+  "A:REMBOURSER" [shape=ellipse, style=filled, fillcolor="#fdf3d8", pos="9.450,-6.000!", label=<<B>REMBOURSER</B>>];
   "A:REMBOURSER" -- "E:NOTE_FRAIS" [headlabel="0,1", id="REMBOURSER.0"];
   "A:REMBOURSER" -- "E:BULLETIN_PAIE" [headlabel="0,n", id="REMBOURSER.1"];
 }

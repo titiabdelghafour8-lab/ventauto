@@ -27,6 +27,7 @@ import yaml
 PAGE_W, PAGE_H = 16.6 / 2.54 * 72, 24.0 / 2.54 * 72  # A4 text area, in points
 BASE_FONT = 10.0
 FRAME_NODES = {"domaine"}  # drawn boundaries, not boxes
+MIN_GAP = 3.0  # points required between two boxes
 
 Point = tuple[float, float]
 Segment = tuple[Point, Point]
@@ -153,7 +154,8 @@ def measure(name: str, layout_json: dict[str, Any]) -> Metrics:
                 details.append(f"traversée : [{label(ends)}] sur {names.get(gvid)}")
     overlaps = 0
     for (ga, a), (gb, b) in combinations(boxes.items(), 2):
-        if boxes_overlap(a, b):
+        # boxes must keep a small gap: font metrics differ slightly between platforms
+        if boxes_overlap(a, b, tolerance=-MIN_GAP):
             overlaps += 1
             details.append(f"chevauchement : {names.get(ga)} / {names.get(gb)}")
     return Metrics(

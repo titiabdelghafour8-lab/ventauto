@@ -1,0 +1,50 @@
+# Contribuer à Ventauto
+
+## Branches
+
+| Branche | Rôle |
+|---|---|
+| `main` | Toujours livrable. Modifiée uniquement par Pull Request avec CI verte. |
+| `dev/<membre>` | Branche de travail de chaque membre. Rebasée régulièrement sur `main`. |
+
+Flux : travailler sur sa branche → `make check` → push → PR vers `main` → revue d'un autre
+membre → fusion (squash) → rebase des autres branches.
+
+```bash
+git fetch origin
+git rebase origin/main
+```
+
+## Commits
+
+Format [Conventional Commits](https://www.conventionalcommits.org/fr/) :
+`feat(model): …`, `fix(mcd): …`, `docs(etape1): …`, `test(tools): …`, `ci: …`.
+Un commit = un changement cohérent. Jamais de secret (wallet Oracle, mot de passe, `.env`).
+
+## Vérifications locales
+
+```bash
+python -m pip install -e ".[dev]"
+make check      # lint + typage + tests + validation du modèle + doc générée à jour
+make render     # rendu SVG des diagrammes dans build/ (nécessite Graphviz)
+```
+
+Sous Windows sans `make` : `python -m merise check model` puis `python -m pytest`.
+
+## Modifier le modèle MERISE
+
+1. Éditer `model/**/*.yaml` (jamais les fichiers de `docs/generated/`).
+2. `python -m merise build model docs/generated` régénère diagrammes (DOT) et dictionnaires.
+3. Committer modèle **et** fichiers générés ensemble — la CI échoue sinon.
+
+Toute nouvelle hypothèse va dans `model/hypotheses.yaml` avec sa justification ; toute
+règle de gestion dans `model/regles.yaml` avec sa source dans l'énoncé.
+
+## Décisions d'architecture
+
+Toute décision structurante fait l'objet d'un ADR dans `docs/adr/` (contexte, décision,
+conséquences). Un ADR accepté n'est pas réécrit : il est remplacé par un nouvel ADR.
+
+## Langue
+
+Documentation, modèle et interface en français. Code Python de l'outillage en anglais.

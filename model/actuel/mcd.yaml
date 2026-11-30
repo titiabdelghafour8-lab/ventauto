@@ -1,0 +1,429 @@
+name: MCD — situation actuelle
+description: >-
+  Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'elle fonctionne
+  aujourd'hui (fichiers et documents papier). Il sert de base à l'étude critique (bilan) et sera
+  actualisé en phase 2 pour la solution informatisée.
+
+entities:
+  - code: CHEF_TERRITOIRE
+    label: Chef de territoire
+    description: Membre du service marketing responsable de 5 territoires.
+    rules: [RG02]
+    attributes:
+      - {code: num_chef, label: Numéro du chef de territoire, type: integer, identifier: true}
+      - {code: nom_chef, label: Nom, type: string, length: 60}
+      - {code: prenom_chef, label: Prénom, type: string, length: 60}
+      - {code: tel_chef, label: Téléphone, type: string, length: 20, description: Figure sur la liste à prospecter (doc. 1).}
+
+  - code: TERRITOIRE
+    label: Territoire de vente
+    description: Subdivision géographique de la région (arrondissement, préfecture ou province).
+    rules: [RG01]
+    attributes:
+      - {code: code_territoire, label: Code territoire, type: string, length: 10, identifier: true}
+      - {code: nom_territoire, label: Nom du territoire, type: string, length: 60}
+
+  - code: VENDEUR
+    label: Vendeur (représentant)
+    description: Membre d'une équipe de territoire ; salarié ou indépendant multicarte.
+    rules: [RG04, RG05]
+    attributes:
+      - {code: num_vendeur, label: Numéro du représentant, type: integer, identifier: true}
+      - {code: nom_vendeur, label: Nom, type: string, length: 60}
+      - {code: prenom_vendeur, label: Prénom, type: string, length: 60}
+      - {code: adresse_vendeur, label: Adresse, type: string, length: 200}
+      - {code: tel_vendeur, label: Téléphone, type: string, length: 20}
+      - {code: taux_commission, label: Taux de commission, type: decimal, precision: 5, scale: 2,
+         description: "En % du CA réalisé (H10)."}
+    hypotheses: [H10]
+
+  - code: VENDEUR_SALARIE
+    label: Vendeur salarié
+    description: Perçoit un fixe égal au SMIG et une commission.
+    rules: [RG06]
+    attributes:
+      - {code: num_cnss, label: Numéro d'immatriculation CNSS, type: string, length: 20}
+      - {code: date_embauche, label: Date d'embauche, type: date}
+
+  - code: VENDEUR_INDEPENDANT
+    label: Vendeur indépendant multicarte
+    description: Rémunéré uniquement à la commission ; travaille aussi pour d'autres sociétés.
+    rules: [RG07]
+    attributes:
+      - {code: ice_independant, label: Identifiant commun de l'entreprise (ICE), type: string, length: 15}
+      - {code: date_debut_contrat, label: Date de début du contrat d'agent, type: date}
+
+  - code: CLIENT_PROSPECT
+    label: Client-prospect
+    description: Fiche du fichier général (doc. 4) ; ≈ 200 000 références.
+    hypotheses: [H02, H04, H05]
+    attributes:
+      - {code: num_client, label: Numéro client, type: integer, identifier: true}
+      - {code: civilite, label: Civilité, type: enum, values: [M, MME, MLLE], optional: true,
+         description: Sans objet pour une société.}
+      - {code: nom_client, label: Nom ou raison sociale, type: string, length: 100}
+      - {code: prenom_client, label: Prénom, type: string, length: 60, optional: true}
+      - {code: type_client, label: Type de client, type: enum, values: [PARTICULIER, SOCIETE],
+         description: Les sociétés font l'objet d'un rendez-vous préalable (RG24).}
+      - {code: profession, label: Profession, type: string, length: 60, optional: true}
+      - {code: adresse_client, label: Adresse, type: string, length: 200}
+      - {code: ville_client, label: Ville, type: string, length: 60}
+      - {code: tel_client, label: Téléphone, type: string, length: 20, optional: true}
+
+  - code: SEMAINE
+    label: Semaine de prospection
+    description: Période hebdomadaire de la liste à prospecter (doc. 1).
+    hypotheses: [H20]
+    attributes:
+      - {code: date_lundi, label: Date du lundi de la semaine, type: date, identifier: true}
+
+  - code: RAPPORT_VISITE
+    label: Rapport de visite
+    description: Compte rendu d'une visite de prospection ou d'après-vente (doc. 5), portant la note de frais.
+    rules: [RG10]
+    hypotheses: [H11, H12]
+    attributes:
+      - {code: num_rapport, label: Numéro du rapport, type: integer, identifier: true}
+      - {code: date_visite, label: Date de la visite, type: date}
+      - {code: type_visite, label: Type de visite, type: enum, values: [PROSPECTION, APRES_VENTE]}
+      - {code: resultat_visite, label: Résultat de la visite, type: enum, values: [C, E, R, N, D],
+         description: "C commande, E essai, R rendez-vous, N refus, D documentation."}
+      - {code: montant_frais, label: Montant de la note de frais (DH), type: decimal, precision: 8, scale: 2, optional: true}
+      - {code: justificatif_frais, label: Justificatif fourni, type: boolean, description: "O / N sur le doc. 5."}
+
+  - code: CONSTRUCTEUR
+    label: Constructeur
+    description: Constructeur étranger dont Ventauto distribue les véhicules.
+    rules: [RG26]
+    hypotheses: [H22]
+    attributes:
+      - {code: code_constructeur, label: Code constructeur, type: string, length: 10, identifier: true}
+      - {code: nom_constructeur, label: Nom, type: string, length: 60}
+      - {code: pays_constructeur, label: Pays, type: string, length: 60}
+      - {code: adresse_constructeur, label: Adresse d'envoi des relevés, type: string, length: 200}
+
+  - code: MODELE
+    label: Modèle (type de véhicule)
+    description: Une vingtaine de modèles au catalogue.
+    attributes:
+      - {code: code_modele, label: Code modèle, type: string, length: 10, identifier: true}
+      - {code: lib_modele, label: Désignation du modèle, type: string, length: 60}
+      - {code: prix_catalogue_ttc, label: Prix catalogue TTC (DH), type: decimal, precision: 12, scale: 2}
+
+  - code: OPTION
+    label: Option
+    description: Équipement optionnel propre à un modèle (≈ 10 par modèle) ; identifié relativement au modèle.
+    rules: [RG13]
+    attributes:
+      - {code: num_option, label: Numéro d'option dans le modèle, type: integer, identifier: true}
+      - {code: lib_option, label: Désignation de l'option, type: string, length: 80}
+      - {code: prix_option_ttc, label: Prix catalogue TTC (DH), type: decimal, precision: 10, scale: 2}
+
+  - code: COULEUR
+    label: Couleur
+    description: Teinte extérieure ou garnissage intérieur codifié.
+    hypotheses: [H09]
+    attributes:
+      - {code: code_couleur, label: Code couleur, type: string, length: 10, identifier: true}
+      - {code: lib_couleur, label: Libellé, type: string, length: 40}
+      - {code: type_couleur, label: Type, type: enum, values: [EXTERIEURE, INTERIEURE]}
+
+  - code: COMMANDE
+    label: Commande (bon de commande)
+    description: Bon de commande signé par le client (doc. 6) ; porte sur un seul véhicule.
+    rules: [RG12, RG16, RG23, RG25]
+    hypotheses: [H06, H07, H08, H19]
+    attributes:
+      - {code: num_commande, label: Numéro du bon de commande, type: integer, identifier: true}
+      - {code: date_commande, label: Date de la commande, type: date}
+      - {code: annee_vehicule, label: Année (millésime) du véhicule, type: integer}
+      - {code: prix_vehicule_ttc, label: Prix du véhicule TTC appliqué (DH), type: decimal, precision: 12, scale: 2,
+         description: Figé à la signature (H08).}
+      - {code: taux_remise, label: Taux de remise (%), type: decimal, precision: 5, scale: 2, optional: true}
+      - {code: lib_reprise, label: Véhicule repris, type: string, length: 100, optional: true}
+      - {code: montant_reprise, label: Montant de la reprise (DH), type: decimal, precision: 12, scale: 2, optional: true}
+      - {code: montant_acompte, label: Acompte versé (DH), type: decimal, precision: 12, scale: 2, optional: true}
+      - {code: mode_paiement, label: Mode de paiement, type: enum, values: [COMPTANT, CREDIT, LEASING]}
+      - {code: date_livraison_prevue, label: Date de livraison prévue, type: date, description: Alimente l'échéancier (RG16).}
+      - {code: date_livraison_effective, label: Date de livraison effective, type: date, optional: true}
+
+  - code: RELEVE_COMMANDES
+    label: Relevé de commandes
+    description: Relevé adressé deux fois par semaine à un constructeur pour l'envoi des véhicules.
+    rules: [RG17]
+    hypotheses: [H14]
+    attributes:
+      - {code: num_releve, label: Numéro du relevé, type: integer, identifier: true}
+      - {code: date_releve, label: Date d'émission, type: date}
+
+  - code: FACTURE
+    label: Facture
+    description: Facture adressée au client pour une commande livrée.
+    rules: [RG17]
+    hypotheses: [H15]
+    attributes:
+      - {code: num_facture, label: Numéro de facture, type: integer, identifier: true}
+      - {code: date_facture, label: Date de facture, type: date}
+
+associations:
+  - code: RESPONSABLE
+    label: est responsable de
+    rules: [RG02]
+    roles:
+      - {entity: CHEF_TERRITOIRE, card: "1,n"}
+      - {entity: TERRITOIRE, card: "1,1"}
+
+  - code: AFFECTER
+    label: est affecté à
+    description: Équipe de vendeurs du territoire.
+    rules: [RG04]
+    hypotheses: [H01]
+    roles:
+      - {entity: VENDEUR, card: "1,1"}
+      - {entity: TERRITOIRE, card: "1,n"}
+
+  - code: RATTACHER
+    label: est rattaché à
+    hypotheses: [H02]
+    roles:
+      - {entity: CLIENT_PROSPECT, card: "1,1"}
+      - {entity: TERRITOIRE, card: "0,n"}
+
+  - code: SUIVRE
+    label: est suivi par
+    description: Représentant inscrit sur la fiche client (doc. 4).
+    hypotheses: [H03]
+    roles:
+      - {entity: CLIENT_PROSPECT, card: "0,1"}
+      - {entity: VENDEUR, card: "0,n"}
+
+  - code: PROGRAMMER
+    label: est programmé pour visite
+    description: Ligne de la liste hebdomadaire des clients à prospecter (doc. 1).
+    rules: [RG09]
+    roles:
+      - {entity: VENDEUR, card: "0,n"}
+      - {entity: CLIENT_PROSPECT, card: "0,n"}
+      - {entity: SEMAINE, card: "1,n"}
+
+  - code: ETABLIR
+    label: établit
+    hypotheses: [H11]
+    roles:
+      - {entity: VENDEUR, card: "0,n"}
+      - {entity: RAPPORT_VISITE, card: "1,1"}
+
+  - code: CONCERNER
+    label: concerne
+    hypotheses: [H11]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "1,1"}
+      - {entity: CLIENT_PROSPECT, card: "0,n"}
+
+  - code: FABRIQUER
+    label: est fabriqué par
+    rules: [RG26]
+    hypotheses: [H16]
+    roles:
+      - {entity: MODELE, card: "1,1"}
+      - {entity: CONSTRUCTEUR, card: "1,n"}
+
+  - code: PROPOSER_OPTION
+    label: propose
+    description: Identification relative de l'option par son modèle.
+    rules: [RG13]
+    roles:
+      - {entity: MODELE, card: "0,n"}
+      - {entity: OPTION, card: "1,1", identifying: true}
+
+  - code: PROPOSER_COULEUR
+    label: est disponible en
+    hypotheses: [H09]
+    roles:
+      - {entity: MODELE, card: "1,n"}
+      - {entity: COULEUR, card: "1,n"}
+
+  - code: CONCLURE
+    label: conclut
+    description: La commande est issue d'une visite de résultat « commande ferme ».
+    rules: [RG12]
+    hypotheses: [H06]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "0,1"}
+      - {entity: COMMANDE, card: "1,1"}
+
+  - code: PORTER_SUR
+    label: porte sur
+    rules: [RG25]
+    roles:
+      - {entity: COMMANDE, card: "1,1"}
+      - {entity: MODELE, card: "0,n"}
+
+  - code: TEINTE_EXTERIEURE
+    label: a pour couleur extérieure
+    rules: [RG25]
+    roles:
+      - {entity: COMMANDE, card: "1,1"}
+      - {entity: COULEUR, card: "0,n"}
+
+  - code: TEINTE_INTERIEURE
+    label: a pour couleur intérieure
+    rules: [RG25]
+    roles:
+      - {entity: COMMANDE, card: "1,1"}
+      - {entity: COULEUR, card: "0,n"}
+
+  - code: COMPORTER
+    label: comporte
+    description: Options choisies, au prix appliqué à la signature.
+    rules: [RG12, RG23]
+    hypotheses: [H08]
+    roles:
+      - {entity: COMMANDE, card: "0,n"}
+      - {entity: OPTION, card: "0,n"}
+    attributes:
+      - {code: prix_option_applique, label: Prix de l'option appliqué (DH), type: decimal, precision: 10, scale: 2}
+
+  - code: FIGURER
+    label: figure sur
+    rules: [RG17]
+    hypotheses: [H14]
+    roles:
+      - {entity: COMMANDE, card: "0,1"}
+      - {entity: RELEVE_COMMANDES, card: "1,n"}
+
+  - code: ADRESSER
+    label: est adressé à
+    rules: [RG17]
+    hypotheses: [H14]
+    roles:
+      - {entity: RELEVE_COMMANDES, card: "1,1"}
+      - {entity: CONSTRUCTEUR, card: "0,n"}
+
+  - code: FACTURER
+    label: facture
+    rules: [RG17]
+    hypotheses: [H15]
+    roles:
+      - {entity: FACTURE, card: "1,1"}
+      - {entity: COMMANDE, card: "0,1"}
+
+  - code: SUIVI_APRES_VENTE
+    label: assure le suivi après-vente de
+    description: Visite après-vente portant sur le véhicule d'une commande livrée.
+    rules: [RG20]
+    hypotheses: [H13]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "0,1"}
+      - {entity: COMMANDE, card: "0,n"}
+
+specializations:
+  - parent: VENDEUR
+    children: [VENDEUR_SALARIE, VENDEUR_INDEPENDANT]
+    kind: XT
+    rules: [RG05]
+
+constraints:
+  - code: CI01
+    kind: I
+    description: >-
+      Les options d'une commande appartiennent au modèle commandé : pour tout couple (commande, option)
+      de COMPORTER, le modèle de l'option (PROPOSER_OPTION) est celui de la commande (PORTER_SUR).
+    associations: [COMPORTER, PROPOSER_OPTION, PORTER_SUR]
+    rules: [RG13]
+  - code: CI02
+    kind: I
+    description: >-
+      Les couleurs d'une commande sont proposées pour le modèle commandé (PROPOSER_COULEUR) ; la couleur
+      extérieure est de type EXTERIEURE et la couleur intérieure de type INTERIEURE.
+    associations: [TEINTE_EXTERIEURE, TEINTE_INTERIEURE, PROPOSER_COULEUR, PORTER_SUR]
+    rules: [RG25]
+  - code: CI03
+    kind: I
+    description: >-
+      Un relevé ne contient que des commandes de modèles fabriqués par le constructeur destinataire.
+    associations: [FIGURER, ADRESSER, PORTER_SUR, FABRIQUER]
+    rules: [RG17]
+  - code: CI04
+    kind: X
+    description: >-
+      Un rapport de visite conclut une commande (CONCLURE) ou assure un suivi après-vente
+      (SUIVI_APRES_VENTE), jamais les deux.
+    associations: [CONCLURE, SUIVI_APRES_VENTE]
+    rules: [RG10, RG20]
+  - code: CI05
+    kind: V
+    description: >-
+      Un rapport qui conclut une commande est de type PROSPECTION et de résultat C ; un rapport de
+      suivi après-vente est de type APRES_VENTE.
+    entities: [RAPPORT_VISITE]
+    rules: [RG10, RG20]
+  - code: CI06
+    kind: V
+    description: >-
+      Le vendeur qui suit un client (SUIVRE) et le vendeur programmé pour le visiter (PROGRAMMER)
+      sont affectés au territoire du client.
+    associations: [SUIVRE, PROGRAMMER, AFFECTER, RATTACHER]
+    rules: [RG09]
+  - code: CI07
+    kind: V
+    description: >-
+      Une commande fait l'objet d'au plus deux visites après-vente, réalisées par le vendeur ayant
+      pris la commande, auprès du client de la commande, après la livraison effective.
+    associations: [SUIVI_APRES_VENTE, CONCLURE, ETABLIR, CONCERNER]
+    rules: [RG20]
+  - code: CI08
+    kind: V
+    description: Une commande n'est facturée que si elle est livrée (date de livraison effective renseignée).
+    associations: [FACTURER]
+    rules: [RG17]
+  - code: CI09
+    kind: V
+    description: >-
+      Valeurs : 0 ≤ taux_remise < 100 ; montants ≥ 0 ; acompte ≤ total à payer ;
+      date_livraison_prevue ≥ date_commande ; une semaine commence un lundi.
+    entities: [COMMANDE, SEMAINE]
+    rules: [RG23]
+
+calculated:
+  - code: total_options
+    label: Total des options (DH)
+    formula: Σ prix_option_applique des options de la commande
+    rules: [RG23]
+  - code: total_commande
+    label: Total (DH)
+    formula: prix_vehicule_ttc + total_options
+    rules: [RG23]
+  - code: montant_remise
+    label: Montant de la remise (DH)
+    formula: total_commande × taux_remise / 100
+    rules: [RG23]
+  - code: total_a_payer
+    label: Total à payer (DH)
+    formula: total_commande − montant_remise − montant_reprise
+    rules: [RG23]
+  - code: solde
+    label: Solde (DH)
+    formula: total_a_payer − montant_acompte
+    rules: [RG23]
+  - code: date_premiere_visite
+    label: Date de première visite du client
+    formula: min(date_visite) des rapports concernant le client
+  - code: date_derniere_visite
+    label: Date de dernière visite du client
+    formula: max(date_visite) des rapports concernant le client
+  - code: vehicules_achetes
+    label: Véhicules achetés (modèle, date)
+    formula: commandes livrées conclues lors de visites du client
+  - code: echeance_visite_av1
+    label: Échéance de la 1re visite après-vente
+    formula: date_livraison_effective + 3 mois
+    rules: [RG20]
+  - code: echeance_visite_av2
+    label: Échéance de la 2e visite après-vente
+    formula: date_livraison_effective + 3 ans
+    rules: [RG20]
+  - code: ca_vendeur_periode
+    label: Chiffre d'affaires d'un vendeur sur une période
+    formula: Σ total_a_payer des commandes conclues par le vendeur sur la période
+    rules: [RG06, RG07]

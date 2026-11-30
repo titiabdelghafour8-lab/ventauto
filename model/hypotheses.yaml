@@ -1,0 +1,112 @@
+# Hypothèses complémentaires retenues là où l'énoncé est muet ou ambigu (livrable L4).
+# Chaque hypothèse est justifiée ; elle est à confirmer auprès du « client » (l'enseignant).
+hypotheses:
+  - code: H01
+    text: Un vendeur est affecté à un seul territoire à un instant donné.
+    justification: >-
+      L'énoncé parle d'« une équipe de vendeurs » par territoire et le doc. 1 associe un représentant
+      à un territoire. Un multicarte travaille pour d'autres sociétés, pas sur plusieurs territoires
+      de Ventauto.
+  - code: H02
+    text: Un client-prospect est rattaché à un seul territoire, déterminé par son adresse.
+    justification: Le doc. 4 porte un seul territoire par fiche ; le découpage est géographique.
+  - code: H03
+    text: >-
+      Un client-prospect est suivi par au plus un vendeur (le « représentant » de sa fiche),
+      appartenant au territoire du client. Un prospect jamais visité n'a pas de représentant.
+    justification: Le doc. 4 comporte un seul champ « Nom représentant ».
+  - code: H04
+    text: >-
+      Les dates de première et dernière visite et la liste des véhicules achetés figurant sur la
+      fiche client (doc. 4) sont des données calculées à partir des rapports et des commandes.
+    justification: >-
+      Les mémoriser créerait une redondance et un risque d'incohérence ; elles se déduisent sans
+      perte d'information (H05).
+  - code: H05
+    text: Les véhicules achetés recensés sur la fiche client l'ont tous été auprès de Ventauto.
+    justification: La fiche est alimentée par le double du bon de commande (§3.4).
+  - code: H06
+    text: >-
+      Toute commande résulte d'une visite dont le résultat est « commande ferme » ; une visite donne
+      lieu à au plus une commande. Le client et le vendeur de la commande sont ceux de la visite.
+    justification: >-
+      §3.3 « en cas de commande ferme, le vendeur rédige un bon de commande » ; relier la commande
+      au rapport évite deux associations redondantes vers CLIENT_PROSPECT et VENDEUR.
+  - code: H07
+    text: >-
+      Les montants dérivés du bon de commande (total, montant de remise, total à payer, solde) sont
+      calculés et non mémorisés.
+    justification: Ils se déduisent des prix, du taux de remise, de la reprise et de l'acompte (RG23).
+  - code: H08
+    text: >-
+      Le prix du véhicule et celui de chaque option sont mémorisés sur la commande au moment de la
+      signature, indépendamment du tarif courant.
+    justification: Les tarifs évoluent (millésimes) alors qu'un bon signé engage les deux parties sur un prix.
+  - code: H09
+    text: >-
+      Les couleurs forment un référentiel typé (extérieure / intérieure) ; chaque modèle propose
+      une gamme de couleurs.
+    justification: >-
+      Le doc. 6 code les couleurs (« Couleur extérieure .... ») et distingue extérieur et intérieur ;
+      toutes les couleurs ne sont pas disponibles pour tous les modèles.
+  - code: H10
+    text: >-
+      Le taux de commission est propre à chaque vendeur ; il s'applique au chiffre d'affaires TTC des
+      commandes fermes prises par le vendeur dans le mois.
+    justification: >-
+      L'énoncé ne fixe pas de taux ; la paie « s'appuie sur les bons de commande » (§3.5), donc sur
+      les commandes prises. Base de calcul à confirmer.
+  - code: H11
+    text: >-
+      Le rapport de visite porte sur un seul client et est établi par un seul vendeur ; son numéro
+      est unique dans l'entreprise.
+    justification: Doc. 5 (un N° rapport, un représentant, un N° client).
+  - code: H12
+    text: >-
+      Dans la situation actuelle, la note de frais est portée par le rapport de visite : un montant et
+      l'indication de la présence d'un justificatif.
+    justification: >-
+      Doc. 5. La nature des frais (déplacement / restaurant) n'y figure pas : le plafond de 750 DH
+      de restaurant ne peut donc pas être contrôlé à partir des documents (faiblesse relevée au bilan).
+  - code: H13
+    text: >-
+      Une visite après-vente porte sur une commande livrée (donc sur un véhicule) ; une commande donne
+      lieu à au plus deux visites après-vente.
+    justification: §4 (deux visites prévues après livraison) ; le doc. 2 identifie le véhicule (modèle / date).
+  - code: H14
+    text: >-
+      Un relevé de commandes est adressé à un seul constructeur et ne contient que des commandes de
+      modèles de ce constructeur ; une commande figure sur un seul relevé.
+    justification: Le relevé sert au constructeur pour l'envoi des véhicules (§3.4).
+  - code: H15
+    text: Une commande donne lieu à une seule facture, émise à la livraison du véhicule.
+    justification: Une commande porte sur un véhicule ; facturer avant livraison n'est pas l'usage.
+  - code: H16
+    text: Un modèle est fabriqué par un seul constructeur.
+    justification: Les constructeurs sont des marques distinctes (§1).
+  - code: H17
+    text: >-
+      Les rendez-vous ne sont pas mémorisés dans la situation actuelle : seul le résultat « R » du
+      rapport de visite en garde la trace.
+    justification: Aucun document de l'énoncé ne décrit un agenda de rendez-vous.
+  - code: H18
+    text: L'activité commerciale compte environ 200 jours ouvrés de prospection par an et par vendeur.
+    justification: >-
+      C'est la seule base qui réconcilie les chiffres clés : 50 vendeurs × 10 visites × 200 jours =
+      100 000 visites ; à 1 vente pour 25 visites → 4 000 ventes/an (250 jours donneraient 5 000).
+  - code: H19
+    text: >-
+      La reprise est décrite par un libellé (véhicule repris) et un montant ; Ventauto ne gère pas de
+      stock de véhicules d'occasion dans le domaine étudié.
+    justification: Le doc. 6 ne porte qu'un montant de reprise.
+  - code: H20
+    text: Une semaine de prospection est identifiée par la date de son lundi.
+    justification: La liste du doc. 1 couvre une période hebdomadaire « du … au … ».
+  - code: H21
+    text: >-
+      La date d'« achat » servant au calcul des visites après-vente est la date de livraison effective
+      du véhicule.
+    justification: §4 « Après livraison, le client est revisité » ; le client ne peut être visité sur un véhicule non livré.
+  - code: H22
+    text: Ventauto travaille avec environ 5 constructeurs.
+    justification: L'énoncé indique « plusieurs constructeurs étrangers » ; la valeur sert uniquement à la volumétrie.

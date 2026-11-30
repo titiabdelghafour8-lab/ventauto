@@ -1,0 +1,58 @@
+name: Diagramme des flux — situation actuelle
+domain: Gestion commerciale Ventauto (vente et après-vente)
+description: >-
+  Flux d'information échangés aujourd'hui entre les acteurs. CLIENT et CONSTRUCTEUR sont externes
+  au domaine étudié (consigne de l'énoncé). Les demandes d'essai et de documentation, hors périmètre
+  (RG15), n'apparaissent pas. Les flux physiques (véhicules) sont mentionnés lorsqu'ils déclenchent
+  un flux d'information.
+
+actors:
+  - code: CLIENT
+    label: Client-prospect
+    kind: externe
+    description: Particulier ou société prospecté, acheteur, puis suivi en après-vente.
+  - code: CONSTRUCTEUR
+    label: Constructeur
+    kind: externe
+    description: Reçoit les relevés de commandes et expédie les véhicules.
+  - code: VENDEUR
+    label: Vendeur
+    kind: interne
+    description: Prospecte, visite, prend les commandes, rédige rapports et notes de frais.
+  - code: CHEF
+    label: Chef de territoire (service marketing)
+    kind: interne
+    description: Prépare la prospection, traite rapports, commandes et notes de frais, tient le fichier clients.
+  - code: VENTE
+    label: Service vente
+    kind: interne
+    description: Tient l'échéancier, adresse les relevés aux constructeurs, livre et facture.
+  - code: COMPTA
+    label: Comptabilité
+    kind: interne
+    description: Calcule et verse salaires, commissions et remboursements de frais.
+  - code: DIRECTION
+    label: Direction
+    kind: interne
+    description: Destinataire des états de suivi commercial et après-vente.
+
+flows:
+  - {num: 1, from: CHEF, to: VENDEUR, label: Liste des clients à prospecter, document: doc. 1, frequency: hebdomadaire}
+  - {num: 2, from: VENDEUR, to: CLIENT, label: Prise de rendez-vous ou visite, frequency: ≈ 10 par jour et par vendeur}
+  - {num: 3, from: CLIENT, to: VENDEUR, label: "Réponse à la visite (commande, essai, rendez-vous, documentation, refus)", frequency: à chaque visite}
+  - {num: 4, from: VENDEUR, to: CLIENT, label: Bon de commande signé (exemplaire 1), document: doc. 6, frequency: à chaque commande}
+  - {num: 5, from: VENDEUR, to: CHEF, label: Rapport de visite (exemplaire 2), document: doc. 5, frequency: quotidien}
+  - {num: 6, from: VENDEUR, to: CHEF, label: Bon de commande (exemplaire 3), document: doc. 6, frequency: à chaque commande}
+  - {num: 7, from: CHEF, to: VENTE, label: Commandes vérifiées, document: doc. 6, frequency: quotidien}
+  - {num: 8, from: VENTE, to: CONSTRUCTEUR, label: Relevé de commandes, frequency: 2 fois par semaine}
+  - {num: 9, from: CONSTRUCTEUR, to: VENTE, label: Avis d'expédition des véhicules, frequency: à chaque envoi}
+  - {num: 10, from: VENTE, to: CLIENT, label: Avis de livraison et facture, frequency: à chaque livraison}
+  - {num: 11, from: CLIENT, to: VENTE, label: Règlement du solde, frequency: à chaque livraison}
+  - {num: 12, from: VENDEUR, to: CHEF, label: Notes de frais accompagnées des rapports de visite, document: doc. 5, frequency: hebdomadaire}
+  - {num: 13, from: CHEF, to: COMPTA, label: Notes de frais vérifiées et bons de commande, frequency: hebdomadaire}
+  - {num: 14, from: COMPTA, to: VENDEUR, label: "Bulletin de paie, commissions et remboursement des frais", frequency: mensuel}
+  - {num: 15, from: CHEF, to: VENDEUR, label: Liste des clients d'après-vente à visiter, document: doc. 2, frequency: mensuel}
+  - {num: 16, from: VENDEUR, to: CLIENT, label: Visite après-vente, frequency: 3 mois et 3 ans après livraison}
+  - {num: 17, from: VENDEUR, to: CHEF, label: Rapport de visite après-vente, document: doc. 5, frequency: à chaque visite}
+  - {num: 18, from: CHEF, to: DIRECTION, label: État mensuel de suivi après-vente, frequency: mensuel}
+  - {num: 19, from: VENTE, to: DIRECTION, label: État des commandes par période, document: doc. 3, frequency: périodique}

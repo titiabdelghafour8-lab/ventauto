@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "dev/**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tooling:
+    name: Outillage (lint, typage, tests)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Graphviz
+        run: sudo apt-get update -q && sudo apt-get install -y -q graphviz
+      - name: Dépendances
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check tools tests
+          ruff format --check tools tests
+      - name: Typage
+        run: mypy
+      - name: Tests
+        run: pytest --cov --cov-report=term-missing --cov-report=xml
+      - uses: actions/upload-artifact@v5
+        with:
+          name: coverage
+          path: coverage.xml
+
+  model:
+    name: Modèle MERISE
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Graphviz
+        run: sudo apt-get update -q && sudo apt-get install -y -q graphviz
+      - run: python -m pip install -e .
+      - name: Validation stricte
+        run: python -m merise check model --strict
+      - name: Documentation générée à jour
+        run: python -m merise build model docs/generated --check --strict
+      - name: Diagrammes à jour
+        run: python -m merise render docs/generated docs/diagrams --check
+      - name: Rendu PNG
+        run: python -m merise render docs/generated build/diagrams --formats png svg
+      - uses: actions/upload-artifact@v5
+        with:
+          name: diagrammes
+          path: build/diagrams

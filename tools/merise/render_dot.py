@@ -1,0 +1,112 @@
+"""Graphviz (DOT) sources for MERISE diagrams.
+
+Output is deterministic (model order, no timestamps) so that generated files can
+be committed and compared in CI. Images are produced from these sources by the
+``dot``/``neato`` executables, see :mod:`merise.cli`.
+"""
+
+from __future__ import annotations
+
+from html import escape
+
+from .model import ActorKind, Association, ConstraintKind, Entity, FlowDiagram, Mcd
+
+_FONT = "Helvetica"
+_ENTITY_HEADER = "#dbe7f5"
+_ASSOC_FILL = "#fdf3d8"
+_EXTERNAL_FILL = "#eeeeee"
+
+
+def _q(*lines: str) -> str:
+    """Quote a DOT string literal; several arguments become centred lines."""
+    escaped = (line.replace("\\", "\\\\").replace('"', '\\"') for line in lines)
+    return '"' + "\\n".join(escaped) + '"'
+
+
+def _node_id(prefix: str, code: str) -> str:
+    return _q(f"{prefix}:{code}")
+
+
+def _entity_label(e: Entity) -> str:
+    rows = [
+        f'<TR><TD BGCOLOR="{_ENTITY_HEADER}"><B>{escape(e.code)}</B></TD></TR>',
+    ]
+    body: list[str] = []
+    for attr in e.attributes:
+        name = escape(attr.code)
+        body.append(f"<U>{name}</U>" if attr.identifier else name)
+    rows.append('<TR><TD ALIGN="LEFT" BALIGN="LEFT">' + ("<BR/>".join(body) or " ") + "</TD></TR>")
+    return '<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">' + "".join(rows) + "</TABLE>>"
+
+
+def _association_label(a: Association) -> str:
+    parts = [f"<B>{escape(a.code)}</B>"]
+    parts += [escape(attr.code) for attr in a.attributes]
+    return "<" + "<BR/>".join(parts) + ">"
+
+
+def mcd_to_dot(mcd: Mcd) -> str:
+    lines = [
+        f"// {mcd.name} — généré par merise, ne pas modifier à la main",
+        "graph MCD {",
+        '  layout=neato; overlap=false; sep="+18"; splines=true; esep="+6";',
+        f'  graph [fontname="{_FONT}", label={_q(mcd.name)}, labelloc=t, fontsize=18, pad=0.4];',
+        f'  node [fontname="{_FONT}", fontsize=10];',
+        f'  edge [fontname="{_FONT}", fontsize=10, len=1.6];',
+    ]
+    for e in mcd.entities:
+        lines.append(f"  {_node_id('E', e.code)} [shape=plaintext, label={_entity_label(e)}];")
+    for a in mcd.associations:
+        lines.append(
+            f'  {_node_id("A", a.code)} [shape=ellipse, style=filled, fillcolor="{_ASSOC_FILL}", '
+            f"label={_association_label(a)}];"
+        )
+        for i, role in enumerate(a.roles):
+            card = f"{role.card}{' (R)' if role.identifying else ''}"
+            label = _q(card, role.label) if role.label else _q(card)
+            lines.append(
+                f"  {_node_id('A', a.code)} -- {_node_id('E', role.entity)} [label={label}, id={_q(f'{a.code}.{i}')}];"
+            )
+    for s in mcd.specializations:
+        spec = _node_id("S", s.parent)
+        lines.append(f"  {spec} [shape=triangle, label={_q(s.kind.value or ' ')}, width=0.5, height=0.45];")
+        lines.append(f"  {spec} -- {_node_id('E', s.parent)} [dir=forward, arrowhead=normal];")
+        for child in s.children:
+            lines.append(f"  {_node_id('E', child)} -- {spec};")
+    for c in mcd.constraints:
+        if c.kind is ConstraintKind.VALUE or not c.associations:
+            continue  # value constraints are documented, not drawn
+        node = _node_id("C", c.code)
+        lines.append(f"  {node} [shape=circle, label={_q(c.kind.value)}, width=0.35, fixedsize=true];")
+        for code in c.associations:
+            lines.append(f"  {node} -- {_node_id('A', code)} [style=dashed, len=1.0];")
+    lines.append("}")
+    return "\n".join(lines) + "\n"
+
+
+def flows_to_dot(d: FlowDiagram) -> str:
+    lines = [
+        f"// {d.name} — généré par merise, ne pas modifier à la main",
+        "digraph FLUX {",
+        "  rankdir=LR; nodesep=0.6; ranksep=1.4; splines=true;",
+        f'  graph [fontname="{_FONT}", label={_q(d.name)}, labelloc=t, fontsize=18, pad=0.4];',
+        f'  node [fontname="{_FONT}", fontsize=11, shape=ellipse];',
+        f'  edge [fontname="{_FONT}", fontsize=10];',
+        "  subgraph cluster_domain {",
+        f'    label={_q(d.domain)}; style=rounded; color="#335c99"; penwidth=2;',
+    ]
+    for a in d.actors:
+        if a.kind is ActorKind.INTERNAL:
+            lines.append(f"    {_node_id('X', a.code)} [label={_q(a.label)}];")
+    lines.append("  }")
+    for a in d.actors:
+        if a.kind is ActorKind.EXTERNAL:
+            lines.append(
+                f'  {_node_id("X", a.code)} [label={_q(a.label)}, style="filled,dashed", fillcolor="{_EXTERNAL_FILL}"];'
+            )
+    for f in sorted(d.flows, key=lambda flow: flow.num):
+        lines.append(
+            f"  {_node_id('X', f.source)} -> {_node_id('X', f.target)} [label={_q(str(f.num))}, tooltip={_q(f.label)}];"
+        )
+    lines.append("}")
+    return "\n".join(lines) + "\n"

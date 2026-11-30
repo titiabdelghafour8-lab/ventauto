@@ -1,0 +1,31 @@
+# L3 — Diagramme des flux de la situation actuelle
+
+Conformément à l'énoncé, **CLIENT** et **CONSTRUCTEUR** sont des acteurs **externes** au domaine
+étudié (en grisé, hors du cadre) ; les autres acteurs sont internes. Chaque flux est numéroté ;
+leur description complète (émetteur, récepteur, support, fréquence) est générée depuis
+[`model/actuel/flux.yaml`](../../model/actuel/flux.yaml) dans
+[le tableau des flux](../generated/actuel/flux.md).
+
+![Diagramme des flux — situation actuelle](../diagrams/actuel-flux.svg)
+
+## Lecture par processus
+
+| Processus | Flux | Description |
+|---|---|---|
+| Prospection | 1 → 2 → 3 | Le chef remet la liste hebdomadaire ; le vendeur prend rendez-vous ou visite ; le client répond. |
+| Prise de commande | 4, 5, 6 | Le bon signé est remis au client ; rapport et bon remontent au chef. |
+| Traitement des commandes | 7 → 8 → 9 → 10 → 11 | Commandes vérifiées au service vente ; relevé bi-hebdomadaire au constructeur ; expédition ; livraison, facture et règlement. |
+| Frais et paie | 12 → 13 → 14 | Notes de frais hebdomadaires vérifiées par le chef, transmises avec les bons à la comptabilité ; paie mensuelle. |
+| Après-vente | 15 → 16 → 17 → 18 | Liste mensuelle des visites ; visite ; rapport ; état mensuel de suivi. |
+| Pilotage | 19 | État des commandes par période (doc. 3). |
+
+## Observations
+
+- Le **chef de territoire est le nœud central** du système : 9 des 19 flux le traversent
+  (1, 5, 6, 7, 12, 13, 15, 17, 18), ce que confirme la charge calculée au
+  [livrable L2](02-activite-structure.md) (≈ 135 rapports par jour et par chef).
+- Les flux 5 et 6 (puis 12) transportent **les mêmes informations en plusieurs exemplaires** ;
+  les flux 7 et 13 recopient une partie des bons de commande.
+- Aucun flux ne **confirme la commande au client** entre la signature (4) et la livraison (10) :
+  le besoin 5 de l'énoncé y répond.
+- Le flux 19 suppose une **consolidation manuelle** des bons par territoire, modèle et vendeur.

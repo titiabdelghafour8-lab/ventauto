@@ -2,9 +2,9 @@ PY ?= python
 MODEL := model
 GEN := docs/generated
 
-.PHONY: check lint type test model docs render
+.PHONY: check lint type test model images docs render
 
-check: lint type test model
+check: lint type test model images
 
 lint:
 	$(PY) -m ruff check tools tests
@@ -23,5 +23,9 @@ model:
 docs:
 	$(PY) -m merise build $(MODEL) $(GEN)
 
+images:
+	$(PY) -m merise render $(GEN) docs/diagrams --check
+
 render: docs
-	$(PY) -m merise render $(GEN) build/diagrams
+	$(PY) -m merise render $(GEN) docs/diagrams
+	$(PY) -m merise render $(GEN) build/diagrams --formats png

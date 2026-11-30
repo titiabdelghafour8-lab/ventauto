@@ -1,4 +1,48 @@
 # Ventauto
 
-Système de gestion commerciale (vente et après-vente) pour Ventauto — étude de cas MERISE
-et implémentation sous Oracle Autonomous Database / APEX.
+[![CI](https://github.com/titiabdelghafour8-lab/ventauto/actions/workflows/ci.yml/badge.svg)](https://github.com/titiabdelghafour8-lab/ventauto/actions/workflows/ci.yml)
+
+Système de gestion commerciale (vente et après-vente) de **Ventauto**, distributeur automobile
+à Casablanca : étude de cas **MERISE** (Prof. S. Baina) puis implémentation sur
+**Oracle Autonomous Database / APEX**.
+
+| | |
+|---|---|
+| Spécifications | [docs/specs/SPECIFICATIONS.md](docs/specs/SPECIFICATIONS.md) |
+| Feuille de route (phases P1 → P10) | [docs/PHASES.md](docs/PHASES.md) |
+| Étape 1 — étude préalable | [docs/etape1/](docs/etape1/README.md) |
+| Décisions d'architecture | [docs/adr/](docs/adr/) |
+| Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+## Organisation du dépôt
+
+```
+model/              Modèle MERISE (YAML) — source unique de vérité
+  regles.yaml         règles de gestion RGxx
+  hypotheses.yaml     hypothèses complémentaires Hxx
+  actuel/             MCD et flux de la situation actuelle
+docs/
+  etape1/             livrables L1 → L16
+  generated/          dictionnaires et sources DOT générés (ne pas éditer)
+  diagrams/           SVG rendus par Graphviz (marqués par le hash de leur source)
+  specs/ adr/         spécifications et décisions d'architecture
+tools/merise/       outillage Python : validation, génération, rendu
+tests/              tests de l'outillage, du modèle et de la documentation
+```
+
+## Démarrage
+
+```bash
+python -m pip install -e ".[dev]"
+make check     # lint, typage, tests, validation du modèle, docs et images à jour
+make render    # régénère docs/generated et docs/diagrams (Graphviz requis)
+```
+
+Sous Windows sans `make` :
+
+```powershell
+python -m merise check model --strict
+python -m merise build model docs/generated
+python -m merise render docs/generated docs/diagrams
+python -m pytest
+```

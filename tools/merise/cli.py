@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import shutil
 import subprocess
 import sys
@@ -103,22 +104,63 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_render(args: argparse.Namespace) -> int:
-    dot = shutil.which("dot")
-    if dot is None:
-        print("Graphviz (`dot`) introuvable dans le PATH.", file=sys.stderr)
+STAMP = "<!-- merise-source-sha256: {} -->"
+
+
+def source_hash(src: Path) -> str:
+    """Hash of a DOT source, independent of the platform's line endings."""
+    return hashlib.sha256(src.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _image_path(src_root: Path, src: Path, out: Path, fmt: str) -> Path:
+    rel = src.relative_to(src_root).with_suffix("")
+    return out / f"{rel.as_posix().replace('/', '-')}.{fmt}"
+
+
+def _stamp_svg(svg: Path, digest: str) -> None:
+    """Record the DOT source hash in the SVG so that staleness is checkable without Graphviz."""
+    lines = svg.read_text(encoding="utf-8").splitlines()
+    at = 1 if lines and lines[0].startswith("<?xml") else 0
+    lines.insert(at, STAMP.format(digest))
+    svg.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def _check_images(sources: list[Path], src_root: Path, out: Path) -> int:
+    expected = {_image_path(src_root, src, out, "svg"): source_hash(src) for src in sources}
+    problems = [f"orphelin : {svg}" for svg in sorted(out.glob("*.svg")) if svg not in expected]
+    for svg, digest in expected.items():
+        if not svg.exists():
+            problems.append(f"manquant : {svg}")
+        elif STAMP.format(digest) not in svg.read_text(encoding="utf-8"):
+            problems.append(f"périmé : {svg}")
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    if problems:
+        print("Images périmées : lancer `python -m merise render`.", file=sys.stderr)
         return 1
+    print(f"OK — {len(expected)} image(s) à jour")
+    return 0
+
+
+def cmd_render(args: argparse.Namespace) -> int:
     sources = sorted(args.src.rglob("*.dot"))
     if not sources:
         print(f"Aucun fichier .dot dans {args.src}", file=sys.stderr)
         return 1
+    if args.check:
+        return _check_images(sources, args.src, args.out)
+    dot = shutil.which("dot")
+    if dot is None:
+        print("Graphviz (`dot`) introuvable dans le PATH.", file=sys.stderr)
+        return 1
     for src in sources:
-        rel = src.relative_to(args.src).with_suffix("")
         for fmt in args.formats:
-            target = args.out / f"{rel.as_posix().replace('/', '-')}.{fmt}"
+            target = _image_path(args.src, src, args.out, fmt)
             target.parent.mkdir(parents=True, exist_ok=True)
             extra = ["-Gdpi=160"] if fmt == "png" else []
             subprocess.run([dot, f"-T{fmt}", *extra, "-o", str(target), str(src)], check=True)
+            if fmt == "svg":
+                _stamp_svg(target, source_hash(src))
             print(f"rendu : {target}")
     return 0
 
@@ -142,7 +184,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_render = sub.add_parser("render", help="rendre les .dot en images (Graphviz)")
     p_render.add_argument("src", type=Path)
     p_render.add_argument("out", type=Path)
-    p_render.add_argument("--formats", nargs="+", default=["svg", "png"], choices=["svg", "png", "pdf"])
+    p_render.add_argument("--formats", nargs="+", default=["svg"], choices=["svg", "png", "pdf"])
+    p_render.add_argument("--check", action="store_true", help="vérifier que les SVG correspondent aux sources")
     p_render.set_defaults(func=cmd_render)
     return parser
 

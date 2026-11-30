@@ -81,9 +81,11 @@ def test_build_refuses_invalid_model(make_study: Callable[..., Path], mcd_data: 
     assert not out.exists()
 
 
-def test_render_without_graphviz(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_render_without_graphviz(model: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    out = tmp_path / "gen"
+    cli.main(["build", str(model), str(out)])
     monkeypatch.setattr(shutil, "which", lambda _: None)
-    assert cli.main(["render", str(tmp_path), str(tmp_path / "img")]) == 1
+    assert cli.main(["render", str(out), str(tmp_path / "img")]) == 1
 
 
 def test_render_without_sources(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -96,7 +98,12 @@ def test_render_invokes_graphviz(model: Path, tmp_path: Path, monkeypatch: pytes
     cli.main(["build", str(model), str(out)])
     calls: list[list[str]] = []
     monkeypatch.setattr(shutil, "which", lambda _: "dot")
-    monkeypatch.setattr(cli.subprocess, "run", lambda cmd, check: calls.append(cmd))
+
+    def fake_run(cmd: list[str], check: bool) -> None:
+        calls.append(cmd)
+        Path(cmd[cmd.index("-o") + 1]).write_text('<?xml version="1.0"?>\n<svg/>\n', encoding="utf-8")
+
+    monkeypatch.setattr(cli.subprocess, "run", fake_run)
     assert cli.main(["render", str(out), str(tmp_path / "img"), "--formats", "svg", "png"]) == 0
     targets = sorted(Path(c[c.index("-o") + 1]).name for c in calls)
     assert targets == ["vue-flux.png", "vue-flux.svg", "vue-mcd.png", "vue-mcd.svg"]
@@ -121,3 +128,37 @@ def test_module_entry_point(model: Path) -> None:
         [sys.executable, "-m", "merise", "check", str(model)], capture_output=True, text=True, env=env, check=False
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_svg_stamp_and_check(
+    model: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out, img = tmp_path / "gen", tmp_path / "img"
+    cli.main(["build", str(model), str(out)])
+    assert cli.main(["render", str(out), str(img), "--check"]) == 1  # nothing rendered yet
+
+    def fake_run(cmd: list[str], check: bool) -> None:
+        Path(cmd[cmd.index("-o") + 1]).write_text("<svg/>", encoding="utf-8")
+
+    monkeypatch.setattr(shutil, "which", lambda _: "dot")
+    monkeypatch.setattr(cli.subprocess, "run", fake_run)
+    assert cli.main(["render", str(out), str(img)]) == 0
+    stamped = (img / "vue-mcd.svg").read_text(encoding="utf-8")
+    assert stamped.startswith("<!-- merise-source-sha256: ")
+    capsys.readouterr()
+    assert cli.main(["render", str(out), str(img), "--check"]) == 0
+    assert "2 image(s) à jour" in capsys.readouterr().out
+
+    (out / "vue" / "mcd.dot").write_text("graph changed {}", encoding="utf-8")
+    (img / "ancien.svg").write_text("<svg/>", encoding="utf-8")
+    assert cli.main(["render", str(out), str(img), "--check"]) == 1
+    err = capsys.readouterr().err
+    assert "périmé" in err
+    assert "orphelin" in err
+
+
+def test_source_hash_ignores_line_endings(tmp_path: Path) -> None:
+    unix, windows = tmp_path / "a.dot", tmp_path / "b.dot"
+    unix.write_bytes(b"graph {\n}\n")
+    windows.write_bytes(b"graph {\r\n}\r\n")
+    assert cli.source_hash(unix) == cli.source_hash(windows)

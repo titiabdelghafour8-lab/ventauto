@@ -35,7 +35,7 @@ jobs:
         run: mypy
       - name: Tests
         run: pytest --cov --cov-report=term-missing --cov-report=xml
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: coverage
           path: coverage.xml
@@ -62,7 +62,7 @@ jobs:
         run: python -m merise quality docs/generated docs/sources --details
       - name: Rendu PNG
         run: python -m merise render docs/generated docs/sources -o build/diagrams --formats png svg
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: diagrammes
           path: build/diagrams
@@ -85,7 +85,7 @@ jobs:
       - run: python -m pip install -e .
       - name: Rapport de l'Étape 1
         run: python -m report build report/etape1.yaml
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: rapport-etape1
           path: build/rapport/Ventauto-Etape1.docx

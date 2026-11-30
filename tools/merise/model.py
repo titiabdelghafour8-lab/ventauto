@@ -206,6 +206,7 @@ class Mcd:
     calculated: tuple[CalculatedData, ...] = ()
     description: str = ""
     views: tuple[McdView, ...] = ()
+    mld: bool = False  # derive the logical model (L8) for this MCD
 
     def entity(self, code: str) -> Entity | None:
         return next((e for e in self.entities if e.code == code), None)
@@ -257,6 +258,26 @@ class FlowDiagram:
 
 
 @dataclass(frozen=True)
+class TableVolume:
+    """Expected occurrences of one MLD table: current stock plus yearly growth."""
+
+    table: str
+    stock: int
+    per_year: int
+    basis: str
+
+    def occurrences(self, years: int) -> int:
+        return self.stock + self.per_year * years
+
+
+@dataclass(frozen=True)
+class VolumeSpec:
+    horizon_years: int
+    index_overhead: float  # extra space for indexes and free space, as a fraction of data
+    tables: tuple[TableVolume, ...]
+
+
+@dataclass(frozen=True)
 class Study:
     """Everything loaded from a model directory."""
 
@@ -264,6 +285,7 @@ class Study:
     hypotheses: tuple[Hypothesis, ...] = ()
     mcds: dict[str, Mcd] = field(default_factory=dict)
     flows: dict[str, FlowDiagram] = field(default_factory=dict)
+    volumes: dict[str, VolumeSpec] = field(default_factory=dict)
 
     @property
     def rule_codes(self) -> set[str]:

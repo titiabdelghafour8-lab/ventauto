@@ -41,6 +41,8 @@ from .model import (
     Specialization,
     SpecKind,
     Study,
+    TableVolume,
+    VolumeSpec,
 )
 
 T = TypeVar("T")
@@ -212,7 +214,17 @@ def _calculated(n: _Node) -> CalculatedData:
 
 
 def _mcd(n: _Node) -> Mcd:
-    n.only("name", "description", "entities", "associations", "specializations", "constraints", "calculated", "views")
+    n.only(
+        "name",
+        "description",
+        "entities",
+        "associations",
+        "specializations",
+        "constraints",
+        "calculated",
+        "views",
+        "mld",
+    )
     return Mcd(
         name=n.str_("name"),
         description=n.str_("description", ""),
@@ -222,6 +234,7 @@ def _mcd(n: _Node) -> Mcd:
         constraints=n.items("constraints", _constraint),
         calculated=n.items("calculated", _calculated),
         views=n.items("views", _view),
+        mld=n.bool_("mld"),
     )
 
 
@@ -267,6 +280,31 @@ def _flow_diagram(n: _Node) -> FlowDiagram:
         actors=n.items("actors", _actor, required=True),
         flows=n.items("flows", _flow, required=True),
     )
+
+
+def _count(n: _Node, key: str) -> int:
+    value = n.opt(key, 0)
+    if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+        raise ModelError(n.where, f"'{key}' doit être un entier positif ou nul")
+    return value
+
+
+def _table_volume(n: _Node) -> TableVolume:
+    n.only("table", "stock", "per_year", "basis")
+    return TableVolume(
+        table=n.str_("table"), stock=_count(n, "stock"), per_year=_count(n, "per_year"), basis=n.str_("basis")
+    )
+
+
+def _volumes(n: _Node) -> VolumeSpec:
+    n.only("horizon_years", "index_overhead", "tables")
+    years = n.int_("horizon_years")
+    overhead = n.opt("index_overhead", 0.0)
+    if years is None:
+        raise ModelError(n.where, "'horizon_years' obligatoire")
+    if not isinstance(overhead, (int, float)) or isinstance(overhead, bool) or not 0 <= overhead <= 2:
+        raise ModelError(n.where, "'index_overhead' doit être une fraction entre 0 et 2")
+    return VolumeSpec(years, float(overhead), n.items("tables", _table_volume, required=True))
 
 
 def _rule(n: _Node) -> Rule:
@@ -318,9 +356,12 @@ def load_study(root: Path) -> Study:
 
     mcds: dict[str, Mcd] = {}
     flows: dict[str, FlowDiagram] = {}
+    volumes: dict[str, VolumeSpec] = {}
     for view in sorted(p for p in root.iterdir() if p.is_dir()):
+        if (view / "volumes.yaml").exists():
+            volumes[view.name] = _volumes(_read(view / "volumes.yaml"))
         if (view / "mcd.yaml").exists():
             mcds[view.name] = load_mcd(view / "mcd.yaml")
         if (view / "flux.yaml").exists():
             flows[view.name] = load_flow_diagram(view / "flux.yaml")
-    return Study(rules=rules, hypotheses=hypotheses, mcds=mcds, flows=flows)
+    return Study(rules=rules, hypotheses=hypotheses, mcds=mcds, flows=flows, volumes=volumes)

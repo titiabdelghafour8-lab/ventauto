@@ -18,6 +18,7 @@ chapters:
   - docs/etape1/03-flux-actuel.md
   - docs/etape1/04-mcd-actuel.md
   - docs/etape1/05-bilan.md
+  - docs/etape1/06-choix-orientation.md
 
 annexes:
   - docs/generated/regles.md

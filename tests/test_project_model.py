@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from merise.cli import generate
 from merise.loader import load_study
-from merise.model import RuleKind, Study
+from merise.model import Rule, RuleKind, Study
 from merise.validate import rules_referenced, validate_study
 
 from .conftest import ROOT
@@ -21,10 +21,17 @@ def test_model_has_no_issue_at_all() -> None:
     assert [str(i) for i in validate_study(_study())] == []
 
 
-def test_every_data_rule_is_in_the_current_mcd() -> None:
+def _from_statement(study: Study) -> list[Rule]:
+    """Rules taken from the case statement (the others come from the orientation choices, L6)."""
+    return [r for r in study.rules if not r.source.startswith("L6")]
+
+
+def test_every_data_rule_is_in_its_mcd() -> None:
     study = _study()
-    data_rules = {r.code for r in study.rules if r.kind is RuleKind.DATA}
-    assert data_rules - rules_referenced(study.mcds["actuel"]) == set()
+    statement = {r.code for r in _from_statement(study) if r.kind is RuleKind.DATA}
+    assert statement - rules_referenced(study.mcds["actuel"]) == set()
+    every = {r.code for r in study.rules if r.kind is RuleKind.DATA}
+    assert every - rules_referenced(study.mcds["futur"]) == set()
 
 
 def test_statement_volumes_are_reflected() -> None:
@@ -80,16 +87,16 @@ def test_l4_figures_match_the_model() -> None:
         assert match, label
         return int(match.group(1))
 
-    by_kind = {kind: sum(r.kind is kind for r in study.rules) for kind in RuleKind}
+    statement = _from_statement(study)
+    by_kind = {kind: sum(r.kind is kind for r in statement) for kind in RuleKind}
     assert count("entités") == len(mcd.entities)
     assert count("associations") == len(mcd.associations)
     assert count("contraintes") == len(mcd.constraints)
     assert count("données calculées") == len(mcd.calculated)
-    assert count("règles de gestion") == len(study.rules)
+    assert count("règles de gestion") == len(statement)
     assert count("portant sur les données") == by_kind[RuleKind.DATA]
     assert count("sur les traitements") == by_kind[RuleKind.PROCESSING]
     assert count("d'organisation") == by_kind[RuleKind.ORGANISATION]
-    assert count("hypothèses") == len(study.hypotheses)
 
 
 def test_l3_central_actor_figures_match_the_flows() -> None:

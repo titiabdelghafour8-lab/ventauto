@@ -188,6 +188,15 @@ class Hypothesis:
 
 
 @dataclass(frozen=True)
+class McdView:
+    """A readable subset of a large MCD (one domain area), drawn on its own."""
+
+    code: str
+    label: str
+    entities: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Mcd:
     name: str
     entities: tuple[Entity, ...]
@@ -196,6 +205,7 @@ class Mcd:
     constraints: tuple[Constraint, ...] = ()
     calculated: tuple[CalculatedData, ...] = ()
     description: str = ""
+    views: tuple[McdView, ...] = ()
 
     def entity(self, code: str) -> Entity | None:
         return next((e for e in self.entities if e.code == code), None)

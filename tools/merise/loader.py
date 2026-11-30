@@ -34,6 +34,7 @@ from .model import (
     FlowDiagram,
     Hypothesis,
     Mcd,
+    McdView,
     Role,
     Rule,
     RuleKind,
@@ -211,7 +212,7 @@ def _calculated(n: _Node) -> CalculatedData:
 
 
 def _mcd(n: _Node) -> Mcd:
-    n.only("name", "description", "entities", "associations", "specializations", "constraints", "calculated")
+    n.only("name", "description", "entities", "associations", "specializations", "constraints", "calculated", "views")
     return Mcd(
         name=n.str_("name"),
         description=n.str_("description", ""),
@@ -220,7 +221,16 @@ def _mcd(n: _Node) -> Mcd:
         specializations=n.items("specializations", _specialization),
         constraints=n.items("constraints", _constraint),
         calculated=n.items("calculated", _calculated),
+        views=n.items("views", _view),
     )
+
+
+def _view(n: _Node) -> McdView:
+    n.only("code", "label", "entities")
+    entities = n.codes("entities")
+    if not entities:
+        raise ModelError(n.where, "une vue doit lister au moins une entité")
+    return McdView(code=n.str_("code"), label=n.str_("label"), entities=entities)
 
 
 def _actor(n: _Node) -> Actor:

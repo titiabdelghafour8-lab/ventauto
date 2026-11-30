@@ -77,13 +77,44 @@ def finish(docx_path: Path, *, course: str) -> None:
                     for run in paragraph.runs:
                         run.font.size = Pt(9)
 
-    # Cover page: course line under the title block, then a page break before the table of contents.
-    paragraphs = doc.paragraphs
-    date_par = next((p for p in paragraphs if p.style is not None and p.style.name == "Date"), None)
-    if date_par is not None:
-        course_par = date_par.insert_paragraph_before(course)
-        course_par.style = date_par.style
-        _page_break_after(date_par)
-
+    _cover(doc, course)
+    _update_fields_on_open(doc)
     doc.core_properties.language = "fr-FR"
     doc.save(str(docx_path))
+
+
+def _first(doc: object, style: str) -> object | None:
+    paragraphs = doc.paragraphs  # type: ignore[attr-defined]
+    return next((p for p in paragraphs if p.style is not None and p.style.name == style), None)
+
+
+def _cover(doc: object, course: str) -> None:
+    """Title block laid out as a cover page, followed by a page break before the table of contents."""
+    title, subtitle = _first(doc, "Title"), _first(doc, "Subtitle")
+    author, date = _first(doc, "Author"), _first(doc, "Date")
+    if title is None or date is None:
+        return
+    title.paragraph_format.space_before = Cm(6)  # type: ignore[attr-defined]
+    for run in title.runs:  # type: ignore[attr-defined]
+        run.font.size, run.font.color.rgb, run.bold = Pt(30), ACCENT, True
+    if subtitle is not None:
+        subtitle.paragraph_format.space_after = Cm(3)  # type: ignore[attr-defined]
+        for run in subtitle.runs:  # type: ignore[attr-defined]
+            run.font.size = Pt(15)
+    if author is not None:
+        label = author.insert_paragraph_before("Réalisé par")  # type: ignore[attr-defined]
+        label.style = author.style  # type: ignore[attr-defined]
+        label.runs[0].bold = True
+    course_par = date.insert_paragraph_before(course)  # type: ignore[attr-defined]
+    course_par.style = date.style  # type: ignore[attr-defined]
+    course_par.paragraph_format.space_before = Cm(4)
+    _page_break_after(date)
+
+
+def _update_fields_on_open(doc: object) -> None:
+    """Ask Word to refresh fields (table of contents, page numbers) when the document is opened."""
+    settings = doc.settings.element  # type: ignore[attr-defined]
+    if settings.find(qn("w:updateFields")) is None:
+        flag = OxmlElement("w:updateFields")
+        flag.set(qn("w:val"), "true")
+        settings.append(flag)

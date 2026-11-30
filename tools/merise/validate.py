@@ -23,6 +23,8 @@ MCD014     error     unknown business rule or hypothesis reference
 MCD015     error     identifier declared on an association property
 MCD016     warning   incomplete type (string without length, decimal without precision)
 MCD017     warning   ``1,1``-``1,1`` binary association (consider merging entities)
+MCD018     error     view references an unknown entity / duplicate view code
+MCD019     warning   views are defined but an entity belongs to none of them
 FLX001     error     duplicate actor code
 FLX002     error     flow references an unknown actor
 FLX003     error     flow between two external actors (outside the domain)
@@ -155,8 +157,24 @@ def _check_mcd(mcd: Mcd, rules: set[str], hypotheses: set[str]) -> Iterator[Issu
 
     for s in mcd.specializations:
         yield from _check_refs(f"{w} › spécialisation {s.parent}", s.rules, (), rules, hypotheses)
+    yield from _check_views(mcd, entity_codes)
     for d in mcd.calculated:
         yield from _check_refs(f"{w} › {d.code}", d.rules, (), rules, hypotheses)
+
+
+def _check_views(mcd: Mcd, entity_codes: set[str]) -> Iterator[Issue]:
+    if not mcd.views:
+        return
+    for dup in _duplicates(v.code for v in mcd.views):
+        yield _err("MCD018", mcd.name, f"vue '{dup}' définie plusieurs fois")
+    covered: set[str] = set()
+    for view in mcd.views:
+        covered.update(view.entities)
+        for code in view.entities:
+            if code not in entity_codes:
+                yield _err("MCD018", f"{mcd.name} › vue {view.code}", f"entité inconnue '{code}'")
+    for code in sorted(entity_codes - covered):
+        yield _warn("MCD019", f"{mcd.name} › {code}", "entité absente de toutes les vues")
 
 
 def _check_specializations(mcd: Mcd, entity_codes: set[str]) -> Iterator[Issue]:

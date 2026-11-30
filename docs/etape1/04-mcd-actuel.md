@@ -5,7 +5,15 @@ Source unique : [`model/actuel/mcd.yaml`](../../model/actuel/mcd.yaml). Le diagr
 et les [hypothèses](../generated/hypotheses.md) en sont générés ; leur cohérence est vérifiée
 automatiquement (identifiants, unicité des propriétés, cardinalités, références aux règles).
 
-![MCD — situation actuelle](../diagrams/actuel-mcd.svg)
+Pour rester lisible, le MCD est présenté en **deux vues** par domaine ; les entités d'une autre
+vue atteintes par une association apparaissent en pointillés gris. Le **MCD complet**, avec les
+contraintes inter-associations, suit les deux vues.
+
+![MCD — organisation commerciale et prospection](../diagrams/actuel-mcd-organisation-prospection.svg)
+
+![MCD — commandes, catalogue et constructeurs](../diagrams/actuel-mcd-commande-catalogue.svg)
+
+![MCD complet — situation actuelle](../diagrams/actuel-mcd.svg)
 
 **Notation** : entités en rectangles (identifiant souligné), associations en ellipses,
 cardinalités `min,max` côté entité, `(R)` pour l'identification relative, triangle `XT` pour

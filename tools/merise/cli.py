@@ -28,6 +28,8 @@ def generate(study: Study) -> dict[str, str]:
         files["hypotheses.md"] = hypotheses_markdown(study.hypotheses)
     for view, mcd in study.mcds.items():
         files[f"{view}/mcd.dot"] = mcd_to_dot(mcd)
+        for part in mcd.views:
+            files[f"{view}/mcd-{part.code}.dot"] = mcd_to_dot(mcd, part)
         files[f"{view}/mcd.md"] = mcd_dictionary(mcd)
     for view, diagram in study.flows.items():
         files[f"{view}/flux.dot"] = flows_to_dot(diagram)

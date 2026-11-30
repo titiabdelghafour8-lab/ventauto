@@ -179,8 +179,41 @@ def test_build_real_report(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     assert headings[-1] == "Annexes"  # annex documents are demoted under it
     annexes = [p.text for p in doc.paragraphs if p.style.name == "Heading 2"]
     assert "Règles de gestion" in annexes
-    assert len(doc.inline_shapes) == 3  # organigramme, flux, MCD
+    assert len(doc.inline_shapes) == 5  # organigramme, flux, 2 vues du MCD, MCD complet
     assert len(doc.tables) >= 20
     assert "Title" in styles
     assert any(p.text == m.course for p in doc.paragraphs)
     assert all(".md" not in p.text for p in doc.paragraphs)
+
+
+@pytest.mark.skipif(shutil.which("pandoc") is None, reason="Pandoc requis")
+def test_cover_and_toc_refresh(tmp_path: Path) -> None:
+    from docx import Document
+
+    from report.docx_style import finish
+
+    pandoc = shutil.which("pandoc")
+    assert pandoc is not None
+    src, out = tmp_path / "r.md", tmp_path / "r.docx"
+    src.write_text("---\ntitle: T\nsubtitle: S\nauthor: [A]\ndate: D\n---\n\n# Un\n", encoding="utf-8")
+    import subprocess
+
+    subprocess.run([pandoc, str(src), "-o", str(out), "--toc"], check=True)
+    finish(out, course="Cours")
+    doc = Document(str(out))
+    texts = [p.text for p in doc.paragraphs]
+    assert texts.index("Réalisé par") < texts.index("A") < texts.index("Cours") < texts.index("D")
+    assert doc.settings.element.xpath("w:updateFields")
+
+
+def test_finish_without_title_block(tmp_path: Path) -> None:
+    from docx import Document
+
+    from report.docx_style import finish
+
+    path = tmp_path / "plain.docx"
+    plain = Document()
+    plain.add_paragraph("texte")
+    plain.save(str(path))
+    finish(path, course="Cours")
+    assert "Cours" not in [p.text for p in Document(str(path)).paragraphs]

@@ -121,3 +121,9 @@ def test_full_featured_mcd(tmp_path: Path, mcd_data: dict[str, Any]) -> None:
     assert mcd.specializations[0].kind.value == "XT"
     assert mcd.constraints[0].associations == ("PASSER",)
     assert mcd.calculated[0].formula == "a + b"
+
+
+def test_view_needs_entities(tmp_path: Path, mcd_data: dict[str, Any]) -> None:
+    mcd_data["views"] = [{"code": "v", "label": "Vue", "entities": []}]
+    with pytest.raises(ModelError, match="au moins une entité"):
+        _load(tmp_path, mcd_data)

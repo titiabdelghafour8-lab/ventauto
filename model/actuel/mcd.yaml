@@ -429,3 +429,12 @@ calculated:
     label: Chiffre d'affaires d'un vendeur sur une période
     formula: Σ total_a_payer des commandes conclues par le vendeur sur la période
     rules: [RG06, RG07]
+
+views:
+  - code: organisation-prospection
+    label: organisation commerciale et prospection
+    entities: [CHEF_TERRITOIRE, TERRITOIRE, VENDEUR, VENDEUR_SALARIE, VENDEUR_INDEPENDANT,
+               CLIENT_PROSPECT, SEMAINE, RAPPORT_VISITE]
+  - code: commande-catalogue
+    label: commandes, catalogue et constructeurs
+    entities: [COMMANDE, MODELE, OPTION, COULEUR, CONSTRUCTEUR, RELEVE_COMMANDES, FACTURE]

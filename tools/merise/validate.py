@@ -272,11 +272,26 @@ def validate_study(study: Study) -> list[Issue]:
     for diagram in study.flows.values():
         issues += validate_flows(diagram)
     issues += _check_volumes(study)
+    issues += _check_treatments(study)
 
     if study.mcds:
         for rule in study.rules:
             if rule.kind is RuleKind.DATA and rule.code not in referenced:
                 issues.append(_warn("STU002", rule.code, "règle portant sur les données non rattachée au MCD"))
+    return issues
+
+
+def _check_treatments(study: Study) -> list[Issue]:
+    from .treatments import validate_mct, validate_mot
+
+    issues: list[Issue] = []
+    for view, mct in study.mcts.items():
+        issues += validate_mct(mct, study.mcds.get(view), study)
+    for view, mot in study.mots.items():
+        if view in study.mcts:
+            issues += validate_mot(mot, study.mcts[view])
+        else:
+            issues.append(_err("MOT001", f"{view}/mot.yaml", "aucun MCT dans cette vue"))
     return issues
 
 

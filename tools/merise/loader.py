@@ -357,11 +357,19 @@ def load_study(root: Path) -> Study:
     mcds: dict[str, Mcd] = {}
     flows: dict[str, FlowDiagram] = {}
     volumes: dict[str, VolumeSpec] = {}
+    from .treatments import Mct, Mot, load_mct, load_mot
+
+    mcts: dict[str, Mct] = {}
+    mots: dict[str, Mot] = {}
     for view in sorted(p for p in root.iterdir() if p.is_dir()):
         if (view / "volumes.yaml").exists():
             volumes[view.name] = _volumes(_read(view / "volumes.yaml"))
+        if (view / "mct.yaml").exists():
+            mcts[view.name] = load_mct(view / "mct.yaml")
+        if (view / "mot.yaml").exists():
+            mots[view.name] = load_mot(view / "mot.yaml")
         if (view / "mcd.yaml").exists():
             mcds[view.name] = load_mcd(view / "mcd.yaml")
         if (view / "flux.yaml").exists():
             flows[view.name] = load_flow_diagram(view / "flux.yaml")
-    return Study(rules=rules, hypotheses=hypotheses, mcds=mcds, flows=flows, volumes=volumes)
+    return Study(rules=rules, hypotheses=hypotheses, mcds=mcds, flows=flows, volumes=volumes, mcts=mcts, mots=mots)

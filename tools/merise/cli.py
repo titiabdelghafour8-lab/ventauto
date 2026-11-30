@@ -16,6 +16,7 @@ from .model import Study
 from .render_dot import flows_to_dot, mcd_to_dot
 from .render_md import flows_markdown, hypotheses_markdown, mcd_dictionary, rules_markdown
 from .render_mld import mld_markdown, volumes_markdown
+from .render_treatments import mct_markdown, mct_to_dot, mot_markdown, mot_to_dot, validation_markdown
 from .validate import Severity, has_errors, validate_study
 from .volumes import estimate
 
@@ -41,6 +42,16 @@ def generate(study: Study) -> dict[str, str]:
                     estimate(mld, study.volumes[view]), title=f"Récapitulatif des volumes — {mld.name}"
                 )
         files[f"{view}/mcd.md"] = mcd_dictionary(mcd)
+    for view, mct in study.mcts.items():
+        for process in mct.processes:
+            files[f"{view}/mct-{process.code.lower()}.dot"] = mct_to_dot(mct, process)
+        files[f"{view}/mct.md"] = mct_markdown(mct)
+        mot = study.mots.get(view)
+        if mot is not None:
+            files[f"{view}/mot.dot"] = mot_to_dot(mot)
+            files[f"{view}/mot.md"] = mot_markdown(mot, mct)
+        if view in study.mcds:
+            files[f"{view}/validation.md"] = validation_markdown(study, study.mcds[view], mct, mot)
     for view, diagram in study.flows.items():
         files[f"{view}/flux.dot"] = flows_to_dot(diagram)
         files[f"{view}/flux.md"] = flows_markdown(diagram)

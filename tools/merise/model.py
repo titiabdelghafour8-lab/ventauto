@@ -8,6 +8,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import StrEnum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:  # process models live in their own module, which depends on this one
+    from .treatments import Mct, Mot
 
 
 class AttrType(StrEnum):
@@ -286,6 +290,8 @@ class Study:
     mcds: dict[str, Mcd] = field(default_factory=dict)
     flows: dict[str, FlowDiagram] = field(default_factory=dict)
     volumes: dict[str, VolumeSpec] = field(default_factory=dict)
+    mcts: dict[str, Mct] = field(default_factory=dict)
+    mots: dict[str, Mot] = field(default_factory=dict)
 
     @property
     def rule_codes(self) -> set[str]:

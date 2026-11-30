@@ -39,6 +39,7 @@ def _study(make_study: Callable[..., Path], mcd: dict[str, Any], flux: dict[str,
     mcd["constraints"] = [
         {"code": "CI1", "kind": "I", "description": "inclusion", "associations": ["PASSER", "SUIVRE"]},
         {"code": "CI2", "kind": "V", "description": "valeur", "entities": ["COMMANDE"]},
+        {"code": "CI3", "kind": "CIF", "description": "fonctionnelle", "associations": ["SUIVRE"]},
     ]
     mcd["calculated"] = [{"code": "total", "label": "Total", "formula": "Σ montant", "rules": ["RG01"]}]
     return load_study(make_study(mcd=mcd, flux=flux))
@@ -54,6 +55,7 @@ def test_mcd_dot(make_study: Callable[..., Path], mcd_data: dict[str, Any], flux
     assert '"S:CLIENT" [shape=triangle, label="X"' in dot
     assert '"C:CI1" -- "A:SUIVRE" [style=dashed' in dot
     assert "C:CI2" not in dot  # value constraints are documented, not drawn
+    assert '"C:CI3" [shape=circle, label="CIF"' in dot
     assert dot.rstrip().endswith("}")
 
 

@@ -15,6 +15,7 @@ _FONT = "Helvetica"
 _ENTITY_HEADER = "#dbe7f5"
 _ASSOC_FILL = "#fdf3d8"
 _EXTERNAL_FILL = "#eeeeee"
+_CONSTRAINT = "#8a8a8a"  # constraints stay readable without competing with the structure
 
 
 def _q(*lines: str) -> str:
@@ -77,9 +78,14 @@ def mcd_to_dot(mcd: Mcd) -> str:
         if c.kind is ConstraintKind.VALUE or not c.associations:
             continue  # value constraints are documented, not drawn
         node = _node_id("C", c.code)
-        lines.append(f"  {node} [shape=circle, label={_q(c.kind.value)}, width=0.35, fixedsize=true];")
+        lines.append(
+            f"  {node} [shape=circle, label={_q(c.kind.value)}, width=0.4, fixedsize=true, "
+            f'fontsize=8, color="{_CONSTRAINT}", fontcolor="{_CONSTRAINT}"];'
+        )
         for code in c.associations:
-            lines.append(f"  {node} -- {_node_id('A', code)} [style=dashed, len=1.0];")
+            lines.append(
+                f'  {node} -- {_node_id("A", code)} [style=dashed, color="{_CONSTRAINT}", penwidth=0.6, len=1.0];'
+            )
     lines.append("}")
     return "\n".join(lines) + "\n"
 

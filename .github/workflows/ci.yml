@@ -57,9 +57,9 @@ jobs:
       - name: Documentation générée à jour
         run: python -m merise build model docs/generated --check --strict
       - name: Diagrammes à jour
-        run: python -m merise render docs/generated docs/diagrams --check
+        run: python -m merise render docs/generated docs/sources -o docs/diagrams --check
       - name: Rendu PNG
-        run: python -m merise render docs/generated build/diagrams --formats png svg
+        run: python -m merise render docs/generated docs/sources -o build/diagrams --formats png svg
       - uses: actions/upload-artifact@v5
         with:
           name: diagrammes

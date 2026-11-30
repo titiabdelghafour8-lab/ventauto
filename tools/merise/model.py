@@ -140,6 +140,7 @@ class ConstraintKind(StrEnum):
     TOTALITY = "T"
     PARTITION = "XT"
     EQUALITY = "="
+    FUNCTIONAL = "CIF"  # functional integrity constraint on an n-ary association
     VALUE = "V"  # value / business constraint not expressible graphically
 
 

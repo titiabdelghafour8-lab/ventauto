@@ -110,3 +110,11 @@ hypotheses:
   - code: H22
     text: Ventauto travaille avec environ 5 constructeurs.
     justification: L'énoncé indique « plusieurs constructeurs étrangers » ; la valeur sert uniquement à la volumétrie.
+  - code: H23
+    text: >-
+      Le résultat commercial (C, E, R, N, D) s'applique aussi aux visites après-vente : une visite
+      après-vente peut aboutir à une nouvelle commande (réachat), à une demande d'essai, etc.
+    justification: >-
+      Le même rapport de visite (doc. 5) est utilisé pour les deux types de visite, et l'après-vente
+      vise la fidélisation : interdire une commande lors d'une visite après-vente ferait perdre
+      l'origine des réachats.

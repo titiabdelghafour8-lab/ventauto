@@ -24,6 +24,7 @@ model/              Modèle MERISE (YAML) — source unique de vérité
 docs/
   etape1/             livrables L1 → L16
   generated/          dictionnaires et sources DOT générés (ne pas éditer)
+  sources/            sources DOT éditées à la main (organigramme…)
   diagrams/           SVG rendus par Graphviz (marqués par le hash de leur source)
   specs/ adr/         spécifications et décisions d'architecture
 tools/merise/       outillage Python : validation, génération, rendu
@@ -43,6 +44,6 @@ Sous Windows sans `make` :
 ```powershell
 python -m merise check model --strict
 python -m merise build model docs/generated
-python -m merise render docs/generated docs/diagrams
+python -m merise render docs/generated docs/sources -o docs/diagrams
 python -m pytest
 ```

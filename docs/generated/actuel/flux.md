@@ -2,7 +2,7 @@
 
 # Diagramme des flux — situation actuelle
 
-Flux d'information échangés aujourd'hui entre les acteurs. CLIENT et CONSTRUCTEUR sont externes au domaine étudié (consigne de l'énoncé). Les demandes d'essai et de documentation, hors périmètre (RG15), n'apparaissent pas. Les flux physiques (véhicules) sont mentionnés lorsqu'ils déclenchent un flux d'information.
+Flux d'information échangés aujourd'hui entre les acteurs. CLIENT et CONSTRUCTEUR sont externes au domaine étudié (consigne de l'énoncé). Les demandes d'essai et de documentation, hors périmètre (RG15), n'apparaissent pas. Les flux physiques (véhicules) sont mentionnés lorsqu'ils déclenchent un flux d'information. Les encaissements (acompte, solde) relèvent de la trésorerie, hors du domaine (L1).
 
 ## Acteurs
 
@@ -30,12 +30,11 @@ Flux d'information échangés aujourd'hui entre les acteurs. CLIENT et CONSTRUCT
 | 8 | Service vente | Constructeur | Relevé de commandes |  | 2 fois par semaine |
 | 9 | Constructeur | Service vente | Avis d'expédition des véhicules |  | à chaque envoi |
 | 10 | Service vente | Client-prospect | Avis de livraison et facture |  | à chaque livraison |
-| 11 | Client-prospect | Service vente | Règlement du solde |  | à chaque livraison |
-| 12 | Vendeur | Chef de territoire (service marketing) | Notes de frais accompagnées des rapports de visite | doc. 5 | hebdomadaire |
-| 13 | Chef de territoire (service marketing) | Comptabilité | Notes de frais vérifiées et bons de commande |  | hebdomadaire |
-| 14 | Comptabilité | Vendeur | Bulletin de paie, commissions et remboursement des frais |  | mensuel |
-| 15 | Chef de territoire (service marketing) | Vendeur | Liste des clients d'après-vente à visiter | doc. 2 | mensuel |
-| 16 | Vendeur | Client-prospect | Visite après-vente |  | 3 mois et 3 ans après livraison |
-| 17 | Vendeur | Chef de territoire (service marketing) | Rapport de visite après-vente | doc. 5 | à chaque visite |
-| 18 | Chef de territoire (service marketing) | Direction | État mensuel de suivi après-vente |  | mensuel |
-| 19 | Service vente | Direction | État des commandes par période | doc. 3 | périodique |
+| 11 | Vendeur | Chef de territoire (service marketing) | Notes de frais accompagnées des rapports de visite | doc. 5 | hebdomadaire |
+| 12 | Chef de territoire (service marketing) | Comptabilité | Notes de frais vérifiées et bons de commande |  | hebdomadaire |
+| 13 | Comptabilité | Vendeur | Bulletin de paie, commissions et remboursement des frais |  | mensuel |
+| 14 | Chef de territoire (service marketing) | Vendeur | Liste des clients d'après-vente à visiter | doc. 2 | mensuel |
+| 15 | Vendeur | Client-prospect | Visite après-vente |  | 3 mois et 3 ans après livraison |
+| 16 | Vendeur | Chef de territoire (service marketing) | Rapport de visite après-vente | doc. 5 | à chaque visite |
+| 17 | Chef de territoire (service marketing) | Direction | État mensuel de suivi après-vente |  | mensuel |
+| 18 | Service vente | Direction | État des commandes par période | doc. 3 | périodique |

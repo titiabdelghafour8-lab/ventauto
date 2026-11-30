@@ -15,7 +15,7 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 | `VENDEUR_INDEPENDANT` | Vendeur indépendant multicarte | hérité de `VENDEUR` | Rémunéré uniquement à la commission ; travaille aussi pour d'autres sociétés. | RG07 |
 | `CLIENT_PROSPECT` | Client-prospect | num_client | Fiche du fichier général (doc. 4) ; ≈ 200 000 références. | H02, H04, H05 |
 | `SEMAINE` | Semaine de prospection | date_lundi | Période hebdomadaire de la liste à prospecter (doc. 1). | H20 |
-| `RAPPORT_VISITE` | Rapport de visite | num_rapport | Compte rendu d'une visite de prospection ou d'après-vente (doc. 5), portant la note de frais. | RG10, H11, H12 |
+| `RAPPORT_VISITE` | Rapport de visite | num_rapport | Compte rendu d'une visite de prospection ou d'après-vente (doc. 5), portant la note de frais. | RG10, H11, H12, H23 |
 | `CONSTRUCTEUR` | Constructeur | code_constructeur | Constructeur étranger dont Ventauto distribue les véhicules. | RG26, H22 |
 | `MODELE` | Modèle (type de véhicule) | code_modele | Une vingtaine de modèles au catalogue. |  |
 | `OPTION` | Option | num_option | Équipement optionnel propre à un modèle (≈ 10 par modèle) ; identifié relativement au modèle. | RG13 |
@@ -87,7 +87,7 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 | `num_rapport` | Numéro du rapport | Entier | RAPPORT_VISITE | ✔ | ✔ |  |
 | `date_visite` | Date de la visite | Date | RAPPORT_VISITE |  | ✔ |  |
 | `type_visite` | Type de visite | Énuméré{PROSPECTION, APRES_VENTE} | RAPPORT_VISITE |  | ✔ |  |
-| `resultat_visite` | Résultat de la visite | Énuméré{C, E, R, N, D} | RAPPORT_VISITE |  | ✔ | C commande, E essai, R rendez-vous, N refus, D documentation. |
+| `resultat_visite` | Résultat de la visite | Énuméré{C, E, R, N, D} | RAPPORT_VISITE |  | ✔ | Résultat commercial, pour tout type de visite (H23) : C commande, E essai, R rendez-vous, N refus, D documentation. |
 | `montant_frais` | Montant de la note de frais (DH) | Décimal(8,2) | RAPPORT_VISITE |  |  |  |
 | `justificatif_frais` | Justificatif fourni | Booléen | RAPPORT_VISITE |  | ✔ | O / N sur le doc. 5. |
 | `code_constructeur` | Code constructeur | Texte(10) | CONSTRUCTEUR | ✔ | ✔ |  |
@@ -127,8 +127,8 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 | CI01 | I | Les options d'une commande appartiennent au modèle commandé : pour tout couple (commande, option) de COMPORTER, le modèle de l'option (PROPOSER_OPTION) est celui de la commande (PORTER_SUR). | COMPORTER, PROPOSER_OPTION, PORTER_SUR | RG13 |
 | CI02 | I | Les couleurs d'une commande sont proposées pour le modèle commandé (PROPOSER_COULEUR) ; la couleur extérieure est de type EXTERIEURE et la couleur intérieure de type INTERIEURE. | TEINTE_EXTERIEURE, TEINTE_INTERIEURE, PROPOSER_COULEUR, PORTER_SUR | RG25 |
 | CI03 | I | Un relevé ne contient que des commandes de modèles fabriqués par le constructeur destinataire. | FIGURER, ADRESSER, PORTER_SUR, FABRIQUER | RG17 |
-| CI04 | X | Un rapport de visite conclut une commande (CONCLURE) ou assure un suivi après-vente (SUIVI_APRES_VENTE), jamais les deux. | CONCLURE, SUIVI_APRES_VENTE | RG10, RG20 |
-| CI05 | V | Un rapport qui conclut une commande est de type PROSPECTION et de résultat C ; un rapport de suivi après-vente est de type APRES_VENTE. | RAPPORT_VISITE | RG10, RG20 |
+| CI04 | CIF | Contrainte d'intégrité fonctionnelle sur la ternaire PROGRAMMER : (CLIENT_PROSPECT, SEMAINE) → VENDEUR. Une semaine donnée, un client figure sur la liste d'un seul vendeur. | PROGRAMMER | RG09 |
+| CI05 | V | Un rapport qui conclut une commande a pour résultat C ; un rapport de suivi après-vente est de type APRES_VENTE et un rapport de type APRES_VENTE assure le suivi d'une commande. Un même rapport après-vente peut conclure une nouvelle commande (réachat, H23). | CONCLURE, SUIVI_APRES_VENTE, RAPPORT_VISITE | RG10, RG20 |
 | CI06 | V | Le vendeur qui suit un client (SUIVRE) et le vendeur programmé pour le visiter (PROGRAMMER) sont affectés au territoire du client. | SUIVRE, PROGRAMMER, AFFECTER, RATTACHER | RG09 |
 | CI07 | V | Une commande fait l'objet d'au plus deux visites après-vente, réalisées par le vendeur ayant pris la commande, auprès du client de la commande, après la livraison effective. | SUIVI_APRES_VENTE, CONCLURE, ETABLIR, CONCERNER | RG20 |
 | CI08 | V | Une commande n'est facturée que si elle est livrée (date de livraison effective renseignée). | FACTURER | RG17 |

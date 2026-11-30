@@ -1,0 +1,22 @@
+// Organigramme du domaine étudié (livrable L2) — source éditée à la main.
+digraph ORGANIGRAMME {
+  rankdir=TB; nodesep=0.35; ranksep=0.55;
+  graph [fontname="Helvetica", label="Organigramme du domaine étudié", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#dbe7f5", color="#335c99"];
+  edge [color="#335c99", arrowhead=none];
+
+  DIR [label="Direction\nsiège Casablanca"];
+  MKT [label="Service marketing\n4 chefs de territoire"];
+  VTE [label="Service vente"];
+  CPT [label="Comptabilité\n(interface du domaine)", fillcolor="#eeeeee", style="rounded,filled,dashed"];
+
+  T1 [label="Chef 1\nterritoires 1 à 5", fillcolor="#fdf3d8"];
+  T2 [label="Chef 2\nterritoires 6 à 10", fillcolor="#fdf3d8"];
+  T3 [label="Chef 3\nterritoires 11 à 15", fillcolor="#fdf3d8"];
+  T4 [label="Chef 4\nterritoires 16 à 20", fillcolor="#fdf3d8"];
+  EQ [label="Équipes de territoire\n≈ 50 vendeurs\n(salariés ou indépendants multicartes)", fillcolor="#ffffff"];
+
+  DIR -> {MKT VTE CPT};
+  MKT -> {T1 T2 T3 T4};
+  {T1 T2 T3 T4} -> EQ;
+}

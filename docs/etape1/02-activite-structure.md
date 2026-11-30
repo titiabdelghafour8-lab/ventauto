@@ -2,17 +2,7 @@
 
 ## 2.1 Unités d'organisation
 
-```mermaid
-flowchart TD
-    DIR[Direction<br/>siège Casablanca]
-    DIR --> MKT[Service marketing<br/>4 chefs de territoire]
-    DIR --> VTE[Service vente]
-    DIR --> CPT[Comptabilité]
-    MKT --> T1[Territoires 1 à 5<br/>équipes de vendeurs]
-    MKT --> T2[Territoires 6 à 10]
-    MKT --> T3[Territoires 11 à 15]
-    MKT --> T4[Territoires 16 à 20]
-```
+![Organigramme du domaine étudié](../diagrams/organigramme.svg)
 
 | Unité | Effectif | Rôle dans le domaine |
 |---|---|---|
@@ -68,10 +58,10 @@ Légende : **É** donnée de l'énoncé · **C** calculée · **H** issue d'une 
 | Options commandées | — | — | ≈ 1 000 | ≈ 12 000 | H : ≈ 3 options par commande (estimation) |
 | Visites après-vente (régime établi) | 40 | — | ≈ 667 | **8 000** | 2 visites × 4 000 ventes |
 | Rapports de visite (total) | 540 | — | ≈ 9 000 | **108 000** | 100 000 + 8 000 |
-| Relevés de commandes | — | 10 | ≈ 43 | 520 | 2 par semaine × 5 constructeurs × 52 |
-| Commandes par relevé | — | — | — | ≈ 7,7 | 4 000 ÷ 520 |
+| Relevés de commandes | — | 10 | ≈ 33 | 400 | 2 par semaine × 5 constructeurs × 40 semaines |
+| Commandes par relevé | — | — | — | 10 | 4 000 ÷ 400 |
 | Factures | 20 | — | ≈ 333 | 4 000 | une par commande livrée (H15) |
-| Notes de frais | — | 50 | ≈ 217 | 2 600 | 50 vendeurs × 52 semaines |
+| Notes de frais | — | 50 | ≈ 167 | 2 000 | 50 vendeurs × 40 semaines d'activité (200 j ÷ 5) |
 | Bulletins de paie vendeurs | — | — | 50 | 600 | 50 × 12 |
 
 ### Charge par poste (ce que les chiffres révèlent)

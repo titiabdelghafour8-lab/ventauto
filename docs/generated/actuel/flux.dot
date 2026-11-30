@@ -24,13 +24,12 @@ digraph FLUX {
   "X:VENTE" -> "X:CONSTRUCTEUR" [label="8", tooltip="Relevé de commandes"];
   "X:CONSTRUCTEUR" -> "X:VENTE" [label="9", tooltip="Avis d'expédition des véhicules"];
   "X:VENTE" -> "X:CLIENT" [label="10", tooltip="Avis de livraison et facture"];
-  "X:CLIENT" -> "X:VENTE" [label="11", tooltip="Règlement du solde"];
-  "X:VENDEUR" -> "X:CHEF" [label="12", tooltip="Notes de frais accompagnées des rapports de visite"];
-  "X:CHEF" -> "X:COMPTA" [label="13", tooltip="Notes de frais vérifiées et bons de commande"];
-  "X:COMPTA" -> "X:VENDEUR" [label="14", tooltip="Bulletin de paie, commissions et remboursement des frais"];
-  "X:CHEF" -> "X:VENDEUR" [label="15", tooltip="Liste des clients d'après-vente à visiter"];
-  "X:VENDEUR" -> "X:CLIENT" [label="16", tooltip="Visite après-vente"];
-  "X:VENDEUR" -> "X:CHEF" [label="17", tooltip="Rapport de visite après-vente"];
-  "X:CHEF" -> "X:DIRECTION" [label="18", tooltip="État mensuel de suivi après-vente"];
-  "X:VENTE" -> "X:DIRECTION" [label="19", tooltip="État des commandes par période"];
+  "X:VENDEUR" -> "X:CHEF" [label="11", tooltip="Notes de frais accompagnées des rapports de visite"];
+  "X:CHEF" -> "X:COMPTA" [label="12", tooltip="Notes de frais vérifiées et bons de commande"];
+  "X:COMPTA" -> "X:VENDEUR" [label="13", tooltip="Bulletin de paie, commissions et remboursement des frais"];
+  "X:CHEF" -> "X:VENDEUR" [label="14", tooltip="Liste des clients d'après-vente à visiter"];
+  "X:VENDEUR" -> "X:CLIENT" [label="15", tooltip="Visite après-vente"];
+  "X:VENDEUR" -> "X:CHEF" [label="16", tooltip="Rapport de visite après-vente"];
+  "X:CHEF" -> "X:DIRECTION" [label="17", tooltip="État mensuel de suivi après-vente"];
+  "X:VENTE" -> "X:DIRECTION" [label="18", tooltip="État des commandes par période"];
 }

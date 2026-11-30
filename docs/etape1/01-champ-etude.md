@@ -8,7 +8,7 @@ neufs sur la région de Casablanca-Settat :
 | Inclus dans le domaine | Exclu du domaine (interfaces ou hors périmètre) |
 |---|---|
 | Préparation de la prospection (listes hebdomadaires) | Traitement des demandes d'essai et de documentation (RG15) |
-| Visites, rapports de visite et mise à jour du fichier clients-prospects | Comptabilité générale, trésorerie, encaissements |
+| Visites, rapports de visite et mise à jour du fichier clients-prospects | Comptabilité générale, trésorerie, encaissements (acompte, solde) |
 | Prise de commande (bon de commande) et carnet de commandes | Financement (dossiers de crédit et de leasing) |
 | Relevés de commandes aux constructeurs, échéancier, livraisons | Logistique physique et stock des véhicules |
 | Facturation des véhicules | Processus internes des constructeurs |
@@ -26,19 +26,21 @@ service vente, comptabilité, direction.
 d'après-vente** (acquisition d'un ordinateur et réalisation du logiciel), **sans modifier a priori
 l'organisation** — toute modification proposée devra être justifiée.
 
-**Objectifs** déduits de l'énoncé et des 10 besoins exprimés, formulés de manière mesurable
-(les valeurs cibles sont des propositions à valider avec la direction) :
+**Objectifs** déduits de l'énoncé et des 10 besoins exprimés. L'énoncé ne chiffre aucune cible :
+chaque objectif est associé à un **indicateur de mesure** ; les valeurs cibles seront fixées avec la
+direction lors des choix d'orientation (L6). Seules figurent ici les bornes qui découlent
+directement de l'énoncé.
 
-| N° | Objectif | Besoins | Indicateur proposé |
+| N° | Objectif | Besoins | Indicateur de mesure |
 |---|---|---|---|
-| O1 | Fiabiliser et accélérer la préparation de la prospection | 1, 10 | Liste hebdomadaire produite en moins de 10 min par chef et par semaine |
-| O2 | Ne manquer aucune visite après-vente | 2 | 100 % des visites à 3 mois et 3 ans planifiées ; taux de réalisation suivi |
-| O3 | Supprimer les ressaisies et les pertes de documents | 3, 4 | Saisie unique de chaque rapport et commande ; zéro double papier archivé |
-| O4 | Réduire le délai commande → constructeur | 4, 6 | Toute commande vérifiée figure sur le relevé suivant (≤ 3,5 jours) |
-| O5 | Informer le client et facturer sans erreur | 5, 7 | Confirmation envoyée le jour de la commande ; factures sans écart avec le bon |
-| O6 | Calculer la paie des vendeurs sans erreur | 8 | Zéro réclamation sur commissions ; plafond de frais appliqué automatiquement |
-| O7 | Piloter l'activité | 9 | Statistiques hebdomadaires et mensuelles disponibles sans retraitement manuel |
-| O8 | Préparer l'extension régionale | — | Ajout de Rabat-Salé-Kénitra et Marrakech-Safi par paramétrage |
+| O1 | Fiabiliser et accélérer la préparation de la prospection | 1, 10 | Temps de préparation de la liste hebdomadaire par chef |
+| O2 | Ne manquer aucune visite après-vente | 2 | Part des visites à 3 mois et à 3 ans planifiées, puis réalisées à échéance |
+| O3 | Supprimer les ressaisies et les pertes de documents | 3, 4 | Nombre de saisies par rapport et par commande ; documents égarés |
+| O4 | Réduire le délai commande → constructeur | 4, 6 | Délai entre signature et relevé ; avec deux relevés par semaine, une commande vérifiée doit figurer sur le relevé suivant, soit 3,5 jours au plus |
+| O5 | Informer le client et facturer sans erreur | 5, 7 | Délai d'envoi de la confirmation ; écarts entre facture et bon de commande |
+| O6 | Calculer la paie des vendeurs sans erreur | 8 | Réclamations sur commissions ; dépassements du plafond de 750 DH remboursés |
+| O7 | Piloter l'activité | 9 | Délai de mise à disposition des statistiques hebdomadaires et mensuelles |
+| O8 | Préparer l'extension régionale | — | Effort nécessaire pour ouvrir Rabat-Salé-Kénitra et Marrakech-Safi (paramétrage, sans développement) |
 
 ## 1.3 Interfaces avec d'autres projets et systèmes
 

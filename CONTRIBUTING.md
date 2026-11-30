@@ -29,7 +29,7 @@ Un commit = un changement cohérent. Jamais de secret (wallet Oracle, mot de pas
 ```bash
 python -m pip install -e ".[dev]"
 make check      # lint + typage + tests + validation du modèle + doc générée à jour
-make render     # rendu SVG des diagrammes dans build/ (nécessite Graphviz)
+make render     # régénère docs/generated et les SVG de docs/diagrams (nécessite Graphviz)
 ```
 
 Sous Windows sans `make` : `python -m merise check model` puis `python -m pytest`.
@@ -37,7 +37,7 @@ Sous Windows sans `make` : `python -m merise check model` puis `python -m pytest
 ## Modifier le modèle MERISE
 
 1. Éditer `model/**/*.yaml` (jamais les fichiers de `docs/generated/`).
-2. `python -m merise build model docs/generated` régénère diagrammes (DOT) et dictionnaires.
+2. `make render` régénère sources DOT, dictionnaires et images SVG.
 3. Committer modèle **et** fichiers générés ensemble — la CI échoue sinon.
 
 Toute nouvelle hypothèse va dans `model/hypotheses.yaml` avec sa justification ; toute

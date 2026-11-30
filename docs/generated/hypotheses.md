@@ -26,3 +26,4 @@
 | H20 | Une semaine de prospection est identifiée par la date de son lundi. | La liste du doc. 1 couvre une période hebdomadaire « du … au … ». |
 | H21 | La date d'« achat » servant au calcul des visites après-vente est la date de livraison effective du véhicule. | §4 « Après livraison, le client est revisité » ; le client ne peut être visité sur un véhicule non livré. |
 | H22 | Ventauto travaille avec environ 5 constructeurs. | L'énoncé indique « plusieurs constructeurs étrangers » ; la valeur sert uniquement à la volumétrie. |
+| H23 | Le résultat commercial (C, E, R, N, D) s'applique aussi aux visites après-vente : une visite après-vente peut aboutir à une nouvelle commande (réachat), à une demande d'essai, etc. | Le même rapport de visite (doc. 5) est utilisé pour les deux types de visite, et l'après-vente vise la fidélisation : interdire une commande lors d'une visite après-vente ferait perdre l'origine des réachats. |

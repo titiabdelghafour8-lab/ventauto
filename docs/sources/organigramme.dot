@@ -1,8 +1,8 @@
 // Organigramme du domaine étudié (livrable L2) — source éditée à la main.
 digraph ORGANIGRAMME {
   rankdir=TB; nodesep=0.35; ranksep=0.55;
-  graph [fontname="Helvetica", label="Organigramme du domaine étudié", labelloc=t, fontsize=18, pad=0.3];
-  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#dbe7f5", color="#335c99"];
+  graph [fontname="Arial", label="Organigramme du domaine étudié", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Arial", fontsize=11, shape=box, style="rounded,filled", fillcolor="#dbe7f5", color="#335c99"];
   edge [color="#335c99", arrowhead=none];
 
   DIR [label="Direction\nsiège Casablanca"];

@@ -192,12 +192,39 @@ class Hypothesis:
 
 
 @dataclass(frozen=True)
+class Layout:
+    """Author-controlled placement, as in MERISE design tools.
+
+    Positions are in grid units (x to the right, y downwards); one unit is ``scale`` inches.
+    Elements without a position (associations, specialisations) are placed from their neighbours.
+    """
+
+    positions: dict[str, tuple[float, float]]
+    scale: float = 0.6
+
+    def at(self, code: str) -> tuple[float, float] | None:
+        return self.positions.get(code)
+
+
+@dataclass(frozen=True)
 class McdView:
     """A readable subset of a large MCD (one domain area), drawn on its own."""
 
     code: str
     label: str
     entities: tuple[str, ...]
+    positions: dict[str, tuple[float, float]] = field(default_factory=dict)  # overrides of the MCD layout
+    context: tuple[str, ...] = ()  # outside entities shown greyed, with their links to the view
+
+    def scope(self, mcd: Mcd) -> tuple[set[str], list[Association]]:
+        """Entities drawn and associations drawn: those whose every role is in the view or its context."""
+        visible = set(self.entities) | set(self.context)
+        drawn = [
+            a
+            for a in mcd.associations
+            if all(r.entity in visible for r in a.roles) and any(r.entity in self.entities for r in a.roles)
+        ]
+        return visible, drawn
 
 
 @dataclass(frozen=True)
@@ -211,6 +238,7 @@ class Mcd:
     description: str = ""
     views: tuple[McdView, ...] = ()
     mld: bool = False  # derive the logical model (L8) for this MCD
+    layout: Layout | None = None
 
     def entity(self, code: str) -> Entity | None:
         return next((e for e in self.entities if e.code == code), None)
@@ -259,6 +287,7 @@ class FlowDiagram:
     actors: tuple[Actor, ...]
     flows: tuple[Flow, ...]
     description: str = ""
+    layout: Layout | None = None
 
 
 @dataclass(frozen=True)

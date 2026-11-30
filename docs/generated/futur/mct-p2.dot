@@ -1,9 +1,9 @@
 // MCT — solution future — Vente — généré par merise, ne pas modifier à la main
 digraph MCT {
-  rankdir=TB; nodesep=0.4; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P2 Vente", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  graph [fontname="Arial", label="MCT — solution future — P2 Vente", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E21" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E21\nBon de commande signé par le client"];
   "V:I21" [shape=ellipse, label="I21\nCommande saisie"];
   "V:I22" [shape=ellipse, label="I22\nCommande validée"];
@@ -13,21 +13,21 @@ digraph MCT {
   "V:R23" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R23\nRelevé de commandes envoyé au constructeur"];
   "V:E23" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E23\nVéhicule livré au client"];
   "V:R24" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R24\nFacture émise"];
-  "O:OP21" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E21</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP21 — Enregistrer la commande</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Choisir le modèle, les couleurs et les options proposés pour ce modèle<BR ALIGN='LEFT'/>• Figer les prix du véhicule et des options<BR ALIGN='LEFT'/>• Saisir remise, reprise, acompte, mode de paiement, livraison prévue<BR ALIGN='LEFT'/>• Calculer total, total à payer et solde<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP21" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E21</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP21 — Enregistrer la commande</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Choisir le modèle, les couleurs et les<BR ALIGN='LEFT'/>   options proposés pour ce modèle<BR ALIGN='LEFT'/>• Figer les prix du véhicule et des options<BR ALIGN='LEFT'/>• Saisir remise, reprise, acompte, mode de<BR ALIGN='LEFT'/>   paiement, livraison prévue<BR ALIGN='LEFT'/>• Calculer total, total à payer et solde<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E21" -> "O:OP21";
   "O:OP21" -> "V:I21" [style=bold];
-  "O:OP22" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">I21</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP22 — Valider la commande</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Contrôler le bon et sa cohérence avec le rapport<BR ALIGN='LEFT'/>• Valider ou renvoyer au vendeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP22" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">I21</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP22 — Valider la commande</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Contrôler le bon et sa cohérence avec le<BR ALIGN='LEFT'/>   rapport<BR ALIGN='LEFT'/>• Valider ou renvoyer au vendeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:I21" -> "O:OP22";
   "O:OP22" -> "V:I22" [style=bold, label="commande conforme"];
   "O:OP22" -> "V:R21" [style=bold, label="commande non conforme"];
   "O:OP23" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">I22</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP23 — Confirmer la commande au client</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Produire le récapitulatif PDF<BR ALIGN='LEFT'/>• Envoyer par courriel ou SMS<BR ALIGN='LEFT'/>• Tracer l&#x27;envoi<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:I22" -> "O:OP23";
   "O:OP23" -> "V:R22" [style=bold];
-  "O:OP24" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">ET (I22, E22) — au moins une commande validée non transmise</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP24 — Établir les relevés de commandes</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Regrouper par constructeur les commandes validées<BR ALIGN='LEFT'/>• Produire et envoyer un relevé par constructeur<BR ALIGN='LEFT'/>• Passer les commandes à l&#x27;état transmise<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP24" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">ET (I22, E22) — au moins une commande validée non transmise</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP24 — Établir les relevés de commandes</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Regrouper par constructeur les commandes<BR ALIGN='LEFT'/>   validées<BR ALIGN='LEFT'/>• Produire et envoyer un relevé par<BR ALIGN='LEFT'/>   constructeur<BR ALIGN='LEFT'/>• Passer les commandes à l&#x27;état transmise<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:I22" -> "O:OP24";
   "V:E22" -> "O:OP24";
   "O:OP24" -> "V:R23" [style=bold];
-  "O:OP25" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E23</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP25 — Enregistrer la livraison et facturer</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Enregistrer la date de livraison effective<BR ALIGN='LEFT'/>• Émettre la facture (numéro séquentiel, HT, TVA, TTC)<BR ALIGN='LEFT'/>• Calculer les échéances après-vente<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP25" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E23</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP25 — Enregistrer la livraison et facturer</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Enregistrer la date de livraison effective<BR ALIGN='LEFT'/>• Émettre la facture (numéro séquentiel, HT,<BR ALIGN='LEFT'/>   TVA, TTC)<BR ALIGN='LEFT'/>• Calculer les échéances après-vente<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E23" -> "O:OP25";
   "O:OP25" -> "V:R24" [style=bold];
 }

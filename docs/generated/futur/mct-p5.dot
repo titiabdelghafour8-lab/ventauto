@@ -1,12 +1,12 @@
 // MCT — solution future — Pilotage et consultation — généré par merise, ne pas modifier à la main
 digraph MCT {
-  rankdir=TB; nodesep=0.4; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P5 Pilotage et consultation", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  graph [fontname="Arial", label="MCT — solution future — P5 Pilotage et consultation", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E51" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E51\nDemande de statistiques ou de consultation"];
   "V:R51" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R51\nStatistiques ou fiche consultée"];
-  "O:OP51" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E51</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP51 — Produire statistiques et consultations</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Classer les commandes par territoire, vendeur et modèle (semaine, mois)<BR ALIGN='LEFT'/>• Rechercher et afficher une fiche client limitée aux territoires du demandeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP51" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E51</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP51 — Produire statistiques et consultations</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Classer les commandes par territoire,<BR ALIGN='LEFT'/>   vendeur et modèle (semaine, mois)<BR ALIGN='LEFT'/>• Rechercher et afficher une fiche client<BR ALIGN='LEFT'/>   limitée aux territoires du demandeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E51" -> "O:OP51";
   "O:OP51" -> "V:R51" [style=bold];
 }

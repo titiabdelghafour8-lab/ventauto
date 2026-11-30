@@ -1,9 +1,9 @@
 // MCT — solution future — Prospection et visites — généré par merise, ne pas modifier à la main
 digraph MCT {
-  rankdir=TB; nodesep=0.4; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P1 Prospection et visites", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  graph [fontname="Arial", label="MCT — solution future — P1 Prospection et visites", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E01" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E01\nDébut de semaine"];
   "V:R11" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R11\nListes hebdomadaires à prospecter (doc. 1)"];
   "V:E02" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E02\nDemande ou proposition de rendez-vous"];
@@ -14,13 +14,13 @@ digraph MCT {
   "V:E04" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E04\nFin de journée"];
   "V:R13" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R13\nRapports validés et fichier client à jour"];
   "V:I12" [shape=ellipse, label="I12\nNotes de frais validées"];
-  "O:OP11" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E01</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP11 — Préparer la prospection hebdomadaire</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Calculer le score de priorité des prospects de chaque territoire<BR ALIGN='LEFT'/>• Proposer au chef, par vendeur, les prospects classés<BR ALIGN='LEFT'/>• Enregistrer la présélection du chef<BR ALIGN='LEFT'/>• Éditer la liste de chaque vendeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP11" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E01</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP11 — Préparer la prospection hebdomadaire</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Calculer le score de priorité des<BR ALIGN='LEFT'/>   prospects de chaque territoire<BR ALIGN='LEFT'/>• Proposer au chef, par vendeur, les<BR ALIGN='LEFT'/>   prospects classés<BR ALIGN='LEFT'/>• Enregistrer la présélection du chef<BR ALIGN='LEFT'/>• Éditer la liste de chaque vendeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E01" -> "O:OP11";
   "O:OP11" -> "V:R11" [style=bold];
   "O:OP12" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E02</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP12 — Enregistrer un rendez-vous</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Vérifier le client et le vendeur<BR ALIGN='LEFT'/>• Enregistrer date et heure<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E02" -> "O:OP12";
   "O:OP12" -> "V:R12" [style=bold];
-  "O:OP13" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E03</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP13 — Enregistrer une visite et ses frais</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Saisir le rapport (résultat, type de visite, rendez-vous honoré)<BR ALIGN='LEFT'/>• Mettre à jour la fiche client (représentant, consentement)<BR ALIGN='LEFT'/>• Saisir les dépenses dans la note de frais de la semaine<BR ALIGN='LEFT'/>• Contrôler le plafond de frais de restaurant<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP13" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E03</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP13 — Enregistrer une visite et ses frais</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Saisir le rapport (résultat, type de<BR ALIGN='LEFT'/>   visite, rendez-vous honoré)<BR ALIGN='LEFT'/>• Mettre à jour la fiche client<BR ALIGN='LEFT'/>   (représentant, consentement)<BR ALIGN='LEFT'/>• Saisir les dépenses dans la note de frais<BR ALIGN='LEFT'/>   de la semaine<BR ALIGN='LEFT'/>• Contrôler le plafond de frais de<BR ALIGN='LEFT'/>   restaurant<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E03" -> "O:OP13";
   "O:OP13" -> "V:I11" [style=bold, label="frais dans le plafond"];
   "O:OP13" -> "V:R14" [style=bold, label="plafond de restaurant dépassé"];

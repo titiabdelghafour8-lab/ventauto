@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import textwrap
 from html import escape
 
 from .model import Mcd, RuleKind, Study
@@ -16,6 +17,7 @@ _EVENT_STYLE = {
     EventKind.INTERNAL: "shape=ellipse",
     EventKind.RESULT: 'shape=box, style="rounded,filled", fillcolor="#dbe7f5"',
 }
+ACTION_WIDTH = 42  # characters per line inside an operation box, keeps diagrams printable
 _NATURE_FILL = {"manuel": "#ffffff", "conversationnel": "#fdf3d8", "automatique": "#dbe7f5"}
 
 
@@ -23,7 +25,12 @@ def _operation_label(op: Operation) -> str:
     sync = f"{op.logic.value} ({', '.join(op.sync)})" if len(op.sync) > 1 else op.sync[0]
     if op.condition:
         sync += f" — {op.condition}"
-    actions = "<BR ALIGN='LEFT'/>".join(f"• {escape(a)}" for a in op.actions)
+    lines = []
+    for action in op.actions:
+        wrapped = textwrap.wrap(action, ACTION_WIDTH) or [action]
+        lines.append("• " + escape(wrapped[0]))
+        lines += ["   " + escape(rest) for rest in wrapped[1:]]
+    actions = "<BR ALIGN='LEFT'/>".join(lines)
     rows = [
         f'<TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">{escape(sync)}</FONT></TD></TR>',
         f'<TR><TD BGCOLOR="#dbe7f5"><B>{escape(op.code)} — {escape(op.label)}</B></TD></TR>',
@@ -39,7 +46,7 @@ def mct_to_dot(mct: Mct, process: Process) -> str:
     lines = [
         f"// {mct.name} — {process.label} — généré par merise, ne pas modifier à la main",
         "digraph MCT {",
-        "  rankdir=TB; nodesep=0.4; ranksep=0.45;",
+        "  rankdir=TB; nodesep=0.25; ranksep=0.45;",
         f'  graph [fontname="{_FONT}", label={_q(f"{mct.name} — {process.code} {process.label}")}, '
         "labelloc=t, fontsize=16, pad=0.3];",
         f'  node [fontname="{_FONT}", fontsize=10];',

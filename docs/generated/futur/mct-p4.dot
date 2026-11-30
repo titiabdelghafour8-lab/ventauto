@@ -1,13 +1,13 @@
 // MCT — solution future — Paie des vendeurs — généré par merise, ne pas modifier à la main
 digraph MCT {
-  rankdir=TB; nodesep=0.4; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P4 Paie des vendeurs", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  rankdir=TB; nodesep=0.25; ranksep=0.45;
+  graph [fontname="Arial", label="MCT — solution future — P4 Paie des vendeurs", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E41" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E41\nFin de mois"];
   "V:I12" [shape=ellipse, label="I12\nNotes de frais validées"];
   "V:R41" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R41\nBulletins de paie et export comptable"];
-  "O:OP41" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">ET (E41, I12) — toutes les notes de frais du mois validées</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP41 — Clôturer la paie mensuelle</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Calculer le chiffre d&#x27;affaires et la commission de chaque vendeur<BR ALIGN='LEFT'/>• Appliquer le SMIG en vigueur aux salariés<BR ALIGN='LEFT'/>• Rembourser les notes de frais validées<BR ALIGN='LEFT'/>• Établir les bulletins et l&#x27;export comptable<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "O:OP41" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">ET (E41, I12) — toutes les notes de frais du mois validées</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP41 — Clôturer la paie mensuelle</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Calculer le chiffre d&#x27;affaires et la<BR ALIGN='LEFT'/>   commission de chaque vendeur<BR ALIGN='LEFT'/>• Appliquer le SMIG en vigueur aux salariés<BR ALIGN='LEFT'/>• Rembourser les notes de frais validées<BR ALIGN='LEFT'/>• Établir les bulletins et l&#x27;export<BR ALIGN='LEFT'/>   comptable<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
   "V:E41" -> "O:OP41";
   "V:I12" -> "O:OP41";
   "O:OP41" -> "V:R41" [style=bold];

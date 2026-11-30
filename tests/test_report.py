@@ -179,7 +179,7 @@ def test_build_real_report(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     assert headings[-1] == "Annexes"  # annex documents are demoted under it
     annexes = [p.text for p in doc.paragraphs if p.style.name == "Heading 2"]
     assert "Règles de gestion" in annexes
-    images = sum(p.read_text(encoding="utf-8").count("](../diagrams/") for p in m.chapters)
+    images = sum(p.read_text(encoding="utf-8").count("](../diagrams/") for p in m.documents)
     assert len(doc.inline_shapes) == images  # every diagram of every chapter is embedded
     assert len(doc.tables) >= 20
     assert "Title" in styles
@@ -228,3 +228,23 @@ def test_proportional_tables() -> None:
     assert out[3] == "|------|:" + "-" * len("Un texte \\| avec barre") + ":|"  # short columns get 6 dashes
     assert out[0] == "Intro"
     assert proportional_tables("|---|\nsans en-tête") == "|---|\nsans en-tête"
+
+
+def test_figure_sizing_and_orientation(tmp_path: Path) -> None:
+    from PIL import Image
+
+    from report.transform import orient_for_page, size_attribute
+
+    wide, tall, square = tmp_path / "wide.png", tmp_path / "tall.png", tmp_path / "square.png"
+    Image.new("RGB", (3000, 1000), "white").save(wide)
+    Image.new("RGB", (1000, 3000), "white").save(tall)
+    Image.new("RGB", (1000, 1000), "white").save(square)
+    assert orient_for_page(wide)
+    assert Image.open(wide).size == (1000, 3000)  # turned a quarter
+    assert not orient_for_page(square)
+    assert not orient_for_page(tall)
+    assert size_attribute(tall) == "height=23cm"
+    assert size_attribute(square) == "width=100%"
+    broken = tmp_path / "broken.png"
+    broken.write_bytes(b"png")
+    assert size_attribute(broken) == "width=100%"

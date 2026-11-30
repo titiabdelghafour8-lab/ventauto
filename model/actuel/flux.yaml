@@ -56,3 +56,16 @@ flows:
   - {num: 16, from: VENDEUR, to: CHEF, label: Rapport de visite après-vente, document: doc. 5, frequency: à chaque visite}
   - {num: 17, from: CHEF, to: DIRECTION, label: État mensuel de suivi après-vente, frequency: mensuel}
   - {num: 18, from: VENTE, to: DIRECTION, label: État des commandes par période, document: doc. 3, frequency: périodique}
+
+# Plan : le vendeur à gauche, le service vente à droite, le chef au centre ; les acteurs externes
+# hors du cadre, en face de ceux avec qui ils échangent.
+layout:
+  scale: 0.55
+  positions:
+    DIRECTION: [10, -0.5]
+    CHEF: [4.5, 0.5]
+    VENDEUR: [0, 5]
+    VENTE: [10, 5]
+    COMPTA: [-2, 0.5]
+    CONSTRUCTEUR: [17.5, 5]
+    CLIENT: [5, 10.8]

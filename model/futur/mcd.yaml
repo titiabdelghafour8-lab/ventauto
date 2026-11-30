@@ -600,6 +600,56 @@ views:
   - code: activite
     label: visites, frais et paie
     entities: [RENDEZ_VOUS, RAPPORT_VISITE, NOTE_FRAIS, LIGNE_FRAIS, BULLETIN_PAIE, SMIG]
+    context: [VENDEUR, CLIENT_PROSPECT, SEMAINE, COMMANDE]
+    positions:
+      SEMAINE: [19.6, 16.6]
+      NOTE_DE_LA_SEMAINE: [18, 14.6]
+      CONCERNER: [-0.6, 15.6]
+      BULLETIN_PAIE: [22.8, 11.6]
+      SMIG: [22.8, 18.6]
+      CLIENT_PROSPECT: [0, 9.8]
+      VENDEUR: [7.5, 9.8]
+      COMMANDE: [3.75, 24.4]
   - code: vente
     label: commandes, catalogue et facturation
     entities: [COMMANDE, MODELE, OPTION, COULEUR, CONSTRUCTEUR, RELEVE_COMMANDES, FACTURE, CONFIRMATION]
+    context: [RAPPORT_VISITE]
+
+# Plan du diagramme : même ossature que le MCD actuel (organisation en haut, visites au centre,
+# vente en bas), bloc frais et paie à droite.
+layout:
+  scale: 0.5
+  positions:
+    NOTE_DE_LA_SEMAINE: [10.8, 11.9]
+    PRENDRE_RDV: [5.9, 12.6]
+    RATTACHER: [1.3, 4.9]
+    CHEF_TERRITOIRE: [3.75, -1.2]
+    REGION: [-3.5, 2.5]
+    TERRITOIRE: [3.75, 2.5]
+    AFFECTATION: [12, 2.5]
+    CLIENT_PROSPECT: [-0.7, 8]
+    VENDEUR: [7.5, 8]
+    VENDEUR_SALARIE: [16, 4.6]
+    VENDEUR_INDEPENDANT: [16, 8.6]
+    SUIVRE: [3.75, 6.6]
+    PROGRAMMER: [3.75, 8.4]
+    SEMAINE: [3.75, 10.4]
+    RENDEZ_VOUS: [3.75, 15.6]
+    CONCERNER: [-1.8, 15.6]
+    ETABLIR: [9.3, 15.6]
+    RAPPORT_VISITE: [3.75, 20.2]
+    NOTE_FRAIS: [15, 12.4]
+    LIGNE_FRAIS: [15, 20.2]
+    BULLETIN_PAIE: [22.8, 12.4]
+    SMIG: [22.8, 17.4]
+    COMMANDE: [3.75, 26.2]
+    FACTURE: [-3.5, 23.9]
+    CONFIRMATION: [-3.5, 27.6]
+    MODELE: [11, 26.2]
+    OPTION: [19.5, 26.2]
+    COMPORTER: [11, 23.2]
+    COULEUR: [3.75, 32.6]
+    PROPOSER_COULEUR: [11, 32.6]
+    FIGURER: [-4, 30.4]
+    RELEVE_COMMANDES: [-3.5, 36.2]
+    CONSTRUCTEUR: [19.5, 36.2]

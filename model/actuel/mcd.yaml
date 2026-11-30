@@ -438,3 +438,30 @@ views:
   - code: commande-catalogue
     label: commandes, catalogue et constructeurs
     entities: [COMMANDE, MODELE, OPTION, COULEUR, CONSTRUCTEUR, RELEVE_COMMANDES, FACTURE]
+    context: [RAPPORT_VISITE]
+
+# Plan du diagramme (unités de grille ; x vers la droite, y vers le bas). Les associations se
+# placent seules entre leurs entités ; seules celles qui gêneraient sont positionnées.
+layout:
+  scale: 0.5
+  positions:
+    CHEF_TERRITOIRE: [3.75, -1.2]
+    TERRITOIRE: [3.75, 2.5]
+    CLIENT_PROSPECT: [0, 8]
+    VENDEUR: [7.5, 8]
+    VENDEUR_SALARIE: [12.5, 5.6]
+    VENDEUR_INDEPENDANT: [12.5, 10.4]
+    SUIVRE: [3.75, 6.6]
+    PROGRAMMER: [3.75, 8.4]
+    SEMAINE: [3.75, 10.2]
+    RAPPORT_VISITE: [3.75, 15.6]
+    COMMANDE: [3.75, 21.2]
+    FACTURE: [-3.5, 21.2]
+    MODELE: [11, 21.2]
+    OPTION: [19.5, 21.2]
+    COMPORTER: [11, 17.8]
+    COULEUR: [3.75, 27.6]
+    PROPOSER_COULEUR: [11, 27.6]
+    FIGURER: [-3.5, 24.6]
+    RELEVE_COMMANDES: [-3.5, 31.2]
+    CONSTRUCTEUR: [19.5, 31.2]

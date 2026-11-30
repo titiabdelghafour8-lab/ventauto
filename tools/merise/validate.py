@@ -25,6 +25,9 @@ MCD016     warning   incomplete type (string without length, decimal without pre
 MCD017     warning   ``1,1``-``1,1`` binary association (consider merging entities)
 MCD018     error     view references an unknown entity / duplicate view code
 MCD019     warning   views are defined but an entity belongs to none of them
+LAY001     error     layout given but an entity / actor has no position
+LAY002     error     layout position for an unknown element
+LAY003     error     two elements at the same position
 FLX001     error     duplicate actor code
 FLX002     error     flow references an unknown actor
 FLX003     error     flow between two external actors (outside the domain)
@@ -47,7 +50,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from .mld import derive
-from .model import ActorKind, Attribute, AttrType, FlowDiagram, Mcd, RuleKind, Study
+from .model import ActorKind, Attribute, AttrType, FlowDiagram, Layout, Mcd, RuleKind, Study
 from .volumes import missing_and_unknown
 
 
@@ -162,8 +165,20 @@ def _check_mcd(mcd: Mcd, rules: set[str], hypotheses: set[str]) -> Iterator[Issu
     for s in mcd.specializations:
         yield from _check_refs(f"{w} › spécialisation {s.parent}", s.rules, (), rules, hypotheses)
     yield from _check_views(mcd, entity_codes)
+    if mcd.layout is not None:
+        yield from _check_layout(w, mcd.layout, entity_codes, entity_codes | assoc_codes)
     for d in mcd.calculated:
         yield from _check_refs(f"{w} › {d.code}", d.rules, (), rules, hypotheses)
+
+
+def _check_layout(where: str, layout: Layout, required: set[str], known: set[str]) -> Iterator[Issue]:
+    for code in sorted(required - set(layout.positions)):
+        yield _err("LAY001", f"{where} › {code}", "aucune position dans le plan du diagramme")
+    for code in sorted(set(layout.positions) - known):
+        yield _err("LAY002", f"{where} › {code}", "position d'un élément inconnu")
+    for xy, n in Counter(layout.positions.values()).items():
+        if n > 1:
+            yield _err("LAY003", where, f"plusieurs éléments à la position {xy}")
 
 
 def _check_views(mcd: Mcd, entity_codes: set[str]) -> Iterator[Issue]:
@@ -174,9 +189,12 @@ def _check_views(mcd: Mcd, entity_codes: set[str]) -> Iterator[Issue]:
     covered: set[str] = set()
     for view in mcd.views:
         covered.update(view.entities)
-        for code in view.entities:
+        for code in (*view.entities, *view.context):
             if code not in entity_codes:
                 yield _err("MCD018", f"{mcd.name} › vue {view.code}", f"entité inconnue '{code}'")
+        known = entity_codes | {a.code for a in mcd.associations}
+        for code in sorted(set(view.positions) - known):
+            yield _err("LAY002", f"{mcd.name} › vue {view.code}", f"position d'un élément inconnu '{code}'")
     for code in sorted(entity_codes - covered):
         yield _warn("MCD019", f"{mcd.name} › {code}", "entité absente de toutes les vues")
 
@@ -256,6 +274,8 @@ def _check_flows(d: FlowDiagram) -> Iterator[Issue]:
     for code in actors:
         if code not in used:
             yield _warn("FLX006", f"{w} › {code}", "acteur sans flux")
+    if d.layout is not None:
+        yield from _check_layout(w, d.layout, set(actors), set(actors))
 
 
 def validate_study(study: Study) -> list[Issue]:

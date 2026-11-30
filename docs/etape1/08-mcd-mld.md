@@ -20,7 +20,9 @@ limites (§4.7) sont levées selon les choix d'orientation (L6) :
 | Traçabilité de la saisie | dates de saisie et de validation des rapports | RG27 |
 
 Le MCD actualisé compte 23 entités (dont 2 sous-types) et 32 associations. Il est présenté en trois
-vues, puis en entier avec ses contraintes.
+vues par domaine (entités de contexte en pointillés gris) ; le MCD complet, figure d'ensemble, est
+en [annexe](annexe-mcd-complets.md) et les contraintes d'intégrité dans le
+[dictionnaire](../generated/futur/mcd.md#contraintes-dintégrité).
 
 ![MCD futur — organisation commerciale et clients](../diagrams/futur-mcd-organisation.svg)
 
@@ -28,7 +30,6 @@ vues, puis en entier avec ses contraintes.
 
 ![MCD futur — commandes, catalogue et facturation](../diagrams/futur-mcd-vente.svg)
 
-![MCD futur complet](../diagrams/futur-mcd.svg)
 
 **Choix de modélisation à justifier en soutenance** :
 

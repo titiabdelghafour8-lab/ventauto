@@ -8,12 +8,15 @@
 | `dev/<membre>` | Branche de travail de chaque membre. Rebasée régulièrement sur `main`. |
 
 Flux : travailler sur sa branche → `make check` → push → PR vers `main` → revue d'un autre
-membre → fusion (squash) → rebase des autres branches.
+membre → fusion par **commit de merge** (pas de squash : les branches `dev/<membre>` sont
+durables et restent ainsi ancêtres de `main`) → chacun se met à jour en avance rapide.
 
 ```bash
 git fetch origin
-git rebase origin/main
+git merge --ff-only origin/main   # ou `git rebase origin/main` si des commits locaux non poussés existent
 ```
+
+Jamais de `push --force` sur une branche partagée ni sur `main`.
 
 ## Commits
 

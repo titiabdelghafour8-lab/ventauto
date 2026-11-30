@@ -1,9 +1,9 @@
 // MCT — solution future — Vente — généré par merise, ne pas modifier à la main
 digraph MCT {
   rankdir=TB; nodesep=0.25; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P2 Vente", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  graph [fontname="Arial", label="MCT — solution future — P2 Vente", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E21" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E21\nBon de commande signé par le client"];
   "V:I21" [shape=ellipse, label="I21\nCommande saisie"];
   "V:I22" [shape=ellipse, label="I22\nCommande validée"];

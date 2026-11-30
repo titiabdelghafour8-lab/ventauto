@@ -27,6 +27,7 @@ chapters:
   - docs/etape1/12-validation.md
 
 annexes:
+  - docs/etape1/annexe-mcd-complets.md
   - docs/generated/regles.md
   - docs/generated/hypotheses.md
   - docs/generated/actuel/flux.md

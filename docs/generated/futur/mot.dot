@@ -1,9 +1,9 @@
 // MOT — procédure VENTE — généré par merise, ne pas modifier à la main
 digraph MOT {
   rankdir=TB; nodesep=0.5; ranksep=0.5; newrank=true;
-  graph [fontname="Helvetica", label="MOT — procédure VENTE", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled"];
-  edge [fontname="Helvetica", fontsize=9];
+  graph [fontname="Arial", label="MOT — procédure VENTE", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10, shape=box, style="rounded,filled"];
+  edge [fontname="Arial", fontsize=9];
   subgraph cluster_VENDEUR {
     label="Vendeur (sur le terrain)"; style=rounded; color="#335c99";
     "P:PH1" [label="PH1 — Saisir la commande\nconversationnel · Chez le client, à la signature", fillcolor="#fdf3d8"];

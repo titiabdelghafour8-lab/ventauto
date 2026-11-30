@@ -1,9 +1,9 @@
 // MCD — solution future — commandes, catalogue et facturation — généré par merise (plan fixé par l'auteur), ne pas modifier à la main
 graph MCD {
   layout=neato; splines=false; overlap=true; outputorder=edgesfirst;
-  graph [fontname="Helvetica", label="MCD — solution future — commandes, catalogue et facturation", labelloc=t, fontsize=18, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=10, labeldistance=1.8, labelangle=25];
+  graph [fontname="Arial", label="MCD — solution future — commandes, catalogue et facturation", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=10, labeldistance=1.8, labelangle=25];
   "E:RAPPORT_VISITE" [shape=box, style="dashed,filled", fillcolor=white, color="#8a8a8a", fontcolor="#8a8a8a", pos="1.875,-10.100!", label="RAPPORT_VISITE"];
   "E:CONSTRUCTEUR" [shape=plaintext, pos="9.750,-18.100!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>CONSTRUCTEUR</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>code_constructeur</U><BR/>nom_constructeur<BR/>pays_constructeur<BR/>adresse_constructeur<BR/>email_constructeur</TD></TR></TABLE>>];
   "E:MODELE" [shape=plaintext, pos="5.500,-13.100!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>MODELE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>code_modele</U><BR/>lib_modele<BR/>prix_catalogue_ttc</TD></TR></TABLE>>];

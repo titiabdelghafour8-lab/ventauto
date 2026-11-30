@@ -13,7 +13,7 @@ from merise import cli as merise_cli
 
 from .docx_style import finish
 from .manifest import Manifest, ManifestError, load_manifest
-from .transform import TransformError, assemble, prepare
+from .transform import TransformError, assemble, orient_for_page, prepare
 
 
 def _render_pngs(manifest: Manifest, images: Path) -> None:
@@ -22,6 +22,8 @@ def _render_pngs(manifest: Manifest, images: Path) -> None:
     args = ["render", *map(str, manifest.diagrams), "-o", str(images), "--formats", "png"]
     if merise_cli.main(args) != 0:
         raise TransformError("rendu des diagrammes impossible (Graphviz requis)")
+    for png in sorted(images.glob("*.png")):
+        orient_for_page(png)
 
 
 def source_markdown(manifest: Manifest, images: Path) -> str:

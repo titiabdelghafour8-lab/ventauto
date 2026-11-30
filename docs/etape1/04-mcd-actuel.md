@@ -5,20 +5,19 @@ Source unique : [`model/actuel/mcd.yaml`](../../model/actuel/mcd.yaml). Le diagr
 et les [hypothèses](../generated/hypotheses.md) en sont générés ; leur cohérence est vérifiée
 automatiquement (identifiants, unicité des propriétés, cardinalités, références aux règles).
 
-Pour rester lisible, le MCD est présenté en **deux vues** par domaine ; les entités d'une autre
-vue atteintes par une association apparaissent en pointillés gris. Le **MCD complet**, avec les
-contraintes inter-associations, suit les deux vues.
+Pour rester lisible, le MCD est présenté en **deux vues** par domaine. Une entité d'une autre
+vue, utile pour comprendre une association, apparaît en pointillés gris (entité de contexte). Le
+**MCD complet**, figure d'ensemble, est en [annexe](annexe-mcd-complets.md).
 
 ![MCD — organisation commerciale et prospection](../diagrams/actuel-mcd-organisation-prospection.svg)
 
 ![MCD — commandes, catalogue et constructeurs](../diagrams/actuel-mcd-commande-catalogue.svg)
 
-![MCD complet — situation actuelle](../diagrams/actuel-mcd.svg)
-
 **Notation** : entités en rectangles (identifiant souligné), associations en ellipses,
-cardinalités `min,max` côté entité, `(R)` pour l'identification relative, triangle `XT` pour
-une spécialisation avec partition, cercles gris `I` (inclusion) et `CIF` (intégrité fonctionnelle) pour les contraintes
-inter-associations.
+cardinalités `min,max` près de l'entité concernée, `(R)` pour l'identification relative, triangle
+`XT` pour une spécialisation avec partition. Les contraintes inter-associations (inclusion, CIF)
+sont présentées dans le tableau du §4.4 plutôt que sur le schéma, dont elles brouillaient la
+lecture.
 
 ## 4.1 Démarche
 

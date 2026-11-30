@@ -11,6 +11,8 @@ import re
 from collections.abc import Callable, Iterable
 from pathlib import Path
 
+from PIL import Image
+
 PAGE_BREAK = '\n```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```\n'
 
 _FENCE = re.compile(r"^(```|~~~)")
@@ -73,7 +75,7 @@ def raster_images(text: str, images: Path) -> str:
         png = images / f"{Path(target).stem}.png"
         if not png.exists():
             raise TransformError(f"image introuvable pour '{target}' : {png}")
-        return f"![{alt}]({png.as_posix()}){{width=100%}}"
+        return f"![{alt}]({png.as_posix()}){{{size_attribute(png)}}}"
 
     return _outside_fences(text, lambda line: _IMAGE.sub(repl, line))
 
@@ -110,6 +112,34 @@ def proportional_tables(text: str, *, cap: int = 40) -> str:
             new.append((":" if left else "") + "-" * width + (":" if right else ""))
         lines[i] = "|" + "|".join(new) + "|"
     return "\n".join(lines)
+
+
+PAGE_W_CM, PAGE_H_CM = 16.6, 23.0  # A4 text area left for a figure and its caption
+
+
+def size_attribute(png: Path) -> str:
+    """Fit the figure to the text area: by width, or by height when it is taller than the page."""
+    try:
+        with Image.open(png) as im:
+            width, height = im.size
+    except OSError:
+        return "width=100%"
+    if height / width > PAGE_H_CM / PAGE_W_CM:
+        return f"height={PAGE_H_CM:.0f}cm"
+    return "width=100%"
+
+
+def orient_for_page(png: Path, *, gain: float = 1.05) -> bool:
+    """Turn a wide figure a quarter turn (to read from the right) when it then prints larger."""
+    with Image.open(png) as im:
+        width, height = im.size
+        upright = min(PAGE_W_CM / width, PAGE_H_CM / height)
+        turned = min(PAGE_W_CM / height, PAGE_H_CM / width)
+        if turned <= upright * gain:
+            return False
+        rotated = im.rotate(90, expand=True)
+    rotated.save(png)
+    return True
 
 
 def prepare(text: str, *, images: Path, shift: int = 0) -> str:

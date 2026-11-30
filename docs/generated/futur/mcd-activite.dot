@@ -1,9 +1,9 @@
 // MCD — solution future — visites, frais et paie — généré par merise (plan fixé par l'auteur), ne pas modifier à la main
 graph MCD {
   layout=neato; splines=false; overlap=true; outputorder=edgesfirst;
-  graph [fontname="Helvetica", label="MCD — solution future — visites, frais et paie", labelloc=t, fontsize=18, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=10, labeldistance=1.8, labelangle=25];
+  graph [fontname="Arial", label="MCD — solution future — visites, frais et paie", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=10, labeldistance=1.8, labelangle=25];
   "E:VENDEUR" [shape=box, style="dashed,filled", fillcolor=white, color="#8a8a8a", fontcolor="#8a8a8a", pos="3.750,-4.900!", label="VENDEUR"];
   "E:CLIENT_PROSPECT" [shape=box, style="dashed,filled", fillcolor=white, color="#8a8a8a", fontcolor="#8a8a8a", pos="0.000,-4.900!", label="CLIENT_PROSPECT"];
   "E:SEMAINE" [shape=box, style="dashed,filled", fillcolor=white, color="#8a8a8a", fontcolor="#8a8a8a", pos="9.800,-8.300!", label="SEMAINE"];

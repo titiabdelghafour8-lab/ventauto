@@ -1,9 +1,9 @@
 // MCT — solution future — Paie des vendeurs — généré par merise, ne pas modifier à la main
 digraph MCT {
   rankdir=TB; nodesep=0.25; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P4 Paie des vendeurs", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  graph [fontname="Arial", label="MCT — solution future — P4 Paie des vendeurs", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E41" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E41\nFin de mois"];
   "V:I12" [shape=ellipse, label="I12\nNotes de frais validées"];
   "V:R41" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R41\nBulletins de paie et export comptable"];

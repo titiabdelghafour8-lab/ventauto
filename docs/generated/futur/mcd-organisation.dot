@@ -1,9 +1,9 @@
 // MCD — solution future — organisation commerciale et clients — généré par merise (plan fixé par l'auteur), ne pas modifier à la main
 graph MCD {
   layout=neato; splines=false; overlap=true; outputorder=edgesfirst;
-  graph [fontname="Helvetica", label="MCD — solution future — organisation commerciale et clients", labelloc=t, fontsize=18, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=10, labeldistance=1.8, labelangle=25];
+  graph [fontname="Arial", label="MCD — solution future — organisation commerciale et clients", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=10, labeldistance=1.8, labelangle=25];
   "E:REGION" [shape=plaintext, pos="-1.750,-1.250!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>REGION</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>code_region</U><BR/>nom_region</TD></TR></TABLE>>];
   "E:TERRITOIRE" [shape=plaintext, pos="1.875,-1.250!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>TERRITOIRE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>code_territoire</U><BR/>nom_territoire</TD></TR></TABLE>>];
   "E:CHEF_TERRITOIRE" [shape=plaintext, pos="1.875,0.600!", label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#dbe7f5"><B>CHEF_TERRITOIRE</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>num_chef</U><BR/>nom_chef<BR/>prenom_chef<BR/>tel_chef<BR/>email_chef</TD></TR></TABLE>>];

@@ -43,6 +43,11 @@ Sous Windows sans `make` : `python -m merise check model` puis `python -m pytest
 Toute nouvelle hypothèse va dans `model/hypotheses.yaml` avec sa justification ; toute
 règle de gestion dans `model/regles.yaml` avec sa source dans l'énoncé.
 
+## Diagrammes
+
+Tout diagramme suit le [guide des diagrammes](docs/guide-diagrammes.md) : plan fixé dans le modèle
+(`layout`), vues par domaine, porte de lisibilité (`make quality`) et rendu **regardé** avant fusion.
+
 ## Décisions d'architecture
 
 Toute décision structurante fait l'objet d'un ADR dans `docs/adr/` (contexte, décision,

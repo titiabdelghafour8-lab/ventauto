@@ -11,7 +11,7 @@ from html import escape
 
 from .model import ActorKind, Association, ConstraintKind, Entity, FlowDiagram, Mcd, McdView
 
-_FONT = "Helvetica"
+_FONT = "Arial"  # native on Windows; Liberation Sans (same metrics) on Linux CI
 _ENTITY_HEADER = "#dbe7f5"
 _ASSOC_FILL = "#fdf3d8"
 _EXTERNAL_FILL = "#eeeeee"

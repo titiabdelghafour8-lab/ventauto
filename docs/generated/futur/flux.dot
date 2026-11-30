@@ -1,9 +1,9 @@
 // Diagramme des flux — solution future — généré par merise (plan fixé par l'auteur), ne pas modifier à la main
 digraph FLUX {
   layout=neato; splines=false; overlap=true; outputorder=edgesfirst;
-  graph [fontname="Helvetica", label="Diagramme des flux — solution future", labelloc=t, fontsize=18, pad=0.3];
-  node [fontname="Helvetica", fontsize=11, shape=ellipse, style=filled, fillcolor=white];
-  edge [fontname="Helvetica", fontsize=11, fontcolor="#335c99"];
+  graph [fontname="Arial", label="Diagramme des flux — solution future", labelloc=t, fontsize=18, pad=0.3];
+  node [fontname="Arial", fontsize=11, shape=ellipse, style=filled, fillcolor=white];
+  edge [fontname="Arial", fontsize=11, fontcolor="#335c99"];
   "domaine" [shape=box, style="rounded", color="#335c99", penwidth=2, label="Gestion commerciale Ventauto (système informatisé)", labelloc=t, fontsize=13, width=8.360, height=5.115, pos="2.200,-1.073!"];
   "X:CLIENT" [label="Client-prospect", pos="2.750,-5.940!", style="filled,dashed", fillcolor="#eeeeee"];
   "X:CONSTRUCTEUR" [label="Constructeur", pos="9.625,-2.750!", style="filled,dashed", fillcolor="#eeeeee"];

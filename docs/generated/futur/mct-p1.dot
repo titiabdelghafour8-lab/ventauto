@@ -1,9 +1,9 @@
 // MCT — solution future — Prospection et visites — généré par merise, ne pas modifier à la main
 digraph MCT {
   rankdir=TB; nodesep=0.25; ranksep=0.45;
-  graph [fontname="Helvetica", label="MCT — solution future — P1 Prospection et visites", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Helvetica", fontsize=10];
-  edge [fontname="Helvetica", fontsize=9];
+  graph [fontname="Arial", label="MCT — solution future — P1 Prospection et visites", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
   "V:E01" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E01\nDébut de semaine"];
   "V:R11" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R11\nListes hebdomadaires à prospecter (doc. 1)"];
   "V:E02" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E02\nDemande ou proposition de rendez-vous"];

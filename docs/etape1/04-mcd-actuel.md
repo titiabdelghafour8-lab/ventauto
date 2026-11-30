@@ -141,6 +141,6 @@ MCD actualisé (L8) :
 ## 4.8 Chiffres du modèle
 
 15 entités (dont 2 sous-types), 19 associations (dont 1 ternaire et 1 porteuse de propriété),
-1 spécialisation, 9 contraintes d'intégrité, 11 données calculées, 26 règles de gestion
-(16 portant sur les données, toutes rattachées au MCD ; 6 sur les traitements, reprises au MCT en
-phase 2 ; 4 d'organisation), 23 hypothèses.
+1 spécialisation, 9 contraintes d'intégrité, 11 données calculées. L'énoncé fournit 26 règles de gestion
+(16 portant sur les données, toutes rattachées au MCD ; 6 sur les traitements, reprises au MCT ;
+4 d'organisation).

@@ -7,7 +7,7 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 ## Entités (15)
 
 | Entité | Libellé | Identifiant | Description | Règles / hypothèses |
-|---|---|---|---|---|
+|---------------------|------------------------------|-------------------|----------------------------------------|----------------------------------------|
 | `CHEF_TERRITOIRE` | Chef de territoire | num_chef | Membre du service marketing responsable de 5 territoires. | RG02 |
 | `TERRITOIRE` | Territoire de vente | code_territoire | Subdivision géographique de la région (arrondissement, préfecture ou province). | RG01 |
 | `VENDEUR` | Vendeur (représentant) | num_vendeur | Membre d'une équipe de territoire ; salarié ou indépendant multicarte. | RG04, RG05, H10 |
@@ -27,7 +27,7 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 ## Associations (19)
 
 | Association | Libellé | Rôles (cardinalités) | Propriétés | Règles / hypothèses |
-|---|---|---|---|---|
+|-------------------|------------------------------|----------------------------------------|--------------------|-------------------|
 | `RESPONSABLE` | est responsable de | CHEF_TERRITOIRE (1,n) ; TERRITOIRE (1,1) |  | RG02 |
 | `AFFECTER` | est affecté à | VENDEUR (1,1) ; TERRITOIRE (1,n) |  | RG04, H01 |
 | `RATTACHER` | est rattaché à | CLIENT_PROSPECT (1,1) ; TERRITOIRE (0,n) |  | H02 |
@@ -51,13 +51,13 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 ## Spécialisations
 
 | Sur-type | Sous-types | Contrainte | Règles |
-|---|---|---|---|
+|--------|------------------------------------|----------|------|
 | VENDEUR | VENDEUR_SALARIE, VENDEUR_INDEPENDANT | XT | RG05 |
 
 ## Propriétés (61)
 
 | Code | Libellé | Type | Porteur | Id. | Oblig. | Remarque |
-|---|---|---|---|---|---|---|
+|--------------------------|----------------------------------------|----------------------------------|-------------------|---|------|----------------------------------------|
 | `num_chef` | Numéro du chef de territoire | Entier | CHEF_TERRITOIRE | ✔ | ✔ |  |
 | `nom_chef` | Nom | Texte(60) | CHEF_TERRITOIRE |  | ✔ |  |
 | `prenom_chef` | Prénom | Texte(60) | CHEF_TERRITOIRE |  | ✔ |  |
@@ -123,7 +123,7 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 ## Contraintes d'intégrité
 
 | Code | Type | Description | Objets | Règles |
-|---|---|---|---|---|
+|----|----|----------------------------------------|----------------------------------------|----------|
 | CI01 | I | Les options d'une commande appartiennent au modèle commandé : pour tout couple (commande, option) de COMPORTER, le modèle de l'option (PROPOSER_OPTION) est celui de la commande (PORTER_SUR). | COMPORTER, PROPOSER_OPTION, PORTER_SUR | RG13 |
 | CI02 | I | Les couleurs d'une commande sont proposées pour le modèle commandé (PROPOSER_COULEUR) ; la couleur extérieure est de type EXTERIEURE et la couleur intérieure de type INTERIEURE. | TEINTE_EXTERIEURE, TEINTE_INTERIEURE, PROPOSER_COULEUR, PORTER_SUR | RG25 |
 | CI03 | I | Un relevé ne contient que des commandes de modèles fabriqués par le constructeur destinataire. | FIGURER, ADRESSER, PORTER_SUR, FABRIQUER | RG17 |
@@ -137,7 +137,7 @@ Modèle conceptuel des données de la gestion commerciale de Ventauto tel qu'ell
 ## Données calculées (non mémorisées)
 
 | Code | Libellé | Règle de calcul | Règles |
-|---|---|---|---|
+|----------------------|----------------------------------------|----------------------------------------|----------|
 | `total_options` | Total des options (DH) | Σ prix_option_applique des options de la commande | RG23 |
 | `total_commande` | Total (DH) | prix_vehicule_ttc + total_options | RG23 |
 | `montant_remise` | Montant de la remise (DH) | total_commande × taux_remise / 100 | RG23 |

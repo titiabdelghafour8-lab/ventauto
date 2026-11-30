@@ -133,7 +133,7 @@ def test_manifest_unreadable(tmp_path: Path) -> None:
 
 def test_project_manifest_lists_every_deliverable() -> None:
     m = load_manifest(ROOT / "report" / "etape1.yaml")
-    written = sorted((ROOT / "docs" / "etape1").glob("0*.md"))
+    written = sorted((ROOT / "docs" / "etape1").glob("[0-9][0-9]-*.md"))
     assert sorted(m.chapters) == written, "chaque livrable rédigé doit figurer dans le rapport"
 
 
@@ -179,7 +179,8 @@ def test_build_real_report(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     assert headings[-1] == "Annexes"  # annex documents are demoted under it
     annexes = [p.text for p in doc.paragraphs if p.style.name == "Heading 2"]
     assert "Règles de gestion" in annexes
-    assert len(doc.inline_shapes) == 5  # organigramme, flux, 2 vues du MCD, MCD complet
+    images = sum(p.read_text(encoding="utf-8").count("](../diagrams/") for p in m.chapters)
+    assert len(doc.inline_shapes) == images  # every diagram of every chapter is embedded
     assert len(doc.tables) >= 20
     assert "Title" in styles
     assert any(p.text == m.course for p in doc.paragraphs)
@@ -217,3 +218,13 @@ def test_finish_without_title_block(tmp_path: Path) -> None:
     plain.save(str(path))
     finish(path, course="Cours")
     assert "Cours" not in [p.text for p in Document(str(path)).paragraphs]
+
+
+def test_proportional_tables() -> None:
+    from report.transform import proportional_tables
+
+    text = "Intro\n\n| Code | Description longue |\n|---|:---:|\n| A | Un texte \\| avec barre |\n\nFin"
+    out = proportional_tables(text).split("\n")
+    assert out[3] == "|------|:" + "-" * len("Un texte \\| avec barre") + ":|"  # short columns get 6 dashes
+    assert out[0] == "Intro"
+    assert proportional_tables("|---|\nsans en-tête") == "|---|\nsans en-tête"

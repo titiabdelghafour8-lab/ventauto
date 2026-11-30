@@ -1,0 +1,81 @@
+name: MOT — procédure VENTE
+# Organisation de la procédure VENTE (processus P2 du MCT) : qui fait quoi, quand, et comment.
+# Chaque opération conceptuelle du processus est réalisée par au moins une phase (contrôle MOT002).
+process: P2
+posts:
+  - {code: VENDEUR, label: Vendeur (sur le terrain)}
+  - {code: CHEF, label: Chef de territoire}
+  - {code: SYSTEME, label: Système (traitement automatique)}
+  - {code: VENTE, label: Service vente}
+phases:
+  - code: PH1
+    label: Saisir la commande
+    post: VENDEUR
+    nature: conversationnel
+    moment: Chez le client, à la signature
+    operations: [OP21]
+    inputs: [Bon de commande signé par le client]
+    tasks:
+      - Rattacher la commande au rapport de visite (résultat C)
+      - Choisir modèle, couleurs et options parmi ceux proposés pour le modèle
+      - Saisir remise ou reprise, acompte, mode de paiement, date de livraison prévue
+      - Vérifier les totaux calculés, faire signer, remettre le récapitulatif au client
+    outputs: [Commande saisie]
+  - code: PH2
+    label: Contrôler et valider la commande
+    post: CHEF
+    nature: conversationnel
+    moment: Le jour même
+    operations: [OP22]
+    inputs: [Commande saisie]
+    tasks:
+      - Vérifier la cohérence avec le rapport de visite et le client
+      - Contrôler remise et reprise
+      - Valider, ou renvoyer au vendeur avec un motif
+    outputs: [Commande validée, Commande à corriger]
+    returns: [{phase: PH1, when: commande à corriger}]
+  - code: PH3
+    label: Confirmer au client
+    post: SYSTEME
+    nature: automatique
+    moment: À la validation
+    operations: [OP23]
+    inputs: [Commande validée]
+    tasks: [Produire le récapitulatif PDF, Envoyer courriel ou SMS, Tracer l'envoi et signaler les échecs]
+    outputs: [Confirmation envoyée]
+  - code: PH4
+    label: Préparer les relevés
+    post: SYSTEME
+    nature: automatique
+    moment: Lundi et jeudi, 8 h
+    operations: [OP24]
+    inputs: [Commandes validées non transmises]
+    tasks: [Regrouper les commandes par constructeur, Produire un relevé par constructeur]
+    outputs: [Relevés prêts]
+  - code: PH5
+    label: Vérifier et envoyer les relevés
+    post: VENTE
+    nature: conversationnel
+    moment: Lundi et jeudi, matin
+    operations: [OP24]
+    inputs: [Relevés prêts]
+    tasks: [Vérifier chaque relevé, Envoyer au constructeur, Les commandes passent à l'état transmise]
+    outputs: [Relevés envoyés, Échéancier à jour]
+  - code: PH6
+    label: Enregistrer la livraison
+    post: VENTE
+    nature: conversationnel
+    moment: À la remise du véhicule
+    operations: [OP25]
+    inputs: [Véhicule livré au client]
+    tasks: [Saisir la date de livraison effective, Encaisser le solde (trésorerie, hors domaine)]
+    outputs: [Commande livrée]
+  - code: PH7
+    label: Facturer et planifier l'après-vente
+    post: SYSTEME
+    nature: automatique
+    moment: À la livraison
+    operations: [OP25]
+    inputs: [Commande livrée]
+    tasks: [Émettre la facture numérotée (HT, TVA, TTC), Calculer les échéances à 3 mois et 3 ans]
+    outputs: [Facture émise, Échéances après-vente]

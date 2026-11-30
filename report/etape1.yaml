@@ -1,5 +1,5 @@
 # Rapport de l'Étape 1 — étude préalable. `make report` produit build/rapport/Ventauto-Etape1.docx.
-# Les chapitres s'ajoutent ici au fil des phases (P2 : L6–L12, P3 : L13–L16).
+# Les chapitres s'ajoutent ici au fil des phases (P3 : L13–L16).
 title: "Ventauto — Étude préalable"
 subtitle: "Gestion commerciale des activités de vente et d'après-vente"
 course: "Étude de cas MERISE — Prof. Salah Baina"
@@ -18,12 +18,26 @@ chapters:
   - docs/etape1/03-flux-actuel.md
   - docs/etape1/04-mcd-actuel.md
   - docs/etape1/05-bilan.md
+  - docs/etape1/06-choix-orientation.md
+  - docs/etape1/07-flux-futur.md
+  - docs/etape1/08-mcd-mld.md
+  - docs/etape1/09-volumes.md
+  - docs/etape1/10-mct.md
+  - docs/etape1/11-mot-vente.md
+  - docs/etape1/12-validation.md
 
 annexes:
   - docs/generated/regles.md
   - docs/generated/hypotheses.md
   - docs/generated/actuel/flux.md
   - docs/generated/actuel/mcd.md
+  - docs/generated/futur/flux.md
+  - docs/generated/futur/mcd.md
+  - docs/generated/futur/mld.md
+  - docs/generated/futur/volumes.md
+  - docs/generated/futur/mct.md
+  - docs/generated/futur/mot.md
+  - docs/generated/futur/validation.md
 
 diagrams:
   - docs/generated

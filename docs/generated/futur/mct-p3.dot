@@ -1,0 +1,16 @@
+// MCT — solution future — Après-vente — généré par merise, ne pas modifier à la main
+digraph MCT {
+  rankdir=TB; nodesep=0.4; ranksep=0.45;
+  graph [fontname="Helvetica", label="MCT — solution future — P3 Après-vente", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  "V:E31" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E31\nDébut de mois"];
+  "V:R31" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R31\nListes mensuelles de visites après-vente (doc. 2)"];
+  "V:R32" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R32\nÉtat mensuel de suivi après-vente"];
+  "O:OP31" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E31</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP31 — Planifier les visites après-vente</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Sélectionner les échéances du mois et les visites en retard<BR ALIGN='LEFT'/>• Éditer la liste de chaque vendeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "V:E31" -> "O:OP31";
+  "O:OP31" -> "V:R31" [style=bold];
+  "O:OP32" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E31</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP32 — Éditer le suivi après-vente</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Comparer visites prévues et réalisées du mois écoulé<BR ALIGN='LEFT'/>• Éditer l&#x27;état de suivi<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "V:E31" -> "O:OP32";
+  "O:OP32" -> "V:R32" [style=bold];
+}

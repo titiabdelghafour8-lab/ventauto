@@ -1,0 +1,37 @@
+name: Diagramme des flux — solution future
+domain: Gestion commerciale Ventauto (système informatisé)
+description: >-
+  Flux d'information après mise en place du système (choix d'orientation L6). Les acteurs sont les
+  mêmes que dans la situation actuelle : l'organisation est conservée. Les flux papier en plusieurs
+  exemplaires disparaissent au profit de la saisie unique ; deux flux apparaissent (retour pour
+  correction, confirmation au client) et la paie devient un flux mensuel unique vers la comptabilité.
+
+actors:
+  - {code: CLIENT, label: Client-prospect, kind: externe, description: "Prospecté, acheteur, suivi en après-vente."}
+  - {code: CONSTRUCTEUR, label: Constructeur, kind: externe, description: "Reçoit les relevés, expédie les véhicules."}
+  - {code: VENDEUR, label: Vendeur, kind: interne, description: "Saisit visites, frais et commandes à la source."}
+  - {code: CHEF, label: Chef de territoire (service marketing), kind: interne, description: "Présélectionne, valide, clôture la paie."}
+  - {code: VENTE, label: Service vente, kind: interne, description: "Relevés, livraisons, factures, confirmations."}
+  - {code: COMPTA, label: Comptabilité, kind: interne, description: "Verse la paie à partir de l'export mensuel."}
+  - {code: DIRECTION, label: Direction, kind: interne, description: "Consulte les tableaux de bord."}
+
+flows:
+  - {num: 1, from: CHEF, to: VENDEUR, label: Liste hebdomadaire des clients à prospecter (présélection assistée), document: doc. 1, frequency: hebdomadaire}
+  - {num: 2, from: VENDEUR, to: CLIENT, label: Prise de rendez-vous ou visite, frequency: ≈ 10 par jour et par vendeur}
+  - {num: 3, from: CLIENT, to: VENDEUR, label: Réponse à la visite, frequency: à chaque visite}
+  - {num: 4, from: VENDEUR, to: CLIENT, label: Récapitulatif de commande signé, document: doc. 6, frequency: à chaque commande}
+  - {num: 5, from: VENDEUR, to: CHEF, label: Rapport de visite et frais saisis (à valider), document: doc. 5, frequency: quotidien}
+  - {num: 6, from: VENDEUR, to: CHEF, label: Commande saisie (à valider), document: doc. 6, frequency: temps réel}
+  - {num: 7, from: CHEF, to: VENDEUR, label: Rapport ou commande à corriger, frequency: si anomalie}
+  - {num: 8, from: CHEF, to: VENTE, label: Commande validée, frequency: temps réel}
+  - {num: 9, from: VENTE, to: CLIENT, label: Confirmation de commande (courriel ou SMS), frequency: à chaque validation}
+  - {num: 10, from: VENTE, to: CONSTRUCTEUR, label: Relevé de commandes, frequency: lundi et jeudi}
+  - {num: 11, from: CONSTRUCTEUR, to: VENTE, label: Avis d'expédition des véhicules, frequency: à chaque envoi}
+  - {num: 12, from: VENTE, to: CLIENT, label: Avis de livraison et facture, frequency: à chaque livraison}
+  - {num: 13, from: CHEF, to: COMPTA, label: Clôture mensuelle de la paie (bulletins et export), frequency: mensuel}
+  - {num: 14, from: COMPTA, to: VENDEUR, label: Bulletin de paie et versement, frequency: mensuel}
+  - {num: 15, from: CHEF, to: VENDEUR, label: Liste des visites après-vente (échéances et retards), document: doc. 2, frequency: mensuel}
+  - {num: 16, from: VENDEUR, to: CLIENT, label: Visite après-vente, frequency: 3 mois et 3 ans après livraison}
+  - {num: 17, from: VENDEUR, to: CHEF, label: Rapport de visite après-vente saisi, document: doc. 5, frequency: à chaque visite}
+  - {num: 18, from: CHEF, to: DIRECTION, label: Suivi mensuel après-vente, frequency: mensuel}
+  - {num: 19, from: VENTE, to: DIRECTION, label: Statistiques des commandes (tableaux de bord), document: doc. 3, frequency: hebdomadaire et mensuel}

@@ -1,0 +1,32 @@
+# Volumétrie des tables du MLD (livrable L9). Une entrée par table ; la CI vérifie qu'aucune table
+# n'est oubliée. Bases de calcul : livrable L2 (H18 : 200 jours ouvrés, 40 semaines d'activité).
+# Dimensionnement pour la région actuelle ; l'extension à 3 régions multiplierait l'activité par ≈ 3.
+horizon_years: 3
+index_overhead: 0.5
+tables:
+  - {table: REGION, stock: 1, basis: "Casablanca-Settat"}
+  - {table: TERRITOIRE, stock: 20, basis: "énoncé"}
+  - {table: CHEF_TERRITOIRE, stock: 4, basis: "20 ÷ 5"}
+  - {table: VENDEUR, stock: 50, per_year: 10, basis: "énoncé ; rotation estimée à 20 %/an"}
+  - {table: VENDEUR_SALARIE, stock: 30, per_year: 5, basis: "répartition estimée 60 / 40"}
+  - {table: VENDEUR_INDEPENDANT, stock: 20, per_year: 5, basis: "répartition estimée 60 / 40"}
+  - {table: AFFECTATION, stock: 50, per_year: 15, basis: "une par vendeur + mutations et arrivées"}
+  - {table: CLIENT_PROSPECT, stock: 200000, per_year: 10000, basis: "énoncé ; renouvellement estimé à 5 %/an"}
+  - {table: SEMAINE, per_year: 52, basis: "une par semaine"}
+  - {table: RENDEZ_VOUS, per_year: 20000, basis: "≈ 20 % des visites (sociétés, rappels)"}
+  - {table: RAPPORT_VISITE, per_year: 108000, basis: "100 000 prospection + 8 000 après-vente (L2)"}
+  - {table: NOTE_FRAIS, per_year: 2000, basis: "50 vendeurs × 40 semaines"}
+  - {table: LIGNE_FRAIS, per_year: 20000, basis: "≈ 10 dépenses par note"}
+  - {table: CONSTRUCTEUR, stock: 5, basis: "H22"}
+  - {table: MODELE, stock: 20, per_year: 5, basis: "énoncé ; renouvellement de gamme"}
+  - {table: OPTION, stock: 200, per_year: 50, basis: "≈ 10 par modèle"}
+  - {table: COULEUR, stock: 40, per_year: 5, basis: "estimation"}
+  - {table: COMMANDE, per_year: 4000, basis: "énoncé"}
+  - {table: CONFIRMATION, per_year: 4400, basis: "une par commande + 10 % de renvois"}
+  - {table: RELEVE_COMMANDES, per_year: 400, basis: "2 par semaine × 5 constructeurs × 40 semaines"}
+  - {table: FACTURE, per_year: 4000, basis: "une par commande livrée"}
+  - {table: SMIG, stock: 1, per_year: 1, basis: "une revalorisation par an au plus"}
+  - {table: BULLETIN_PAIE, per_year: 600, basis: "50 vendeurs × 12 mois"}
+  - {table: PROGRAMMER, per_year: 100000, basis: "une ligne par visite de prospection programmée"}
+  - {table: PROPOSER_COULEUR, stock: 160, per_year: 40, basis: "≈ 8 couleurs par modèle"}
+  - {table: COMPORTER, per_year: 12000, basis: "≈ 3 options par commande"}

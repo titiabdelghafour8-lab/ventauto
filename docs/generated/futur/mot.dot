@@ -1,0 +1,33 @@
+// MOT — procédure VENTE — généré par merise, ne pas modifier à la main
+digraph MOT {
+  rankdir=TB; nodesep=0.5; ranksep=0.5; newrank=true;
+  graph [fontname="Helvetica", label="MOT — procédure VENTE", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Helvetica", fontsize=10, shape=box, style="rounded,filled"];
+  edge [fontname="Helvetica", fontsize=9];
+  subgraph cluster_VENDEUR {
+    label="Vendeur (sur le terrain)"; style=rounded; color="#335c99";
+    "P:PH1" [label="PH1 — Saisir la commande\nconversationnel · Chez le client, à la signature", fillcolor="#fdf3d8"];
+  }
+  subgraph cluster_CHEF {
+    label="Chef de territoire"; style=rounded; color="#335c99";
+    "P:PH2" [label="PH2 — Contrôler et valider la commande\nconversationnel · Le jour même", fillcolor="#fdf3d8"];
+  }
+  subgraph cluster_SYSTEME {
+    label="Système (traitement automatique)"; style=rounded; color="#335c99";
+    "P:PH3" [label="PH3 — Confirmer au client\nautomatique · À la validation", fillcolor="#dbe7f5"];
+    "P:PH4" [label="PH4 — Préparer les relevés\nautomatique · Lundi et jeudi, 8 h", fillcolor="#dbe7f5"];
+    "P:PH7" [label="PH7 — Facturer et planifier l'après-vente\nautomatique · À la livraison", fillcolor="#dbe7f5"];
+  }
+  subgraph cluster_VENTE {
+    label="Service vente"; style=rounded; color="#335c99";
+    "P:PH5" [label="PH5 — Vérifier et envoyer les relevés\nconversationnel · Lundi et jeudi, matin", fillcolor="#fdf3d8"];
+    "P:PH6" [label="PH6 — Enregistrer la livraison\nconversationnel · À la remise du véhicule", fillcolor="#fdf3d8"];
+  }
+  "P:PH1" -> "P:PH2";
+  "P:PH2" -> "P:PH3";
+  "P:PH3" -> "P:PH4";
+  "P:PH4" -> "P:PH5";
+  "P:PH5" -> "P:PH6";
+  "P:PH6" -> "P:PH7";
+  "P:PH2" -> "P:PH1" [style=dashed, label="commande à corriger"];
+}

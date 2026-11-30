@@ -32,6 +32,8 @@ FLX004     error     duplicate flow number
 FLX005     warning   flow numbers are not 1..n
 FLX006     warning   actor without any flow
 FLX007     error     flow from an actor to itself
+VOL001     error     volumes declared for a view whose MCD derives no MLD
+VOL002     error     MLD table without volume / volume for an unknown table
 STU001     error     duplicate business rule or hypothesis code
 STU002     warning   data rule referenced by no MCD
 =========  ========  ==========================================================
@@ -44,7 +46,9 @@ from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from enum import StrEnum
 
+from .mld import derive
 from .model import ActorKind, Attribute, AttrType, FlowDiagram, Mcd, RuleKind, Study
+from .volumes import missing_and_unknown
 
 
 class Severity(StrEnum):
@@ -267,11 +271,42 @@ def validate_study(study: Study) -> list[Issue]:
         referenced |= rules_referenced(mcd)
     for diagram in study.flows.values():
         issues += validate_flows(diagram)
+    issues += _check_volumes(study)
+    issues += _check_treatments(study)
 
     if study.mcds:
         for rule in study.rules:
             if rule.kind is RuleKind.DATA and rule.code not in referenced:
                 issues.append(_warn("STU002", rule.code, "règle portant sur les données non rattachée au MCD"))
+    return issues
+
+
+def _check_treatments(study: Study) -> list[Issue]:
+    from .treatments import validate_mct, validate_mot
+
+    issues: list[Issue] = []
+    for view, mct in study.mcts.items():
+        issues += validate_mct(mct, study.mcds.get(view), study)
+    for view, mot in study.mots.items():
+        if view in study.mcts:
+            issues += validate_mot(mot, study.mcts[view])
+        else:
+            issues.append(_err("MOT001", f"{view}/mot.yaml", "aucun MCT dans cette vue"))
+    return issues
+
+
+def _check_volumes(study: Study) -> list[Issue]:
+    issues: list[Issue] = []
+    for view, spec in study.volumes.items():
+        mcd = study.mcds.get(view)
+        if mcd is None or not mcd.mld:
+            issues.append(_err("VOL001", f"{view}/volumes.yaml", "aucun MCD avec `mld: true` dans cette vue"))
+            continue
+        if has_errors(validate_mcd(mcd, rules=study.rule_codes, hypotheses=study.hypothesis_codes)):
+            continue  # the MLD cannot be derived from an invalid MCD
+        missing, unknown = missing_and_unknown(derive(mcd), spec)
+        issues += [_err("VOL002", f"{view}/volumes.yaml", f"table sans volume : {t}") for t in missing]
+        issues += [_err("VOL002", f"{view}/volumes.yaml", f"table inconnue : {t}") for t in unknown]
     return issues
 
 

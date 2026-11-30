@@ -1,0 +1,17 @@
+// MCT — solution future — Référentiels et conformité — généré par merise, ne pas modifier à la main
+digraph MCT {
+  rankdir=TB; nodesep=0.4; ranksep=0.45;
+  graph [fontname="Helvetica", label="MCT — solution future — P6 Référentiels et conformité", labelloc=t, fontsize=16, pad=0.3];
+  node [fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  "V:E61" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E61\nÉvolution de l'organisation ou du catalogue"];
+  "V:R61" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R61\nRéférentiels à jour"];
+  "V:E62" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E62\nÉchéance annuelle de conservation"];
+  "V:R62" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R62\nProspects inactifs anonymisés"];
+  "O:OP61" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E61</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP61 — Mettre à jour les référentiels</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Créer ou modifier régions, territoires, chefs, vendeurs et affectations<BR ALIGN='LEFT'/>• Mettre à jour constructeurs, modèles, options, couleurs et SMIG<BR ALIGN='LEFT'/>• Importer de nouveaux prospects<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "V:E61" -> "O:OP61";
+  "O:OP61" -> "V:R61" [style=bold];
+  "O:OP62" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E62</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP62 — Anonymiser les prospects inactifs</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Repérer les prospects sans contact depuis la durée de conservation<BR ALIGN='LEFT'/>• Anonymiser leurs données<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  "V:E62" -> "O:OP62";
+  "O:OP62" -> "V:R62" [style=bold];
+}

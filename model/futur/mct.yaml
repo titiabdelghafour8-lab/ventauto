@@ -1,0 +1,239 @@
+name: MCT — solution future
+# Événements : externe (vient de l'extérieur du domaine), temporel (date atteinte),
+# interne (produit par une opération et en déclenche une autre), resultat (quitte le domaine).
+# data : accès de chaque opération aux objets du MCD futur (C créer, R lire, U modifier, D supprimer)
+# — alimente la validation données-traitements (L12).
+events:
+  - {code: E01, label: Début de semaine, kind: temporel}
+  - {code: E02, label: Demande ou proposition de rendez-vous, kind: externe}
+  - {code: E03, label: Visite effectuée, kind: externe}
+  - {code: E04, label: Fin de journée, kind: temporel}
+  - {code: E21, label: Bon de commande signé par le client, kind: externe}
+  - {code: E22, label: Lundi et jeudi, kind: temporel}
+  - {code: E23, label: Véhicule livré au client, kind: externe}
+  - {code: E31, label: Début de mois, kind: temporel}
+  - {code: E41, label: Fin de mois, kind: temporel}
+  - {code: E51, label: Demande de statistiques ou de consultation, kind: externe}
+  - {code: E61, label: Évolution de l'organisation ou du catalogue, kind: externe}
+  - {code: E62, label: Échéance annuelle de conservation, kind: temporel}
+  - {code: I11, label: Rapport et frais saisis, kind: interne}
+  - {code: I12, label: Notes de frais validées, kind: interne}
+  - {code: I21, label: Commande saisie, kind: interne}
+  - {code: I22, label: Commande validée, kind: interne}
+  - {code: R11, label: Listes hebdomadaires à prospecter (doc. 1), kind: resultat}
+  - {code: R12, label: Rendez-vous enregistré, kind: resultat}
+  - {code: R13, label: Rapports validés et fichier client à jour, kind: resultat}
+  - {code: R14, label: Rapport ou frais à corriger, kind: resultat}
+  - {code: R21, label: Commande à corriger, kind: resultat}
+  - {code: R22, label: Confirmation envoyée au client, kind: resultat}
+  - {code: R23, label: Relevé de commandes envoyé au constructeur, kind: resultat}
+  - {code: R24, label: Facture émise, kind: resultat}
+  - {code: R31, label: Listes mensuelles de visites après-vente (doc. 2), kind: resultat}
+  - {code: R32, label: État mensuel de suivi après-vente, kind: resultat}
+  - {code: R41, label: Bulletins de paie et export comptable, kind: resultat}
+  - {code: R51, label: Statistiques ou fiche consultée, kind: resultat}
+  - {code: R61, label: Référentiels à jour, kind: resultat}
+  - {code: R62, label: Prospects inactifs anonymisés, kind: resultat}
+
+processes:
+  - code: P1
+    label: Prospection et visites
+    operations:
+      - code: OP11
+        label: Préparer la prospection hebdomadaire
+        sync: [E01]
+        actions:
+          - Calculer le score de priorité des prospects de chaque territoire
+          - Proposer au chef, par vendeur, les prospects classés
+          - Enregistrer la présélection du chef
+          - Éditer la liste de chaque vendeur
+        data: {CLIENT_PROSPECT: R, RAPPORT_VISITE: R, COMMANDE: R, AFFECTATION: R, SEMAINE: C, PROGRAMMER: C}
+        results: [{event: R11}]
+        rules: [RG09, RG39]
+      - code: OP12
+        label: Enregistrer un rendez-vous
+        sync: [E02]
+        actions: [Vérifier le client et le vendeur, Enregistrer date et heure]
+        data: {RENDEZ_VOUS: C, CLIENT_PROSPECT: R, VENDEUR: R}
+        results: [{event: R12}]
+        rules: [RG24, RG36]
+      - code: OP13
+        label: Enregistrer une visite et ses frais
+        sync: [E03]
+        actions:
+          - Saisir le rapport (résultat, type de visite, rendez-vous honoré)
+          - Mettre à jour la fiche client (représentant, consentement)
+          - Saisir les dépenses dans la note de frais de la semaine
+          - Contrôler le plafond de frais de restaurant
+        data:
+          RAPPORT_VISITE: C
+          CLIENT_PROSPECT: CU
+          RENDEZ_VOUS: R
+          NOTE_FRAIS: CU
+          LIGNE_FRAIS: C
+          SEMAINE: CR
+          COMMANDE: R
+        results:
+          - {event: I11, when: frais dans le plafond}
+          - {event: R14, when: plafond de restaurant dépassé}
+        rules: [RG10, RG18, RG27, RG28, RG29]
+      - code: OP14
+        label: Valider les rapports et les frais
+        sync: [I11, E04]
+        logic: ET
+        actions: [Contrôler les rapports du jour, Valider ou renvoyer, Valider les notes de frais complètes]
+        data: {RAPPORT_VISITE: U, NOTE_FRAIS: U, LIGNE_FRAIS: R, CLIENT_PROSPECT: R}
+        results:
+          - {event: R13, when: rapport conforme}
+          - {event: I12, when: note de frais complète et conforme}
+          - {event: R14, when: anomalie}
+        rules: [RG08, RG14, RG27, RG29]
+
+  - code: P2
+    label: Vente
+    operations:
+      - code: OP21
+        label: Enregistrer la commande
+        sync: [E21]
+        actions:
+          - Choisir le modèle, les couleurs et les options proposés pour ce modèle
+          - Figer les prix du véhicule et des options
+          - Saisir remise, reprise, acompte, mode de paiement, livraison prévue
+          - Calculer total, total à payer et solde
+        data:
+          COMMANDE: C
+          COMPORTER: C
+          RAPPORT_VISITE: R
+          MODELE: R
+          OPTION: R
+          COULEUR: R
+          PROPOSER_COULEUR: R
+        results: [{event: I21}]
+        rules: [RG12, RG13, RG23, RG25]
+      - code: OP22
+        label: Valider la commande
+        sync: [I21]
+        actions: [Contrôler le bon et sa cohérence avec le rapport, Valider ou renvoyer au vendeur]
+        data: {COMMANDE: RU, COMPORTER: R}
+        results:
+          - {event: I22, when: commande conforme}
+          - {event: R21, when: commande non conforme}
+        rules: [RG16, RG30]
+      - code: OP23
+        label: Confirmer la commande au client
+        sync: [I22]
+        actions: [Produire le récapitulatif PDF, Envoyer par courriel ou SMS, Tracer l'envoi]
+        data: {CONFIRMATION: C, COMMANDE: R, CLIENT_PROSPECT: R}
+        results: [{event: R22}]
+        rules: [RG35]
+      - code: OP24
+        label: Établir les relevés de commandes
+        sync: [I22, E22]
+        logic: ET
+        condition: au moins une commande validée non transmise
+        actions:
+          - Regrouper par constructeur les commandes validées
+          - Produire et envoyer un relevé par constructeur
+          - Passer les commandes à l'état transmise
+        data: {RELEVE_COMMANDES: C, COMMANDE: RU, CONSTRUCTEUR: R, MODELE: R}
+        results: [{event: R23}]
+        rules: [RG17, RG30]
+      - code: OP25
+        label: Enregistrer la livraison et facturer
+        sync: [E23]
+        actions:
+          - Enregistrer la date de livraison effective
+          - Émettre la facture (numéro séquentiel, HT, TVA, TTC)
+          - Calculer les échéances après-vente
+        data: {COMMANDE: RU, FACTURE: C, COMPORTER: R}
+        results: [{event: R24}]
+        rules: [RG17, RG34, RG30, RG40]
+
+  - code: P3
+    label: Après-vente
+    operations:
+      - code: OP31
+        label: Planifier les visites après-vente
+        sync: [E31]
+        actions: [Sélectionner les échéances du mois et les visites en retard, Éditer la liste de chaque vendeur]
+        data: {COMMANDE: R, RAPPORT_VISITE: R, CLIENT_PROSPECT: R}
+        results: [{event: R31}]
+        rules: [RG20, RG21, RG40]
+      - code: OP32
+        label: Éditer le suivi après-vente
+        sync: [E31]
+        actions: [Comparer visites prévues et réalisées du mois écoulé, Éditer l'état de suivi]
+        data: {RAPPORT_VISITE: R, COMMANDE: R}
+        results: [{event: R32}]
+        rules: [RG22]
+
+  - code: P4
+    label: Paie des vendeurs
+    operations:
+      - code: OP41
+        label: Clôturer la paie mensuelle
+        sync: [E41, I12]
+        logic: ET
+        condition: toutes les notes de frais du mois validées
+        actions:
+          - Calculer le chiffre d'affaires et la commission de chaque vendeur
+          - Appliquer le SMIG en vigueur aux salariés
+          - Rembourser les notes de frais validées
+          - Établir les bulletins et l'export comptable
+        data:
+          BULLETIN_PAIE: C
+          VENDEUR: R
+          VENDEUR_SALARIE: R
+          SMIG: R
+          COMMANDE: R
+          NOTE_FRAIS: RU
+          LIGNE_FRAIS: R
+        results: [{event: R41}]
+        rules: [RG06, RG07, RG19, RG32, RG33]
+
+  - code: P5
+    label: Pilotage et consultation
+    operations:
+      - code: OP51
+        label: Produire statistiques et consultations
+        sync: [E51]
+        actions:
+          - Classer les commandes par territoire, vendeur et modèle (semaine, mois)
+          - Rechercher et afficher une fiche client limitée aux territoires du demandeur
+        data: {COMMANDE: R, MODELE: R, TERRITOIRE: R, VENDEUR: R, CLIENT_PROSPECT: R, RAPPORT_VISITE: R}
+        results: [{event: R51}]
+
+  - code: P6
+    label: Référentiels et conformité
+    operations:
+      - code: OP61
+        label: Mettre à jour les référentiels
+        sync: [E61]
+        actions:
+          - Créer ou modifier régions, territoires, chefs, vendeurs et affectations
+          - Mettre à jour constructeurs, modèles, options, couleurs et SMIG
+          - Importer de nouveaux prospects
+        data:
+          REGION: CU
+          TERRITOIRE: CU
+          CHEF_TERRITOIRE: CU
+          VENDEUR: CU
+          VENDEUR_SALARIE: CU
+          VENDEUR_INDEPENDANT: CU
+          AFFECTATION: CU
+          CONSTRUCTEUR: CU
+          MODELE: CU
+          OPTION: CU
+          COULEUR: CU
+          PROPOSER_COULEUR: CD
+          SMIG: C
+          CLIENT_PROSPECT: C
+        results: [{event: R61}]
+        rules: [RG01, RG02, RG31, RG32, RG37]
+      - code: OP62
+        label: Anonymiser les prospects inactifs
+        sync: [E62]
+        actions: [Repérer les prospects sans contact depuis la durée de conservation, Anonymiser leurs données]
+        data: {CLIENT_PROSPECT: RU, RAPPORT_VISITE: R}
+        results: [{event: R62}]
+        rules: [RG38]

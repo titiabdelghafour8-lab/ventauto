@@ -1,0 +1,605 @@
+name: MCD — solution future
+mld: true
+description: >-
+  Modèle conceptuel des données actualisé pour le système informatisé (livrable L8). Il reprend le
+  MCD actuel et lève ses limites (L4 §4.7) selon les choix d'orientation (L6) : régions, historique
+  des affectations, notes de frais qualifiées, rendez-vous, cycle de vie et confirmation des
+  commandes, factures et bulletins de paie figés, SMIG daté, consentement des prospects.
+
+entities:
+  - code: REGION
+    label: Région
+    description: Région commerciale regroupant des territoires.
+    rules: [RG37]
+    attributes:
+      - {code: code_region, label: Code région, type: string, length: 10, identifier: true}
+      - {code: nom_region, label: Nom de la région, type: string, length: 60}
+
+  - code: TERRITOIRE
+    label: Territoire de vente
+    rules: [RG01]
+    attributes:
+      - {code: code_territoire, label: Code territoire, type: string, length: 10, identifier: true}
+      - {code: nom_territoire, label: Nom du territoire, type: string, length: 60}
+
+  - code: CHEF_TERRITOIRE
+    label: Chef de territoire
+    rules: [RG02]
+    attributes:
+      - {code: num_chef, label: Numéro du chef de territoire, type: integer, identifier: true}
+      - {code: nom_chef, label: Nom, type: string, length: 60}
+      - {code: prenom_chef, label: Prénom, type: string, length: 60}
+      - {code: tel_chef, label: Téléphone, type: string, length: 20}
+      - {code: email_chef, label: Courriel, type: string, length: 100}
+
+  - code: VENDEUR
+    label: Vendeur (représentant)
+    rules: [RG04, RG05]
+    hypotheses: [H10]
+    attributes:
+      - {code: num_vendeur, label: Numéro du représentant, type: integer, identifier: true}
+      - {code: nom_vendeur, label: Nom, type: string, length: 60}
+      - {code: prenom_vendeur, label: Prénom, type: string, length: 60}
+      - {code: adresse_vendeur, label: Adresse, type: string, length: 200}
+      - {code: tel_vendeur, label: Téléphone, type: string, length: 20}
+      - {code: email_vendeur, label: Courriel, type: string, length: 100}
+      - {code: taux_commission, label: Taux de commission en vigueur (%), type: decimal, precision: 5, scale: 2}
+
+  - code: VENDEUR_SALARIE
+    label: Vendeur salarié
+    rules: [RG06]
+    attributes:
+      - {code: num_cnss, label: Numéro d'immatriculation CNSS, type: string, length: 20}
+      - {code: date_embauche, label: Date d'embauche, type: date}
+
+  - code: VENDEUR_INDEPENDANT
+    label: Vendeur indépendant multicarte
+    rules: [RG07]
+    attributes:
+      - {code: ice_independant, label: Identifiant commun de l'entreprise (ICE), type: string, length: 15}
+      - {code: date_debut_contrat, label: Date de début du contrat d'agent, type: date}
+
+  - code: AFFECTATION
+    label: Affectation d'un vendeur à un territoire
+    description: Période pendant laquelle un vendeur appartient à l'équipe d'un territoire.
+    rules: [RG31]
+    attributes:
+      - {code: num_affectation, label: Numéro d'affectation, type: integer, identifier: true}
+      - {code: date_debut_affectation, label: Date de début, type: date}
+      - {code: date_fin_affectation, label: Date de fin, type: date, optional: true, description: Vide pour l'affectation en cours.}
+
+  - code: CLIENT_PROSPECT
+    label: Client-prospect
+    rules: [RG38]
+    hypotheses: [H02, H04, H05, H28]
+    attributes:
+      - {code: num_client, label: Numéro client, type: integer, identifier: true}
+      - {code: civilite, label: Civilité, type: enum, values: [M, MME, MLLE], optional: true}
+      - {code: nom_client, label: Nom ou raison sociale, type: string, length: 100}
+      - {code: prenom_client, label: Prénom, type: string, length: 60, optional: true}
+      - {code: type_client, label: Type de client, type: enum, values: [PARTICULIER, SOCIETE]}
+      - {code: profession, label: Profession, type: string, length: 60, optional: true}
+      - {code: adresse_client, label: Adresse, type: string, length: 200}
+      - {code: ville_client, label: Ville, type: string, length: 60}
+      - {code: tel_client, label: Téléphone, type: string, length: 20, optional: true}
+      - {code: email_client, label: Courriel, type: string, length: 100, optional: true}
+      - {code: consentement_prospection, label: Consentement au démarchage, type: boolean}
+      - {code: date_consentement, label: Date du consentement ou du refus, type: date, optional: true}
+      - {code: date_creation_client, label: Date de création de la fiche, type: date}
+
+  - code: SEMAINE
+    label: Semaine
+    hypotheses: [H20]
+    attributes:
+      - {code: date_lundi, label: Date du lundi de la semaine, type: date, identifier: true}
+
+  - code: RENDEZ_VOUS
+    label: Rendez-vous
+    rules: [RG36]
+    hypotheses: [H25]
+    attributes:
+      - {code: num_rdv, label: Numéro de rendez-vous, type: integer, identifier: true}
+      - {code: date_rdv, label: Date du rendez-vous, type: date}
+      - {code: heure_rdv, label: Heure (HH:MM), type: string, length: 5}
+      - {code: objet_rdv, label: Objet, type: string, length: 100, optional: true}
+
+  - code: RAPPORT_VISITE
+    label: Rapport de visite
+    rules: [RG10]
+    hypotheses: [H11, H23, H24]
+    attributes:
+      - {code: num_rapport, label: Numéro du rapport, type: integer, identifier: true}
+      - {code: date_visite, label: Date de la visite, type: date}
+      - {code: type_visite, label: Type de visite, type: enum, values: [PROSPECTION, APRES_VENTE]}
+      - {code: resultat_visite, label: Résultat de la visite, type: enum, values: [C, E, R, N, D]}
+      - {code: commentaire_visite, label: Commentaire, type: text, optional: true}
+      - {code: date_saisie_rapport, label: Date de saisie, type: date}
+      - {code: date_validation_rapport, label: Date de validation par le chef, type: date, optional: true}
+
+  - code: NOTE_FRAIS
+    label: Note de frais hebdomadaire
+    rules: [RG28]
+    hypotheses: [H24]
+    attributes:
+      - {code: num_note, label: Numéro de note de frais, type: integer, identifier: true}
+      - {code: statut_note, label: État, type: enum, values: [SAISIE, VALIDEE, REMBOURSEE]}
+      - {code: date_validation_note, label: Date de validation par le chef, type: date, optional: true}
+
+  - code: LIGNE_FRAIS
+    label: Ligne de frais
+    description: Dépense identifiée relativement à sa note de frais.
+    rules: [RG28]
+    attributes:
+      - {code: num_ligne, label: Numéro de ligne dans la note, type: integer, identifier: true}
+      - {code: date_frais, label: Date de la dépense, type: date}
+      - {code: nature_frais, label: Nature, type: enum, values: [DEPLACEMENT, RESTAURANT]}
+      - {code: montant_frais, label: Montant (DH), type: decimal, precision: 8, scale: 2}
+      - {code: justificatif_frais, label: Justificatif fourni, type: boolean}
+
+  - code: CONSTRUCTEUR
+    label: Constructeur
+    rules: [RG26]
+    attributes:
+      - {code: code_constructeur, label: Code constructeur, type: string, length: 10, identifier: true}
+      - {code: nom_constructeur, label: Nom, type: string, length: 60}
+      - {code: pays_constructeur, label: Pays, type: string, length: 60}
+      - {code: adresse_constructeur, label: Adresse, type: string, length: 200}
+      - {code: email_constructeur, label: Courriel d'envoi des relevés, type: string, length: 100}
+
+  - code: MODELE
+    label: Modèle (type de véhicule)
+    attributes:
+      - {code: code_modele, label: Code modèle, type: string, length: 10, identifier: true}
+      - {code: lib_modele, label: Désignation du modèle, type: string, length: 60}
+      - {code: prix_catalogue_ttc, label: Prix catalogue TTC (DH), type: decimal, precision: 12, scale: 2}
+
+  - code: OPTION
+    label: Option
+    rules: [RG13]
+    attributes:
+      - {code: num_option, label: Numéro d'option dans le modèle, type: integer, identifier: true}
+      - {code: lib_option, label: Désignation de l'option, type: string, length: 80}
+      - {code: prix_option_ttc, label: Prix catalogue TTC (DH), type: decimal, precision: 10, scale: 2}
+
+  - code: COULEUR
+    label: Couleur
+    hypotheses: [H09]
+    attributes:
+      - {code: code_couleur, label: Code couleur, type: string, length: 10, identifier: true}
+      - {code: lib_couleur, label: Libellé, type: string, length: 40}
+      - {code: type_couleur, label: Type, type: enum, values: [EXTERIEURE, INTERIEURE]}
+
+  - code: COMMANDE
+    label: Commande
+    rules: [RG12, RG16, RG23, RG25, RG30]
+    hypotheses: [H06, H07, H08, H19]
+    attributes:
+      - {code: num_commande, label: Numéro de commande, type: integer, identifier: true}
+      - {code: date_commande, label: Date de la commande, type: date}
+      - {code: annee_vehicule, label: Année (millésime) du véhicule, type: integer}
+      - {code: prix_vehicule_ttc, label: Prix du véhicule TTC appliqué (DH), type: decimal, precision: 12, scale: 2}
+      - {code: taux_remise, label: Taux de remise (%), type: decimal, precision: 5, scale: 2, optional: true}
+      - {code: lib_reprise, label: Véhicule repris, type: string, length: 100, optional: true}
+      - {code: montant_reprise, label: Montant de la reprise (DH), type: decimal, precision: 12, scale: 2, optional: true}
+      - {code: montant_acompte, label: Acompte versé (DH), type: decimal, precision: 12, scale: 2, optional: true}
+      - {code: mode_paiement, label: Mode de paiement, type: enum, values: [COMPTANT, CREDIT, LEASING]}
+      - {code: date_livraison_prevue, label: Date de livraison prévue, type: date}
+      - {code: date_livraison_effective, label: Date de livraison effective, type: date, optional: true}
+      - {code: statut_commande, label: État, type: enum, values: [SAISIE, VALIDEE, TRANSMISE, LIVREE, FACTUREE, ANNULEE]}
+      - {code: date_validation_commande, label: Date de validation par le chef, type: date, optional: true}
+
+  - code: CONFIRMATION
+    label: Confirmation de commande
+    rules: [RG35]
+    attributes:
+      - {code: num_confirmation, label: Numéro d'envoi, type: integer, identifier: true}
+      - {code: date_envoi_confirmation, label: Date d'envoi, type: date}
+      - {code: canal_confirmation, label: Canal, type: enum, values: [EMAIL, SMS, COURRIER]}
+      - {code: statut_confirmation, label: Statut, type: enum, values: [ENVOYEE, ECHEC]}
+
+  - code: RELEVE_COMMANDES
+    label: Relevé de commandes
+    rules: [RG17]
+    hypotheses: [H14]
+    attributes:
+      - {code: num_releve, label: Numéro du relevé, type: integer, identifier: true}
+      - {code: date_releve, label: Date d'émission, type: date}
+
+  - code: FACTURE
+    label: Facture
+    rules: [RG17, RG34]
+    hypotheses: [H15, H26]
+    attributes:
+      - {code: num_facture, label: Numéro de facture (séquence sans trou), type: integer, identifier: true}
+      - {code: date_facture, label: Date de facture, type: date}
+      - {code: montant_ht, label: Montant HT (DH), type: decimal, precision: 12, scale: 2}
+      - {code: taux_tva, label: Taux de TVA (%), type: decimal, precision: 5, scale: 2}
+      - {code: montant_tva, label: Montant TVA (DH), type: decimal, precision: 12, scale: 2}
+      - {code: montant_ttc, label: Montant TTC (DH), type: decimal, precision: 12, scale: 2}
+
+  - code: SMIG
+    label: Valeur du SMIG
+    rules: [RG32]
+    attributes:
+      - {code: date_effet_smig, label: Date d'effet, type: date, identifier: true}
+      - {code: montant_smig_mensuel, label: Montant mensuel (DH), type: decimal, precision: 10, scale: 2}
+
+  - code: BULLETIN_PAIE
+    label: Bulletin de paie
+    rules: [RG33]
+    attributes:
+      - {code: num_bulletin, label: Numéro de bulletin, type: integer, identifier: true}
+      - {code: mois_paie, label: Mois (1er jour), type: date}
+      - {code: taux_commission_applique, label: Taux de commission appliqué (%), type: decimal, precision: 5, scale: 2}
+      - {code: ca_realise, label: Chiffre d'affaires du mois (DH), type: decimal, precision: 14, scale: 2}
+      - {code: montant_commission, label: Commission (DH), type: decimal, precision: 12, scale: 2}
+      - {code: montant_frais_rembourses, label: Frais remboursés (DH), type: decimal, precision: 10, scale: 2}
+      - {code: date_cloture, label: Date de clôture, type: date}
+
+associations:
+  - code: APPARTENIR
+    label: appartient à
+    rules: [RG37]
+    roles:
+      - {entity: TERRITOIRE, card: "1,1"}
+      - {entity: REGION, card: "1,n"}
+
+  - code: RESPONSABLE
+    label: est responsable de
+    rules: [RG02]
+    roles:
+      - {entity: CHEF_TERRITOIRE, card: "1,n"}
+      - {entity: TERRITOIRE, card: "1,1"}
+
+  - code: AFFECTER
+    label: concerne le vendeur
+    rules: [RG31]
+    roles:
+      - {entity: AFFECTATION, card: "1,1"}
+      - {entity: VENDEUR, card: "1,n"}
+
+  - code: SUR_TERRITOIRE
+    label: porte sur le territoire
+    rules: [RG04, RG31]
+    roles:
+      - {entity: AFFECTATION, card: "1,1"}
+      - {entity: TERRITOIRE, card: "0,n"}
+
+  - code: RATTACHER
+    label: est rattaché à
+    hypotheses: [H02]
+    roles:
+      - {entity: CLIENT_PROSPECT, card: "1,1"}
+      - {entity: TERRITOIRE, card: "0,n"}
+
+  - code: SUIVRE
+    label: est suivi par
+    hypotheses: [H03]
+    roles:
+      - {entity: CLIENT_PROSPECT, card: "0,1"}
+      - {entity: VENDEUR, card: "0,n"}
+
+  - code: PROGRAMMER
+    label: est programmé pour visite
+    rules: [RG09]
+    hypotheses: [H27]
+    roles:
+      - {entity: VENDEUR, card: "0,n"}
+      - {entity: CLIENT_PROSPECT, card: "0,n"}
+      - {entity: SEMAINE, card: "0,n"}
+    attributes:
+      - {code: score_priorite, label: Score proposé lors de la présélection, type: decimal, precision: 5, scale: 2, optional: true}
+
+  - code: PRENDRE_RDV
+    label: prend
+    rules: [RG36]
+    roles:
+      - {entity: VENDEUR, card: "0,n"}
+      - {entity: RENDEZ_VOUS, card: "1,1"}
+
+  - code: RDV_AVEC
+    label: est pris avec
+    rules: [RG36]
+    roles:
+      - {entity: RENDEZ_VOUS, card: "1,1"}
+      - {entity: CLIENT_PROSPECT, card: "0,n"}
+
+  - code: HONORER
+    label: honore
+    rules: [RG36]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "0,1"}
+      - {entity: RENDEZ_VOUS, card: "0,1"}
+
+  - code: ETABLIR
+    label: établit
+    hypotheses: [H11]
+    roles:
+      - {entity: VENDEUR, card: "0,n"}
+      - {entity: RAPPORT_VISITE, card: "1,1"}
+
+  - code: CONCERNER
+    label: concerne
+    hypotheses: [H11]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "1,1"}
+      - {entity: CLIENT_PROSPECT, card: "0,n"}
+
+  - code: DECLARER
+    label: déclare
+    rules: [RG28]
+    roles:
+      - {entity: VENDEUR, card: "0,n"}
+      - {entity: NOTE_FRAIS, card: "1,1"}
+
+  - code: NOTE_DE_LA_SEMAINE
+    label: couvre la semaine
+    rules: [RG28]
+    roles:
+      - {entity: NOTE_FRAIS, card: "1,1"}
+      - {entity: SEMAINE, card: "0,n"}
+
+  - code: COMPOSER
+    label: se compose de
+    rules: [RG28]
+    roles:
+      - {entity: NOTE_FRAIS, card: "1,n"}
+      - {entity: LIGNE_FRAIS, card: "1,1", identifying: true}
+
+  - code: JUSTIFIER
+    label: se rapporte à
+    rules: [RG28]
+    roles:
+      - {entity: LIGNE_FRAIS, card: "0,1"}
+      - {entity: RAPPORT_VISITE, card: "0,n"}
+
+  - code: FABRIQUER
+    label: est fabriqué par
+    rules: [RG26]
+    hypotheses: [H16]
+    roles:
+      - {entity: MODELE, card: "1,1"}
+      - {entity: CONSTRUCTEUR, card: "1,n"}
+
+  - code: PROPOSER_OPTION
+    label: propose
+    rules: [RG13]
+    roles:
+      - {entity: MODELE, card: "0,n"}
+      - {entity: OPTION, card: "1,1", identifying: true}
+
+  - code: PROPOSER_COULEUR
+    label: est disponible en
+    hypotheses: [H09]
+    roles:
+      - {entity: MODELE, card: "1,n"}
+      - {entity: COULEUR, card: "1,n"}
+
+  - code: CONCLURE
+    label: conclut
+    rules: [RG12]
+    hypotheses: [H06, H23]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "0,1"}
+      - {entity: COMMANDE, card: "1,1"}
+
+  - code: PORTER_SUR
+    label: porte sur
+    rules: [RG25]
+    roles:
+      - {entity: COMMANDE, card: "1,1"}
+      - {entity: MODELE, card: "0,n"}
+
+  - code: TEINTE_EXTERIEURE
+    label: a pour couleur extérieure
+    rules: [RG25]
+    roles:
+      - {entity: COMMANDE, card: "1,1"}
+      - {entity: COULEUR, card: "0,n"}
+
+  - code: TEINTE_INTERIEURE
+    label: a pour couleur intérieure
+    rules: [RG25]
+    roles:
+      - {entity: COMMANDE, card: "1,1"}
+      - {entity: COULEUR, card: "0,n"}
+
+  - code: COMPORTER
+    label: comporte
+    rules: [RG12, RG23]
+    hypotheses: [H08]
+    roles:
+      - {entity: COMMANDE, card: "0,n"}
+      - {entity: OPTION, card: "0,n"}
+    attributes:
+      - {code: prix_option_applique, label: Prix de l'option appliqué (DH), type: decimal, precision: 10, scale: 2}
+
+  - code: CONFIRMER
+    label: confirme
+    rules: [RG35]
+    roles:
+      - {entity: CONFIRMATION, card: "1,1"}
+      - {entity: COMMANDE, card: "0,n"}
+
+  - code: FIGURER
+    label: figure sur
+    rules: [RG17]
+    hypotheses: [H14]
+    roles:
+      - {entity: COMMANDE, card: "0,1"}
+      - {entity: RELEVE_COMMANDES, card: "1,n"}
+
+  - code: ADRESSER
+    label: est adressé à
+    rules: [RG17]
+    hypotheses: [H14]
+    roles:
+      - {entity: RELEVE_COMMANDES, card: "1,1"}
+      - {entity: CONSTRUCTEUR, card: "0,n"}
+
+  - code: FACTURER
+    label: facture
+    rules: [RG17, RG34]
+    hypotheses: [H15]
+    roles:
+      - {entity: FACTURE, card: "1,1"}
+      - {entity: COMMANDE, card: "0,1"}
+
+  - code: SUIVI_APRES_VENTE
+    label: assure le suivi après-vente de
+    rules: [RG20]
+    hypotheses: [H13]
+    roles:
+      - {entity: RAPPORT_VISITE, card: "0,1"}
+      - {entity: COMMANDE, card: "0,n"}
+
+  - code: PAYER
+    label: rémunère
+    rules: [RG33]
+    roles:
+      - {entity: BULLETIN_PAIE, card: "1,1"}
+      - {entity: VENDEUR, card: "0,n"}
+
+  - code: APPLIQUER_SMIG
+    label: applique le SMIG
+    description: Fixe du vendeur salarié ; absent pour un indépendant.
+    rules: [RG06, RG32]
+    roles:
+      - {entity: BULLETIN_PAIE, card: "0,1"}
+      - {entity: SMIG, card: "0,n"}
+
+  - code: REMBOURSER
+    label: est remboursée par
+    rules: [RG33]
+    roles:
+      - {entity: NOTE_FRAIS, card: "0,1"}
+      - {entity: BULLETIN_PAIE, card: "0,n"}
+
+specializations:
+  - parent: VENDEUR
+    children: [VENDEUR_SALARIE, VENDEUR_INDEPENDANT]
+    kind: XT
+    rules: [RG05]
+
+constraints:
+  - code: CI01
+    kind: I
+    description: Les options d'une commande appartiennent au modèle commandé.
+    associations: [COMPORTER, PROPOSER_OPTION, PORTER_SUR]
+    rules: [RG13]
+  - code: CI02
+    kind: I
+    description: >-
+      Les couleurs d'une commande sont proposées pour le modèle commandé ; extérieure de type
+      EXTERIEURE, intérieure de type INTERIEURE.
+    associations: [TEINTE_EXTERIEURE, TEINTE_INTERIEURE, PROPOSER_COULEUR, PORTER_SUR]
+    rules: [RG25]
+  - code: CI03
+    kind: I
+    description: Un relevé ne contient que des commandes de modèles du constructeur destinataire.
+    associations: [FIGURER, ADRESSER, PORTER_SUR, FABRIQUER]
+    rules: [RG17]
+  - code: CI04
+    kind: CIF
+    description: >-
+      Sur PROGRAMMER, (CLIENT_PROSPECT, SEMAINE) → VENDEUR : une semaine donnée, un client ne figure
+      que sur la liste d'un seul vendeur.
+    associations: [PROGRAMMER]
+    entities: [CLIENT_PROSPECT, SEMAINE]
+    rules: [RG09]
+  - code: CI05
+    kind: V
+    description: >-
+      Un rapport qui conclut une commande a pour résultat C ; un rapport de type APRES_VENTE assure le
+      suivi d'une commande et réciproquement.
+    entities: [RAPPORT_VISITE]
+    associations: [CONCLURE, SUIVI_APRES_VENTE]
+    rules: [RG10, RG20]
+  - code: CI06
+    kind: V
+    description: >-
+      Le vendeur qui suit un client ou qui est programmé pour le visiter a une affectation en cours sur
+      le territoire du client.
+    associations: [SUIVRE, PROGRAMMER, AFFECTER, SUR_TERRITOIRE, RATTACHER]
+    rules: [RG09, RG31]
+  - code: CI07
+    kind: V
+    description: >-
+      Au plus deux visites après-vente par commande, réalisées par le vendeur de la commande auprès de
+      son client, après la livraison effective.
+    associations: [SUIVI_APRES_VENTE, CONCLURE, ETABLIR, CONCERNER]
+    rules: [RG20]
+  - code: CI08
+    kind: V
+    description: >-
+      Une commande n'est facturée que livrée ; les états suivent l'ordre saisie → validée → transmise →
+      livrée → facturée ; l'annulation n'est possible qu'avant transmission.
+    entities: [COMMANDE]
+    associations: [FACTURER, FIGURER]
+    rules: [RG17, RG30]
+  - code: CI09
+    kind: V
+    description: >-
+      Valeurs : 0 ≤ taux_remise < 100 ; montants ≥ 0 ; acompte ≤ total à payer ; livraison prévue ≥
+      date de commande ; une semaine commence un lundi ; montant_ttc = montant_ht + montant_tva.
+    entities: [COMMANDE, SEMAINE, FACTURE]
+    rules: [RG23, RG34]
+  - code: CI10
+    kind: V
+    description: >-
+      Une seule note de frais par vendeur et par semaine ; ses lignes sont datées dans la semaine et ne
+      se rapportent qu'à des rapports du même vendeur.
+    entities: [NOTE_FRAIS, LIGNE_FRAIS]
+    associations: [DECLARER, NOTE_DE_LA_SEMAINE, JUSTIFIER]
+    rules: [RG28]
+  - code: CI11
+    kind: V
+    description: Le total des lignes de nature RESTAURANT d'une note de frais est au plus 750 DH.
+    entities: [LIGNE_FRAIS]
+    rules: [RG29, RG18]
+  - code: CI12
+    kind: V
+    description: Les affectations d'un même vendeur ne se chevauchent pas ; une seule est en cours.
+    entities: [AFFECTATION]
+    rules: [RG31]
+  - code: CI13
+    kind: V
+    description: >-
+      Un seul bulletin par vendeur et par mois ; un bulletin applique le SMIG en vigueur si et
+      seulement si le vendeur est salarié.
+    entities: [BULLETIN_PAIE]
+    associations: [PAYER, APPLIQUER_SMIG]
+    rules: [RG06, RG07, RG32, RG33]
+  - code: CI14
+    kind: V
+    description: Un rendez-vous n'est honoré que par un rapport du même vendeur, auprès du même client.
+    associations: [HONORER, PRENDRE_RDV, RDV_AVEC, ETABLIR, CONCERNER]
+    rules: [RG36]
+
+calculated:
+  - {code: total_options, label: Total des options (DH), formula: Σ prix_option_applique des options de la commande, rules: [RG23]}
+  - {code: total_commande, label: Total (DH), formula: prix_vehicule_ttc + total_options, rules: [RG23]}
+  - {code: montant_remise, label: Montant de la remise (DH), formula: total_commande × taux_remise / 100, rules: [RG23]}
+  - {code: total_a_payer, label: Total à payer (DH), formula: total_commande − montant_remise − montant_reprise, rules: [RG23]}
+  - {code: solde, label: Solde (DH), formula: total_a_payer − montant_acompte, rules: [RG23]}
+  - {code: date_premiere_visite, label: Date de première visite, formula: min(date_visite) des rapports du client}
+  - {code: date_derniere_visite, label: Date de dernière visite, formula: max(date_visite) des rapports du client}
+  - {code: vehicules_achetes, label: Véhicules achetés, formula: commandes livrées conclues avec le client}
+  - {code: echeance_visite_av1, label: Échéance de la 1re visite après-vente, formula: date_livraison_effective + 3 mois, rules: [RG20]}
+  - {code: echeance_visite_av2, label: Échéance de la 2e visite après-vente, formula: date_livraison_effective + 3 ans, rules: [RG20]}
+  - {code: total_restaurant_note, label: Total restaurant d'une note (DH), formula: Σ montant_frais des lignes RESTAURANT de la note, rules: [RG28]}
+  - {code: fixe_bulletin, label: Fixe du bulletin (DH), formula: montant_smig_mensuel du SMIG appliqué (0 pour un indépendant), rules: [RG06, RG07]}
+  - {code: net_bulletin, label: Total versé (DH), formula: fixe_bulletin + montant_commission + montant_frais_rembourses, rules: [RG33]}
+  - {code: territoire_courant_vendeur, label: Territoire actuel d'un vendeur, formula: territoire de l'affectation sans date de fin, rules: [RG31]}
+  - {code: score_prospect, label: Score de priorité d'un prospect, formula: "pondération explicable : récence de la dernière visite, dernier résultat (E, R, D favorables), véhicules achetés, type SOCIETE, consentement", rules: [RG38]}
+
+views:
+  - code: organisation
+    label: organisation commerciale et clients
+    entities: [REGION, TERRITOIRE, CHEF_TERRITOIRE, VENDEUR, VENDEUR_SALARIE, VENDEUR_INDEPENDANT, AFFECTATION, CLIENT_PROSPECT, SEMAINE]
+  - code: activite
+    label: visites, frais et paie
+    entities: [RENDEZ_VOUS, RAPPORT_VISITE, NOTE_FRAIS, LIGNE_FRAIS, BULLETIN_PAIE, SMIG]
+  - code: vente
+    label: commandes, catalogue et facturation
+    entities: [COMMANDE, MODELE, OPTION, COULEUR, CONSTRUCTEUR, RELEVE_COMMANDES, FACTURE, CONFIRMATION]

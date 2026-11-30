@@ -7,7 +7,7 @@ Flux d'information échangés aujourd'hui entre les acteurs. CLIENT et CONSTRUCT
 ## Acteurs
 
 | Acteur | Nature | Rôle |
-|---|---|---|
+|--------------------------------------|-------|----------------------------------------|
 | Client-prospect | externe | Particulier ou société prospecté, acheteur, puis suivi en après-vente. |
 | Constructeur | externe | Reçoit les relevés de commandes et expédie les véhicules. |
 | Vendeur | interne | Prospecte, visite, prend les commandes, rédige rapports et notes de frais. |
@@ -19,7 +19,7 @@ Flux d'information échangés aujourd'hui entre les acteurs. CLIENT et CONSTRUCT
 ## Flux
 
 | N° | Émetteur | Récepteur | Flux | Support | Fréquence |
-|---|---|---|---|---|---|
+|---|--------------------------------------|--------------------------------------|----------------------------------------|-------|-------------------------------|
 | 1 | Chef de territoire (service marketing) | Vendeur | Liste des clients à prospecter | doc. 1 | hebdomadaire |
 | 2 | Vendeur | Client-prospect | Prise de rendez-vous ou visite |  | ≈ 10 par jour et par vendeur |
 | 3 | Client-prospect | Vendeur | Réponse à la visite (commande, essai, rendez-vous, documentation, refus) |  | à chaque visite |

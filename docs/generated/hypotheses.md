@@ -3,7 +3,7 @@
 # Hypothèses complémentaires
 
 | Code | Hypothèse | Justification |
-|---|---|---|
+|----|----------------------------------------|----------------------------------------|
 | H01 | Un vendeur est affecté à un seul territoire à un instant donné. | L'énoncé parle d'« une équipe de vendeurs » par territoire et le doc. 1 associe un représentant à un territoire. Un multicarte travaille pour d'autres sociétés, pas sur plusieurs territoires de Ventauto. |
 | H02 | Un client-prospect est rattaché à un seul territoire, déterminé par son adresse. | Le doc. 4 porte un seul territoire par fiche ; le découpage est géographique. |
 | H03 | Un client-prospect est suivi par au plus un vendeur (le « représentant » de sa fiche), appartenant au territoire du client. Un prospect jamais visité n'a pas de représentant. | Le doc. 4 comporte un seul champ « Nom représentant ». |
@@ -27,3 +27,8 @@
 | H21 | La date d'« achat » servant au calcul des visites après-vente est la date de livraison effective du véhicule. | §4 « Après livraison, le client est revisité » ; le client ne peut être visité sur un véhicule non livré. |
 | H22 | Ventauto travaille avec environ 5 constructeurs. | L'énoncé indique « plusieurs constructeurs étrangers » ; la valeur sert uniquement à la volumétrie. |
 | H23 | Le résultat commercial (C, E, R, N, D) s'applique aussi aux visites après-vente : une visite après-vente peut aboutir à une nouvelle commande (réachat), à une demande d'essai, etc. | Le même rapport de visite (doc. 5) est utilisé pour les deux types de visite, et l'après-vente vise la fidélisation : interdire une commande lors d'une visite après-vente ferait perdre l'origine des réachats. |
+| H24 | L'auteur d'une validation (rapport, note de frais, commande) est tracé par le journal d'audit technique ; le MCD ne mémorise que la date de validation. | Le validateur est toujours le chef du territoire concerné (déductible) ; une association par validation alourdirait le modèle sans information de gestion supplémentaire. |
+| H25 | Un rendez-vous est fixé à une date et une heure ; sa durée et son lieu (adresse du client) ne sont pas gérés. | Le besoin est de planifier les visites, pas de gérer un agenda détaillé. |
+| H26 | Le taux de TVA appliqué (20 % pour les véhicules neufs) est mémorisé sur chaque facture avec les montants HT, TVA et TTC. | Une facture émise ne doit pas changer si le taux légal évolue (RG34). |
+| H27 | Le score proposé au moment de la présélection est conservé sur la ligne de programmation. | Permet d'expliquer a posteriori pourquoi un prospect a été proposé et d'évaluer le score. |
+| H28 | La durée de conservation d'un prospect sans contact est fixée à 3 ans (proposition à valider avec la direction et la CNDP). | La loi 09-08 impose une durée limitée et proportionnée à la finalité ; 3 ans couvre le cycle de visite (≈ 2 ans, L2). |

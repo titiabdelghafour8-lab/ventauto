@@ -6,16 +6,23 @@ from collections.abc import Iterable, Sequence
 
 from .model import Attribute, FlowDiagram, Hypothesis, Mcd, Rule, RuleKind, Study
 
-_HEADER = "<!-- Généré par merise à partir de model/ — ne pas modifier à la main. -->\n\n"
+HEADER = "<!-- Généré par merise à partir de model/ — ne pas modifier à la main. -->\n\n"
 
 
 def _cell(text: str) -> str:
     return text.replace("|", "\\|").replace("\n", " ").strip()
 
 
-def _table(headers: Sequence[str], rows: Iterable[Sequence[str]]) -> str:
-    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
-    out += ["| " + " | ".join(_cell(c) for c in row) + " |" for row in rows]
+def table_md(headers: Sequence[str], rows: Iterable[Sequence[str]]) -> str:
+    """Pipe table whose separator dashes are proportional to the column contents.
+
+    Pandoc derives relative column widths from the separator line, so short code columns stay
+    narrow and descriptive columns get the room (GitHub ignores the dash count).
+    """
+    body = [[_cell(c) for c in row] for row in rows]
+    widths = [min(40, max(3, len(h), *(len(r[i]) for r in body if i < len(r)))) for i, h in enumerate(headers)]
+    out = ["| " + " | ".join(headers) + " |", "|" + "|".join("-" * w for w in widths) + "|"]
+    out += ["| " + " | ".join(row) + " |" for row in body]
     return "\n".join(out) + "\n"
 
 
@@ -36,13 +43,13 @@ def _attr_row(owner: str, a: Attribute) -> list[str]:
 
 
 def mcd_dictionary(mcd: Mcd) -> str:
-    parts = [_HEADER, f"# Dictionnaire des données — {mcd.name}\n\n"]
+    parts = [HEADER, f"# Dictionnaire des données — {mcd.name}\n\n"]
     if mcd.description:
         parts.append(mcd.description.strip() + "\n\n")
 
     parts.append(f"## Entités ({len(mcd.entities)})\n\n")
     parts.append(
-        _table(
+        table_md(
             ["Entité", "Libellé", "Identifiant", "Description", "Règles / hypothèses"],
             [
                 [
@@ -59,7 +66,7 @@ def mcd_dictionary(mcd: Mcd) -> str:
 
     parts.append(f"\n## Associations ({len(mcd.associations)})\n\n")
     parts.append(
-        _table(
+        table_md(
             ["Association", "Libellé", "Rôles (cardinalités)", "Propriétés", "Règles / hypothèses"],
             [
                 [
@@ -77,7 +84,7 @@ def mcd_dictionary(mcd: Mcd) -> str:
     if mcd.specializations:
         parts.append("\n## Spécialisations\n\n")
         parts.append(
-            _table(
+            table_md(
                 ["Sur-type", "Sous-types", "Contrainte", "Règles"],
                 [
                     [s.parent, ", ".join(s.children), s.kind.value or "aucune", _refs(s.rules)]
@@ -89,12 +96,12 @@ def mcd_dictionary(mcd: Mcd) -> str:
     rows = [_attr_row(e.code, a) for e in mcd.entities for a in e.attributes]
     rows += [_attr_row(a.code, x) for a in mcd.associations for x in a.attributes]
     parts.append(f"\n## Propriétés ({len(rows)})\n\n")
-    parts.append(_table(["Code", "Libellé", "Type", "Porteur", "Id.", "Oblig.", "Remarque"], rows))
+    parts.append(table_md(["Code", "Libellé", "Type", "Porteur", "Id.", "Oblig.", "Remarque"], rows))
 
     if mcd.constraints:
         parts.append("\n## Contraintes d'intégrité\n\n")
         parts.append(
-            _table(
+            table_md(
                 ["Code", "Type", "Description", "Objets", "Règles"],
                 [
                     [c.code, c.kind.value, c.description, ", ".join((*c.associations, *c.entities)), _refs(c.rules)]
@@ -106,7 +113,7 @@ def mcd_dictionary(mcd: Mcd) -> str:
     if mcd.calculated:
         parts.append("\n## Données calculées (non mémorisées)\n\n")
         parts.append(
-            _table(
+            table_md(
                 ["Code", "Libellé", "Règle de calcul", "Règles"],
                 [[f"`{d.code}`", d.label, d.formula, _refs(d.rules)] for d in mcd.calculated],
             )
@@ -128,9 +135,9 @@ def rules_markdown(rules: Sequence[Rule], study: Study | None = None) -> str:
             for element, code in mcd.rule_references():
                 users.setdefault(code, []).append(f"{view}:{element}")
     return (
-        _HEADER
+        HEADER
         + "# Règles de gestion\n\n"
-        + _table(
+        + table_md(
             ["Code", "Règle", "Nature", "Source", "Prise en compte"],
             [[r.code, r.text, _KIND_LABEL[r.kind], r.source, ", ".join(users.get(r.code, []))] for r in rules],
         )
@@ -139,9 +146,9 @@ def rules_markdown(rules: Sequence[Rule], study: Study | None = None) -> str:
 
 def hypotheses_markdown(hypotheses: Sequence[Hypothesis]) -> str:
     return (
-        _HEADER
+        HEADER
         + "# Hypothèses complémentaires\n\n"
-        + _table(
+        + table_md(
             ["Code", "Hypothèse", "Justification"],
             [[h.code, h.text, h.justification] for h in hypotheses],
         )
@@ -154,19 +161,19 @@ def flows_markdown(d: FlowDiagram) -> str:
     def name(code: str) -> str:
         return actors[code].label if code in actors else code
 
-    parts = [_HEADER, f"# {d.name}\n\n"]
+    parts = [HEADER, f"# {d.name}\n\n"]
     if d.description:
         parts.append(d.description.strip() + "\n\n")
     parts.append("## Acteurs\n\n")
     parts.append(
-        _table(
+        table_md(
             ["Acteur", "Nature", "Rôle"],
             [[a.label, a.kind.value, a.description] for a in d.actors],
         )
     )
     parts.append("\n## Flux\n\n")
     parts.append(
-        _table(
+        table_md(
             ["N°", "Émetteur", "Récepteur", "Flux", "Support", "Fréquence"],
             [
                 [str(f.num), name(f.source), name(f.target), f.label, f.document, f.frequency]

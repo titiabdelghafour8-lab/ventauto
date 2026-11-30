@@ -1,7 +1,8 @@
 # L3 — Diagramme des flux de la situation actuelle
 
 Conformément à l'énoncé, **CLIENT** et **CONSTRUCTEUR** sont des acteurs **externes** au domaine
-étudié (en grisé, hors du cadre) ; les autres acteurs sont internes. Chaque flux est numéroté ;
+étudié : ils figurent en grisé dans le cadre en pointillés « Acteurs externes », sous le cadre bleu du
+domaine étudié qui regroupe les acteurs internes. Chaque flux est numéroté ;
 leur description complète (émetteur, récepteur, support, fréquence) est générée depuis
 [`model/actuel/flux.yaml`](../../model/actuel/flux.yaml) dans
 [le tableau des flux](../generated/actuel/flux.md).

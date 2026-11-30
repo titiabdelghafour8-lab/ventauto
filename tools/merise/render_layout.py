@@ -13,6 +13,7 @@ design tools, the author places entities (or actors) on a grid; everything else 
 
 from __future__ import annotations
 
+import textwrap
 from collections import defaultdict
 from math import hypot
 
@@ -148,6 +149,24 @@ def _ports(src: str, dst: str, start: Point, end: Point, external: set[str]) -> 
     return f", tailport={port}, headport={port}"
 
 
+ACTOR_WIDTH = 22  # characters per line in an actor label
+FRAME_MARGIN = 1.7  # grid units between a frame and the actors it encloses
+
+
+def _frame(name: str, label: str, points: list[Point], scale: float, style: str, *, title: str = "t") -> list[str]:
+    """A labelled frame around a group of actors, drawn behind them (empty list if no actor)."""
+    if not points:
+        return []
+    xs, ys = [p[0] for p in points], [p[1] for p in points]
+    centre = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2 - 0.3)
+    width = (max(xs) - min(xs) + 2 * FRAME_MARGIN) * scale
+    height = (max(ys) - min(ys) + 2 * FRAME_MARGIN + 0.6) * scale
+    return [
+        f"  {_q(name)} [shape=box, {style}, label={_q(label)}, labelloc={title}, fontsize=12, "
+        f"width={width:.3f}, height={height:.3f}, {_pos(centre, scale)}];"
+    ]
+
+
 def pinned_flows_to_dot(d: FlowDiagram, layout: Layout) -> str:
     s = layout.scale
     actors = {a.code: a for a in d.actors}
@@ -159,24 +178,29 @@ def pinned_flows_to_dot(d: FlowDiagram, layout: Layout) -> str:
         f'  node [fontname="{_FONT}", fontsize=11, shape=ellipse, style=filled, fillcolor=white];',
         f'  edge [fontname="{_FONT}", fontsize=11, fontcolor="#335c99"];',
     ]
-    internal = [p for a in d.actors if a.kind is ActorKind.INTERNAL and (p := layout.at(a.code)) is not None]
-    if internal:
-        xs, ys = [p[0] for p in internal], [p[1] for p in internal]
-        margin = 1.6
-        centre = ((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2 - 0.3)
-        width = (max(xs) - min(xs) + 2 * margin) * s
-        height = (max(ys) - min(ys) + 2 * margin + 0.6) * s
-        lines.append(
-            f'  "domaine" [shape=box, style="rounded", color="#335c99", penwidth=2, label={_q(d.domain)}, '
-            f"labelloc=t, fontsize=13, width={width:.3f}, height={height:.3f}, {_pos(centre, s)}];"
-        )
+    lines += _frame(
+        "domaine",
+        f"Domaine étudié — {d.domain}",
+        [p for a in d.actors if a.kind is ActorKind.INTERNAL and (p := layout.at(a.code)) is not None],
+        s,
+        'color="#335c99", penwidth=2, style="rounded"',
+    )
+    lines += _frame(
+        "externes",
+        "Acteurs externes (hors domaine)",
+        [p for a in d.actors if a.kind is ActorKind.EXTERNAL and (p := layout.at(a.code)) is not None],
+        s,
+        'color="#8a8a8a", penwidth=1.2, style="rounded,dashed", fontcolor="#555555"',
+        title="b",  # flows arrive from above: keep the title clear of them
+    )
     for a in d.actors:
         point = layout.at(a.code)
         if point is None:
             continue
         style = f'style="filled,dashed", fillcolor="{_EXTERNAL_FILL}"' if a.kind is ActorKind.EXTERNAL else ""
         extra = f", {style}" if style else ""
-        lines.append(f"  {_node_id('X', a.code)} [label={_q(a.label)}, {_pos(point, s)}{extra}];")
+        label = _q(*textwrap.wrap(a.label, ACTOR_WIDTH)) if len(a.label) > ACTOR_WIDTH else _q(a.label)
+        lines.append(f"  {_node_id('X', a.code)} [label={label}, {_pos(point, s)}{extra}];")
 
     grouped: dict[tuple[str, str], list[int]] = defaultdict(list)
     for f in sorted(d.flows, key=lambda flow: flow.num):

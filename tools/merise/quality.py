@@ -26,7 +26,7 @@ import yaml
 
 PAGE_W, PAGE_H = 16.6 / 2.54 * 72, 24.0 / 2.54 * 72  # A4 text area, in points
 BASE_FONT = 10.0
-FRAME_NODES = {"domaine"}  # drawn boundaries, not boxes
+FRAME_NODES = {"domaine", "externes"}  # drawn boundaries, not boxes
 MIN_GAP = 3.0  # points required between two boxes
 
 Point = tuple[float, float]

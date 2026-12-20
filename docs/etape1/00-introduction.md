@@ -1,14 +1,10 @@
 # Introduction
 
-La société **Ventauto**, dont le siège est à Casablanca, distribue les véhicules de plusieurs
-constructeurs étrangers sur la région de Casablanca-Settat : 4 000 véhicules et 600 MDH de chiffre
-d'affaires par an, réalisés par une cinquantaine de vendeurs répartis sur 20 territoires. Sa gestion
-commerciale repose aujourd'hui sur des fichiers et des documents papier. La direction a décidé
-d'**automatiser la gestion des activités de vente et d'après-vente**.
+Chez Ventauto, une vente commence par une visite. Si le client signe un bon de commande, le vendeur en conserve un exemplaire et en remet un au service marketing. Les mêmes informations servent ensuite à préparer la livraison, à calculer la commission du vendeur et à organiser le suivi du client.
 
-Ce rapport présente l'**étude préalable** du futur système d'information, conduite selon la
-méthode **MERISE**. Il comprend, dans sa version actuelle, la **phase de recueil** et la **phase de
-conception globale** :
+Avec près de 200 000 fiches clients et 4 000 véhicules vendus par an, la tenue de ces dossiers sur papier multiplie les recopies. Comment partager les informations d’une vente entre les services tout en conservant le contrôle du chef de territoire ?
+
+Pour répondre à cette question, nous avons étudié les six documents fournis en annexe de l’énoncé. Nous avons ensuite appliqué la méthode MERISE pour décrire le fonctionnement actuel, proposer une organisation des données et préciser les traitements nécessaires.
 
 | Chapitre | Livrable | Contenu |
 |---|---|---|
@@ -24,14 +20,9 @@ conception globale** :
 | MCT | L10 | Processus, opérations et synchronisations |
 | MOT de la procédure VENTE | L11 | Organisation de la vente par poste |
 | Validation données-traitements | L12 | Cohérence MCD / MCT / MOT |
+| Description complète du MCD | L13 | Objets, associations, propriétés et intégrité |
+| Description exhaustive du MLD | L14 | Tables, clés et contraintes relationnelles |
+| Description complète du MCT | L15 | Déclencheurs, contrôles et résultats |
+| Description exhaustive du MOT de la procédure VENTE | L16 | Postes, tâches, délais et reprises |
 
-La phase d'étude détaillée (L13 à L16) complétera ce document.
-
-**Méthode de travail.** Le modèle MERISE (entités, associations, cardinalités, contraintes, règles
-de gestion, hypothèses et flux) est décrit dans des fichiers texte versionnés. Un outil développé
-pour le projet en contrôle la cohérence (identifiants, unicité des propriétés, cardinalités,
-rattachement des règles de gestion) et en génère les diagrammes et les dictionnaires reproduits
-ici et en annexe : figures, texte et annexes proviennent donc d'une source unique.
-
-**Conventions.** Les règles de gestion sont notées `RGxx` et les hypothèses complémentaires `Hxx` ;
-leurs listes complètes figurent en annexe. Les montants sont exprimés en dirhams (DH).
+Les références **RG** renvoient aux règles de gestion et les références **H** aux hypothèses retenues quand l’énoncé laisse un choix. L’annexe de correspondance relie chacun des dix besoins au traitement et au document concernés. Les montants sont exprimés en dirhams (DH).

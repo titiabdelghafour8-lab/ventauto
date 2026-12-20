@@ -7,9 +7,9 @@ Horizon : **3 ans** (stock initial + croissance annuelle × horizon). Taille de 
 | Table | Ligne (o) | Occurrences | Volume | Base de l'estimation |
 |-------------------|---------|-----------|--------|----------------------------------------|
 | RAPPORT_VISITE | 553 | 324 000 | 170,9 Mo | 100 000 prospection + 8 000 après-vente (L2) |
-| CLIENT_PROSPECT | 648 | 230 000 | 142,1 Mo | énoncé ; renouvellement estimé à 5 %/an |
+| CLIENT_PROSPECT | 640 | 230 000 | 140,4 Mo | énoncé ; renouvellement estimé à 5 %/an |
 | RENDEZ_VOUS | 124 | 60 000 | 7,1 Mo | ≈ 20 % des visites (sociétés, rappels) |
-| PROGRAMMER | 19 | 300 000 | 5,4 Mo | une ligne par visite de prospection programmée |
+| PROGRAMMER | 15 | 300 000 | 4,3 Mo | une ligne par visite de prospection programmée |
 | COMMANDE | 219 | 12 000 | 2,5 Mo | énoncé |
 | LIGNE_FRAIS | 37 | 60 000 | 2,1 Mo | ≈ 10 dépenses par note |
 | COMPORTER | 25 | 36 000 | 878,9 Ko | ≈ 3 options par commande |
@@ -36,6 +36,6 @@ Horizon : **3 ans** (stock initial + croissance annuelle × horizon). Taille de 
 | Synthèse | Valeur |
 |---|---|
 | Occurrences totales | 1 057 365 |
-| Volume des données | 332,3 Mo |
-| Index et espace libre (+50 %) | 166,2 Mo |
-| **Volume total à prévoir** | **498,5 Mo** |
+| Volume des données | 329,4 Mo |
+| Index et espace libre (+50 %) | 164,7 Mo |
+| **Volume total à prévoir** | **494,1 Mo** |

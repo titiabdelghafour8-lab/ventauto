@@ -28,14 +28,16 @@ voir la [feuille de route](../PHASES.md).
 
 ## Phase 3 — Étude détaillée
 
-| Livrable | État |
-|---|---|
-| L13 Description complète du MCD | P3 |
-| L14 Description exhaustive du MLD | P3 |
-| L15 Description complète du MCT | P3 |
-| L16 Description exhaustive du MOT VENTE | P3 |
+| Livrable | Document | État |
+|---|---|---|
+| L13 Description complète du MCD | [13-mcd-detail.md](13-mcd-detail.md) | ✅ |
+| L14 Description exhaustive du MLD | [14-mld-detail.md](14-mld-detail.md) | ✅ |
+| L15 Description complète du MCT | [15-mct-detail.md](15-mct-detail.md) | ✅ |
+| L16 Description exhaustive du MOT de la procédure VENTE | [16-mot-detail.md](16-mot-detail.md) | ✅ |
 
 ## Annexes
+
+[Couverture des dix besoins](annexe-tracabilite.md) · [GDF et GOE](annexe-demarche.md)
 
 [MCD complets](annexe-mcd-complets.md)
 

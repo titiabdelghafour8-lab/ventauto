@@ -20,11 +20,11 @@ Flux d'information après mise en place du système (choix d'orientation L6). Le
 
 | N° | Émetteur | Récepteur | Flux | Support | Fréquence |
 |---|--------------------------------------|--------------------------------------|----------------------------------------|-------|-------------------------------|
-| 1 | Chef de territoire (service marketing) | Vendeur | Liste hebdomadaire des clients à prospecter (présélection assistée) | doc. 1 | hebdomadaire |
+| 1 | Chef de territoire (service marketing) | Vendeur | Liste hebdomadaire des clients à prospecter (présélection du chef) | doc. 1 | hebdomadaire |
 | 2 | Vendeur | Client-prospect | Prise de rendez-vous ou visite |  | ≈ 10 par jour et par vendeur |
 | 3 | Client-prospect | Vendeur | Réponse à la visite |  | à chaque visite |
 | 4 | Vendeur | Client-prospect | Récapitulatif de commande signé | doc. 6 | à chaque commande |
-| 5 | Vendeur | Chef de territoire (service marketing) | Rapport de visite et frais saisis (à valider) | doc. 5 | quotidien |
+| 5 | Vendeur | Chef de territoire (service marketing) | Rapport de visite et frais saisis (à valider) | doc. 5 | hebdomadaire |
 | 6 | Vendeur | Chef de territoire (service marketing) | Commande saisie (à valider) | doc. 6 | temps réel |
 | 7 | Chef de territoire (service marketing) | Vendeur | Rapport ou commande à corriger |  | si anomalie |
 | 8 | Chef de territoire (service marketing) | Service vente | Commande validée |  | temps réel |
@@ -36,6 +36,6 @@ Flux d'information après mise en place du système (choix d'orientation L6). Le
 | 14 | Comptabilité | Vendeur | Bulletin de paie et versement |  | mensuel |
 | 15 | Chef de territoire (service marketing) | Vendeur | Liste des visites après-vente (échéances et retards) | doc. 2 | mensuel |
 | 16 | Vendeur | Client-prospect | Visite après-vente |  | 3 mois et 3 ans après livraison |
-| 17 | Vendeur | Chef de territoire (service marketing) | Rapport de visite après-vente saisi | doc. 5 | à chaque visite |
+| 17 | Vendeur | Chef de territoire (service marketing) | Rapport de visite après-vente saisi | doc. 5 | hebdomadaire |
 | 18 | Chef de territoire (service marketing) | Direction | Suivi mensuel après-vente |  | mensuel |
 | 19 | Service vente | Direction | Statistiques des commandes (tableaux de bord) | doc. 3 | hebdomadaire et mensuel |

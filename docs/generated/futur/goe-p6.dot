@@ -1,0 +1,12 @@
+// GOE — P6 Gestion des référentiels — généré par merise
+digraph MCT {
+  rankdir=TB; nodesep=0.16; ranksep=0.32;
+  graph [fontname="Arial", label="GOE — P6 Gestion des référentiels", labelloc=t, fontsize=15, pad=0.2];
+  node [fontname="Arial", fontsize=11, margin="0.035,0.02"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  "V:E61" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E61\nÉvolution de\nl'organisation ou du\ncatalogue"];
+  "V:R61" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R61\nRéférentiels à jour"];
+  "O:OP61" [shape=point, width=0.06];
+  "V:E61" -> "O:OP61" [label="OP61\nMettre à jour les\nréférentiels"];
+  "O:OP61" -> "V:R61";
+}

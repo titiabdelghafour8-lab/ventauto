@@ -44,6 +44,7 @@ def generate(study: Study) -> dict[str, str]:
         files[f"{view}/mcd.md"] = mcd_dictionary(mcd)
     for view, mct in study.mcts.items():
         for process in mct.processes:
+            files[f"{view}/goe-{process.code.lower()}.dot"] = mct_to_dot(mct, process, goe=True)
             files[f"{view}/mct-{process.code.lower()}.dot"] = mct_to_dot(mct, process)
         files[f"{view}/mct.md"] = mct_markdown(mct)
         mot = study.mots.get(view)

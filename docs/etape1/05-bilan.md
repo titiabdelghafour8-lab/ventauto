@@ -2,12 +2,9 @@
 
 ## 5.1 Synthèse
 
-Ventauto réalise 600 MDH de chiffre d'affaires avec une organisation commerciale territoriale
-claire (20 territoires, 4 chefs, ≈ 50 vendeurs) et des procédures formalisées par six documents
-normalisés. L'ensemble repose cependant sur des **fichiers et documents papier** : un fichier de
-≈ 200 000 fiches, ≈ 108 000 rapports de visite et 4 000 bons de commande par an, recopiés,
-dupliqués et consolidés à la main. Le **chef de territoire** concentre la plupart des traitements
-(9 flux sur 18, ≈ 135 rapports à traiter par jour).
+Ventauto réalise un chiffre d’affaires annuel de 600 millions de DH. Quatre chefs se partagent les vingt territoires de vente. Chacun traite les rapports de son équipe, vérifie les commandes et transmet les pièces nécessaires à la paie.
+
+D’après les estimations de L2, les vendeurs rédigent environ 108 000 rapports par an. Sur la base de 200 jours d’activité et d’une répartition uniforme, chaque chef reçoit en moyenne **135 rapports par jour**. La recherche, la mise à jour et le reclassement des fiches représentent donc une part importante de son travail.
 
 ## 5.2 Points forts
 
@@ -27,7 +24,7 @@ dupliqués et consolidés à la main. Le **chef de territoire** concentre la plu
 | F1 | Fichier clients-prospects papier de 200 000 fiches | Support papier, reclassement manuel quotidien | Recherche lente, fiches égarées, doublons, aucune sélection multicritère |
 | F2 | Ressaisies et exemplaires multiples | Rapport en 2 exemplaires, bon en 3, recopie vers service vente et comptabilité | ≈ 228 000 feuillets/an, erreurs de recopie, archivage coûteux |
 | F3 | Surcharge du chef de territoire | Traitement manuel de ≈ 135 rapports/jour | Retards, contrôles superficiels, peu de temps pour l'animation commerciale |
-| F4 | Sélection des prospects peu outillée | Historique dispersé dans les fiches | Rendement faible (1 vente pour 25 visites), visites peu ciblées |
+| F4 | Sélection des prospects | Il faut consulter chaque fiche pour retrouver les visites et les achats du client | Le chef compare difficilement les historiques avant de préparer les listes |
 | F5 | Délai commande → constructeur | Circuit papier vendeur → chef → service vente, relevé 2 fois/semaine | Allongement des délais de livraison, échéancier peu fiable |
 | F6 | Aucune confirmation au client | Pas de flux entre signature et livraison | Incertitude du client, réclamations, risque d'annulation |
 | F7 | Contrôle des options et prix manuel | Bon rempli à la main | Options incompatibles avec le modèle, erreurs de calcul de totaux |
@@ -35,7 +32,7 @@ dupliqués et consolidés à la main. Le **chef de territoire** concentre la plu
 | F9 | Paie calculée à partir de bons papier | Commissions recalculées à la main chaque mois | Erreurs et réclamations, délais de clôture |
 | F10 | Après-vente dépendant d'éditions manuelles | Repérage des échéances dans les fiches | Visites oubliées, suivi mensuel incomplet |
 | F11 | Statistiques laborieuses | Consolidation manuelle des bons (doc. 3) | Pilotage tardif, pas de vision par territoire / vendeur / modèle en temps utile |
-| F12 | Confidentialité des données personnelles | Fiches papier accessibles, aucun journal | Non-conformité à la loi 09-08 (CNDP), risque de fuite du fichier |
+| F12 | Accès aux fiches clients | Le dossier papier circule entre plusieurs postes | Risque de consultation hors du territoire concerné |
 | F13 | Extension régionale difficile | Organisation et fichiers dimensionnés pour une région | Ouverture de Rabat-Salé-Kénitra et Marrakech-Safi coûteuse |
 
 ## 5.4 Axes d'amélioration
@@ -46,12 +43,10 @@ dupliqués et consolidés à la main. Le **chef de territoire** concentre la plu
 | A2 — Saisie unique à la source | Rapports, frais et commandes saisis une fois (idéalement par le vendeur, à justifier en phase 2) ; plus d'exemplaires papier | F2, F3, F5 | 3, 4 |
 | A3 — Contrôles automatiques | Options et couleurs limitées au modèle, totaux calculés, plafond de frais contrôlé (nature des frais saisie) | F7, F8 | 3, 4 |
 | A4 — Éditions et envois automatiques | Listes hebdomadaires et mensuelles, relevés bi-hebdomadaires, confirmations, factures | F5, F6, F10 | 1, 2, 5, 6, 7 |
-| A5 — Aide à la prospection | Priorisation explicable des prospects (récence, résultat de la dernière visite, achats, type de client) proposée au chef qui garde la décision | F4 | 1 |
+| A5 — Préparation des visites | Présenter au chef les dernières visites et les achats des clients de son territoire pour qu’il choisisse les personnes à contacter | F4 | 1 |
 | A6 — Paie automatisée | Paramètres datés (SMIG, taux), calcul des commissions à partir des commandes, export vers la comptabilité | F9 | 8 |
 | A7 — Pilotage | Statistiques hebdomadaires et mensuelles par territoire, vendeur et modèle | F11 | 9 |
-| A8 — Sécurité et conformité | Accès par rôle et par territoire, journal d'audit, consentement et durée de conservation des données prospects | F12 | — |
+| A8 — Accès au fichier | Limiter chaque chef aux fiches de ses territoires | F12 | 10 |
 | A9 — Modèle multi-régions | Région → territoires paramétrables | F13 | — |
 
-Ces axes alimentent les **choix d'orientation** (livrable L6, phase 2), où chaque changement
-d'organisation proposé — notamment la saisie par les vendeurs eux-mêmes — sera justifié comme
-l'exige la direction.
+La priorité est de réduire le temps consacré à la recopie des documents. Le chef de territoire conserve la responsabilité de choisir les prospects et de vérifier les commandes.

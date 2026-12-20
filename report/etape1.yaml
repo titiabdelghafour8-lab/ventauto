@@ -4,10 +4,10 @@ title: "Ventauto — Étude préalable"
 subtitle: "Gestion commerciale des activités de vente et d'après-vente"
 course: "Étude de cas MERISE — Prof. Salah Baina"
 authors:
-  - "Membre 1"
-  - "Membre 2"
-  - "Membre 3"
-  - "Membre 4"
+  - "TITI Abdelghafour"
+  - "BOUKHRIS Ilias"
+  - "KARMOUCH Mohameed Amine"
+  - "CHAHBOUBI ALI"
 date: "Décembre 2026"
 output: build/rapport/Ventauto-Etape1.docx
 
@@ -25,8 +25,14 @@ chapters:
   - docs/etape1/10-mct.md
   - docs/etape1/11-mot-vente.md
   - docs/etape1/12-validation.md
+  - docs/etape1/13-mcd-detail.md
+  - docs/etape1/14-mld-detail.md
+  - docs/etape1/15-mct-detail.md
+  - docs/etape1/16-mot-detail.md
 
 annexes:
+  - docs/etape1/annexe-tracabilite.md
+  - docs/etape1/annexe-demarche.md
   - docs/etape1/annexe-mcd-complets.md
   - docs/generated/regles.md
   - docs/generated/hypotheses.md

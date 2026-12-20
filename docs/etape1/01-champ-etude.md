@@ -36,7 +36,7 @@ directement de l'énoncé.
 | O1 | Fiabiliser et accélérer la préparation de la prospection | 1, 10 | Temps de préparation de la liste hebdomadaire par chef |
 | O2 | Ne manquer aucune visite après-vente | 2 | Part des visites à 3 mois et à 3 ans planifiées, puis réalisées à échéance |
 | O3 | Supprimer les ressaisies et les pertes de documents | 3, 4 | Nombre de saisies par rapport et par commande ; documents égarés |
-| O4 | Réduire le délai commande → constructeur | 4, 6 | Délai entre signature et relevé ; avec deux relevés par semaine, une commande vérifiée doit figurer sur le relevé suivant, soit 3,5 jours au plus |
+| O4 | Réduire le délai commande → constructeur | 4, 6 | Délai entre signature et relevé ; avec deux relevés par semaine, une commande vérifiée doit figurer sur le relevé suivant, soit au plus quatre jours pour des lots le lundi et le jeudi, hors jours fériés |
 | O5 | Informer le client et facturer sans erreur | 5, 7 | Délai d'envoi de la confirmation ; écarts entre facture et bon de commande |
 | O6 | Calculer la paie des vendeurs sans erreur | 8 | Réclamations sur commissions ; dépassements du plafond de 750 DH remboursés |
 | O7 | Piloter l'activité | 9 | Délai de mise à disposition des statistiques hebdomadaires et mensuelles |
@@ -50,25 +50,12 @@ directement de l'énoncé.
 | Constructeurs | Relevés de commandes ; avis d'expédition | Bidirectionnel | Relevé généré (PDF/courriel) ; saisie des avis d'expédition au service vente |
 | Clients | Confirmation de commande, facture | Domaine → client | Courriel et document PDF |
 | Extension régionale | Nouvelles régions et territoires | — | Modèle multi-régions dès la conception (phase 2) |
-| Protection des données | Fichier de 200 000 personnes | — | Conformité loi 09-08 (déclaration CNDP, consentement, conservation) |
+| Accès au fichier | Fiches des clients et prospects | — | Consultation limitée aux territoires du chef |
 
 ## 1.4 Modalités de déroulement
 
-**Démarche** : MERISE — étude préalable (recueil, conception globale, étude détaillée) puis
-réalisation sur Oracle Autonomous Database. La découpe en phases, les jalons et la
-*Definition of Done* de chaque phase sont décrits dans la [feuille de route](../PHASES.md).
+Nous avons d’abord suivi le parcours des documents entre le vendeur, le chef de territoire, le service vente et la comptabilité. La comparaison des listes de prospection, des fiches clients et des rapports de visite nous a permis de repérer les informations répétées et les données à conserver.
 
-**Équipe** : quatre membres, chacun responsable d'un axe (données, traitements, application,
-rapport/qualité) et relecteur d'un autre axe.
+Nous avons ensuite confronté ce fonctionnement aux dix besoins de la direction. Par exemple, la commande doit être saisie dès la signature, alors que les rapports de visite et les frais sont saisis chaque semaine. Ce décalage a guidé notre choix du lien entre le bon et le rapport de visite.
 
-**Jalons** : P1 recueil (05/12/2026) · P2 conception globale (10/12/2026) ·
-P3 étude détaillée et **remise de l'Étape 1 (15/12/2026)** · Étape 2 jusqu'à la soutenance.
-
-**Méthode de travail** :
-- le modèle MERISE est décrit en fichiers texte versionnés ([ADR-0002](../adr/0002-model-as-code.md)) ;
-  diagrammes et dictionnaires en sont générés et contrôlés automatiquement ;
-- toute modification passe par une revue (Pull Request) et une intégration continue verte ;
-- les hypothèses prises là où l'énoncé est muet sont tracées ([hypothèses](../generated/hypotheses.md))
-  et à valider auprès du commanditaire.
-
-**Sources d'information** : énoncé et documents annexes 1 à 6 (états et documents actuels).
+Enfin, nous avons vérifié que chaque opération dispose des données nécessaires et que les sept phases de la procédure VENTE couvrent le traitement du bon jusqu’à la facturation. La réalisation sur Oracle Cloud relève de la seconde étape de l’étude.

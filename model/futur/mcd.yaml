@@ -4,7 +4,7 @@ description: >-
   Modèle conceptuel des données actualisé pour le système informatisé (livrable L8). Il reprend le
   MCD actuel et lève ses limites (L4 §4.7) selon les choix d'orientation (L6) : régions, historique
   des affectations, notes de frais qualifiées, rendez-vous, cycle de vie et confirmation des
-  commandes, factures et bulletins de paie figés, SMIG daté, consentement des prospects.
+  commandes, factures et bulletins de paie figés, SMIG daté.
 
 entities:
   - code: REGION
@@ -71,7 +71,7 @@ entities:
   - code: CLIENT_PROSPECT
     label: Client-prospect
     rules: [RG38]
-    hypotheses: [H02, H04, H05, H28]
+    hypotheses: [H02, H04, H05]
     attributes:
       - {code: num_client, label: Numéro client, type: integer, identifier: true}
       - {code: civilite, label: Civilité, type: enum, values: [M, MME, MLLE], optional: true}
@@ -83,8 +83,6 @@ entities:
       - {code: ville_client, label: Ville, type: string, length: 60}
       - {code: tel_client, label: Téléphone, type: string, length: 20, optional: true}
       - {code: email_client, label: Courriel, type: string, length: 100, optional: true}
-      - {code: consentement_prospection, label: Consentement au démarchage, type: boolean}
-      - {code: date_consentement, label: Date du consentement ou du refus, type: date, optional: true}
       - {code: date_creation_client, label: Date de création de la fiche, type: date}
 
   - code: SEMAINE
@@ -282,13 +280,10 @@ associations:
   - code: PROGRAMMER
     label: est programmé pour visite
     rules: [RG09]
-    hypotheses: [H27]
     roles:
       - {entity: VENDEUR, card: "0,n"}
       - {entity: CLIENT_PROSPECT, card: "0,n"}
       - {entity: SEMAINE, card: "0,n"}
-    attributes:
-      - {code: score_priorite, label: Score proposé lors de la présélection, type: decimal, precision: 5, scale: 2, optional: true}
 
   - code: PRENDRE_RDV
     label: prend
@@ -591,7 +586,6 @@ calculated:
   - {code: fixe_bulletin, label: Fixe du bulletin (DH), formula: montant_smig_mensuel du SMIG appliqué (0 pour un indépendant), rules: [RG06, RG07]}
   - {code: net_bulletin, label: Total versé (DH), formula: fixe_bulletin + montant_commission + montant_frais_rembourses, rules: [RG33]}
   - {code: territoire_courant_vendeur, label: Territoire actuel d'un vendeur, formula: territoire de l'affectation sans date de fin, rules: [RG31]}
-  - {code: score_prospect, label: Score de priorité d'un prospect, formula: "pondération explicable : récence de la dernière visite, dernier résultat (E, R, D favorables), véhicules achetés, type SOCIETE, consentement", rules: [RG38]}
 
 views:
   - code: organisation

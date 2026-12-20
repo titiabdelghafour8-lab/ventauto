@@ -8,61 +8,72 @@ from html import escape
 from .model import Mcd, RuleKind, Study
 from .render_dot import _FONT, _node_id, _q
 from .render_md import HEADER, table_md
-from .treatments import CRUD, EventKind, Mct, Mot, Operation, Process, validate_mct, validate_mot
+from .treatments import EventKind, Mct, Mot, Operation, Process, validate_mct, validate_mot
 from .validate import Severity
 
 _EVENT_STYLE = {
     EventKind.EXTERNAL: 'shape=ellipse, style=filled, fillcolor="#eeeeee"',
     EventKind.TEMPORAL: 'shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8"',
     EventKind.INTERNAL: "shape=ellipse",
-    EventKind.RESULT: 'shape=box, style="rounded,filled", fillcolor="#dbe7f5"',
+    EventKind.RESULT: 'shape=ellipse, style=filled, fillcolor="#dbe7f5"',
 }
-ACTION_WIDTH = 42  # characters per line inside an operation box, keeps diagrams printable
 _NATURE_FILL = {"manuel": "#ffffff", "conversationnel": "#fdf3d8", "automatique": "#dbe7f5"}
 
 
 def _operation_label(op: Operation) -> str:
-    sync = f"{op.logic.value} ({', '.join(op.sync)})" if len(op.sync) > 1 else op.sync[0]
-    if op.condition:
-        sync += f" — {op.condition}"
-    lines = []
-    for action in op.actions:
-        wrapped = textwrap.wrap(action, ACTION_WIDTH) or [action]
-        lines.append("• " + escape(wrapped[0]))
-        lines += ["   " + escape(rest) for rest in wrapped[1:]]
-    actions = "<BR ALIGN='LEFT'/>".join(lines)
-    rows = [
-        f'<TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">{escape(sync)}</FONT></TD></TR>',
-        f'<TR><TD BGCOLOR="#dbe7f5"><B>{escape(op.code)} — {escape(op.label)}</B></TD></TR>',
-    ]
-    if actions:
-        rows.append(f'<TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">{actions}<BR ALIGN="LEFT"/></FONT></TD></TR>')
-    return '<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4">' + "".join(rows) + "</TABLE>>"
+    title = "<BR/>".join(escape(x) for x in textwrap.wrap(op.label, 32))
+    rules = []
+    for i, result in enumerate(op.results):
+        label = "<BR/>".join(escape(x) for x in textwrap.wrap(result.when, 15))
+        rules.append(f'<TD PORT="r{i}">{label}</TD>')
+    return (
+        '<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">'
+        f'<TR><TD COLSPAN="{len(rules)}" BGCOLOR="#dbe7f5"><B>{op.code}<BR/>{title}</B></TD></TR>'
+        + "<TR>"
+        + "".join(rules)
+        + "</TR></TABLE>>"
+    )
 
 
-def mct_to_dot(mct: Mct, process: Process) -> str:
+def mct_to_dot(mct: Mct, process: Process, *, goe: bool = False) -> str:
     events = {e.code: e for e in mct.events}
     used = [c for op in process.operations for c in (*op.sync, *(r.event for r in op.results))]
+    title = ("GOE" if goe else "MCT") + f" — {process.code} {process.label}"
     lines = [
-        f"// {mct.name} — {process.label} — généré par merise, ne pas modifier à la main",
+        f"// {title} — généré par merise",
         "digraph MCT {",
-        "  rankdir=TB; nodesep=0.25; ranksep=0.45;",
-        f'  graph [fontname="{_FONT}", label={_q(f"{mct.name} — {process.code} {process.label}")}, '
-        "labelloc=t, fontsize=16, pad=0.3];",
-        f'  node [fontname="{_FONT}", fontsize=10];',
-        f'  edge [fontname="{_FONT}", fontsize=9];',
+        "  rankdir=TB; nodesep=0.16; ranksep=0.32;",
+        f'  graph [fontname="{_FONT}", label={_q(title)}, labelloc=t, fontsize=15, pad=0.2];',
+        f'  node [fontname="{_FONT}", fontsize=11, margin="0.035,0.02"];',
+        f'  edge [fontname="{_FONT}", fontsize=10, arrowsize=0.7];',
     ]
     for code in dict.fromkeys(used):
         event = events.get(code)
         if event is not None:
-            lines.append(f"  {_node_id('V', code)} [{_EVENT_STYLE[event.kind]}, label={_q(code, event.label)}];")
+            label = _q(code, *textwrap.wrap(event.label, 15 if len(used) >= 9 else 25))
+            lines.append(f"  {_node_id('V', code)} [{_EVENT_STYLE[event.kind]}, label={label}];")
     for op in process.operations:
-        lines.append(f"  {_node_id('O', op.code)} [shape=plaintext, label={_operation_label(op)}];")
-        lines += [f"  {_node_id('V', c)} -> {_node_id('O', op.code)};" for c in op.sync if c in events]
-        for r in op.results:
-            if r.event in events:
-                label = "" if r.when == "toujours" else f", label={_q(r.when)}"
-                lines.append(f"  {_node_id('O', op.code)} -> {_node_id('V', r.event)} [style=bold{label}];")
+        node = _node_id("O", op.code)
+        if goe:
+            lines.append(f"  {node} [shape=point, width=0.06];")
+        else:
+            lines.append(f"  {node} [shape=plain, label={_operation_label(op)}];")
+        entry = node
+        if len(op.sync) > 1 or op.condition:
+            entry = _node_id("S", op.code)
+            parts = [op.logic.value] if len(op.sync) > 1 else []
+            parts.extend(textwrap.wrap(op.condition or "", 23))
+            lines.append(f"  {entry} [shape=invhouse, label={_q(*parts)}, fontsize=10];")
+            lines.append(f"  {entry} -> {node} [arrowhead=none];")
+        for c in op.sync:
+            if c in events:
+                action = f" [label={_q(op.code, *textwrap.wrap(op.label, 18))}]" if goe and c == op.sync[0] else ""
+                lines.append(f"  {_node_id('V', c)} -> {entry}{action};")
+        for i, result in enumerate(op.results):
+            if result.event in events:
+                start = node if goe else f"{node}:r{i}:s"
+                when = f" [label={_q(*textwrap.wrap(result.when, 17))}]" if goe and result.when != "toujours" else ""
+                lines.append(f"  {start} -> {_node_id('V', result.event)}{when};")
     lines.append("}")
     return "\n".join(lines) + "\n"
 
@@ -96,17 +107,22 @@ def mot_to_dot(mot: Mot) -> str:
     ]
     for post in mot.posts:
         lines.append(f"  subgraph cluster_{post.code} {{")
-        lines.append(f'    label={_q(post.label)}; style=rounded; color="#335c99";')
+        lines.append('    label=""; style=rounded; color="#335c99";')
         for ph in mot.phases:
             if ph.post == post.code:
-                label = _q(f"{ph.code} — {ph.label}", f"{ph.nature.value} · {ph.moment}")
+                label = _q(post.label, f"{ph.code} — {ph.label}", f"{ph.nature.value} · {ph.moment}")
                 lines.append(
                     f'    {_node_id("P", ph.code)} [label={label}, fillcolor="{_NATURE_FILL[ph.nature.value]}"];'
                 )
         lines.append("  }")
     for before, after in zip(mot.phases, mot.phases[1:], strict=False):
+        if before.terminal or before.branches:
+            continue
         lines.append(f"  {_node_id('P', before.code)} -> {_node_id('P', after.code)};")
     for ph in mot.phases:
+        for link in ph.branches:
+            path = f"{_node_id('P', ph.code)} -> {_node_id('P', link.event)}"
+            lines.append(f"  {path} [label={_q(link.when)}];")
         for loop in ph.returns:
             back = f"{_node_id('P', ph.code)} -> {_node_id('P', loop.event)}"
             lines.append(f"  {back} [style=dashed, label={_q(loop.when)}];")
@@ -142,6 +158,8 @@ def mot_markdown(mot: Mot, mct: Mct) -> str:
         )
         parts.append(f"- **Entrées** : {' ; '.join(ph.inputs) or '—'}\n")
         parts.append(f"- **Sorties** : {' ; '.join(ph.outputs) or '—'}\n")
+        for route in (*ph.branches, *ph.returns):
+            parts.append(f"- **Suite** : {route.event} si {route.when}\n")
         parts += [f"  1. {t}\n" if i == 0 else f"  {i + 1}. {t}\n" for i, t in enumerate(ph.tasks)]
     return "".join(parts)
 
@@ -191,5 +209,4 @@ def validation_markdown(study: Study, mcd: Mcd, mct: Mct, mot: Mot | None) -> st
     ]
     parts.append("\n## Contrôles\n\n")
     parts.append(table_md(["Contrôle", "Résultat"], [[label, "✔" if ok else "✘"] for label, ok in checks]))
-    parts.append(f"\nLettres utilisées : {', '.join(CRUD)}.\n")
     return "".join(parts)

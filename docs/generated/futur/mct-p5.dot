@@ -1,12 +1,19 @@
-// MCT — solution future — Pilotage et consultation — généré par merise, ne pas modifier à la main
+// MCT — P5 Pilotage et consultation — généré par merise
 digraph MCT {
-  rankdir=TB; nodesep=0.25; ranksep=0.45;
-  graph [fontname="Arial", label="MCT — solution future — P5 Pilotage et consultation", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Arial", fontsize=10];
-  edge [fontname="Arial", fontsize=9];
-  "V:E51" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E51\nDemande de statistiques ou de consultation"];
-  "V:R51" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R51\nStatistiques ou fiche consultée"];
-  "O:OP51" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E51</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP51 — Produire statistiques et consultations</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Classer les commandes par territoire,<BR ALIGN='LEFT'/>   vendeur et modèle (semaine, mois)<BR ALIGN='LEFT'/>• Rechercher et afficher une fiche client<BR ALIGN='LEFT'/>   limitée aux territoires du demandeur<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  rankdir=TB; nodesep=0.16; ranksep=0.32;
+  graph [fontname="Arial", label="MCT — P5 Pilotage et consultation", labelloc=t, fontsize=15, pad=0.2];
+  node [fontname="Arial", fontsize=11, margin="0.035,0.02"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  "V:E51" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E51\nDemande de consultation"];
+  "V:R51" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R51\nFiche consultée"];
+  "V:R53" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R53\nConsultation refusée"];
+  "V:E52" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E52\nFin de semaine ou de mois"];
+  "V:R52" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R52\nÉtat des commandes par\npériode (doc. 3)"];
+  "O:OP51" [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD COLSPAN="2" BGCOLOR="#dbe7f5"><B>OP51<BR/>Consulter une fiche</B></TD></TR><TR><TD PORT="r0">accès autorisé</TD><TD PORT="r1">hors périmètre</TD></TR></TABLE>>];
   "V:E51" -> "O:OP51";
-  "O:OP51" -> "V:R51" [style=bold];
+  "O:OP51":r0:s -> "V:R51";
+  "O:OP51":r1:s -> "V:R53";
+  "O:OP52" [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD COLSPAN="1" BGCOLOR="#dbe7f5"><B>OP52<BR/>Établir les statistiques</B></TD></TR><TR><TD PORT="r0">toujours</TD></TR></TABLE>>];
+  "V:E52" -> "O:OP52";
+  "O:OP52":r0:s -> "V:R52";
 }

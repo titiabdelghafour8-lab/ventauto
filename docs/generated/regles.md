@@ -30,7 +30,7 @@
 | RG24 | Le vendeur peut prendre un rendez-vous préalable (notamment pour les sociétés) ou visiter directement le client. | Organisation | §3.2 |  |
 | RG25 | Une commande porte sur un seul véhicule d'un modèle donné, avec une couleur extérieure et une couleur intérieure. | Données | §3.3, doc. 6 | actuel:COMMANDE, actuel:PORTER_SUR, actuel:TEINTE_EXTERIEURE, actuel:TEINTE_INTERIEURE, actuel:CI02, futur:COMMANDE, futur:PORTER_SUR, futur:TEINTE_EXTERIEURE, futur:TEINTE_INTERIEURE, futur:CI02 |
 | RG26 | Ventauto distribue les véhicules de plusieurs constructeurs étrangers ; chaque modèle est celui d'un constructeur. | Données | §1 | actuel:CONSTRUCTEUR, actuel:FABRIQUER, futur:CONSTRUCTEUR, futur:FABRIQUER |
-| RG27 | Le vendeur saisit ses rapports de visite et ses frais au plus tard le jour ouvré suivant la visite ; le chef de territoire les valide. | Traitements | L6 O-1 |  |
+| RG27 | Le vendeur saisit ensemble les rapports et les frais chaque semaine. Le chef les contrôle. Pour une commande ferme, la référence de visite est ouverte dès la signature. | Traitements | L6 O-1 |  |
 | RG28 | Une note de frais est établie par vendeur et par semaine ; chaque ligne a une nature (déplacement ou restaurant), un montant et l'indication d'un justificatif, et peut se rattacher à un rapport de visite. | Données | L6 G-1 | futur:NOTE_FRAIS, futur:LIGNE_FRAIS, futur:DECLARER, futur:NOTE_DE_LA_SEMAINE, futur:COMPOSER, futur:JUSTIFIER, futur:CI10, futur:total_restaurant_note |
 | RG29 | Le total des frais de restaurant d'une note de frais hebdomadaire ne peut dépasser 750 DH. | Traitements | L6 G-1, RG18 | futur:CI11 |
 | RG30 | Une commande passe par les états saisie, validée, transmise, livrée, facturée ; elle peut être annulée tant qu'elle n'a pas été transmise au constructeur. | Données | L6 G-2 | futur:COMMANDE, futur:CI08 |
@@ -41,6 +41,6 @@
 | RG35 | Chaque confirmation de commande envoyée au client est tracée (date, canal, statut). | Données | L6 G-6, besoin 5 | futur:CONFIRMATION, futur:CONFIRMER |
 | RG36 | Les rendez-vous pris par un vendeur avec un client sont enregistrés ; une visite peut honorer un rendez-vous. | Données | L6 G-7, RG24 | futur:RENDEZ_VOUS, futur:PRENDRE_RDV, futur:RDV_AVEC, futur:HONORER, futur:CI14 |
 | RG37 | Les territoires sont regroupés en régions (Casablanca-Settat, puis Rabat-Salé-Kénitra et Marrakech-Safi). | Données | L6 G-8, §2 | futur:REGION, futur:APPARTENIR |
-| RG38 | Le consentement du prospect à être démarché est enregistré avec sa date ; un prospect sans contact pendant la durée de conservation est anonymisé. | Données | L6 G-9, loi 09-08 | futur:CLIENT_PROSPECT, futur:score_prospect |
-| RG39 | Chaque semaine, le système propose au chef de territoire, par vendeur, les prospects classés par un score de priorité explicable ; le chef présélectionne la liste. | Traitements | L6 O-3, besoin 1 |  |
+| RG38 | Une fiche client est consultable par le chef responsable du territoire auquel elle est rattachée. | Données | L6 G-9, besoin 10 | futur:CLIENT_PROSPECT |
+| RG39 | Le chef présélectionne les clients et prospects de son territoire. Le système édite chaque semaine une liste par vendeur. | Traitements | L6 O-3, besoin 1 |  |
 | RG40 | Les échéances des visites après-vente sont calculées à la livraison ; une visite non réalisée à échéance reste due et est signalée. | Traitements | L6 G-10, besoin 2 |  |

@@ -1,0 +1,12 @@
+digraph DFD {
+ graph [rankdir=TB,nodesep=1,ranksep=0.55,pad=0.2]
+ node [shape=box,fontname="Arial",fontsize=14,style=filled,fillcolor="#eeeeee"]
+ edge [fontname="Arial",fontsize=12,arrowsize=0.8]
+ CLIENT
+ V [shape=ellipse,fillcolor="#dbe7f5",label="VENTAUTO\nGestion commerciale"]
+ CONSTRUCTEUR
+ CLIENT -> V [label="3  Réponse à la visite\nBon signé si commande"]
+ V -> CLIENT [label="2  Rendez-vous ou visite\n4  Récapitulatif signé\n9  Confirmation\n12  Livraison et facture\n16  Visite après-vente"]
+ V -> CONSTRUCTEUR [label="10  Relevé de commandes"]
+ CONSTRUCTEUR -> V [label="11  Avis d’expédition"]
+}

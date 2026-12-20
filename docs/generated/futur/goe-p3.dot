@@ -1,0 +1,16 @@
+// GOE — P3 Après-vente — généré par merise
+digraph MCT {
+  rankdir=TB; nodesep=0.16; ranksep=0.32;
+  graph [fontname="Arial", label="GOE — P3 Après-vente", labelloc=t, fontsize=15, pad=0.2];
+  node [fontname="Arial", fontsize=11, margin="0.035,0.02"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  "V:E31" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E31\nDébut de mois"];
+  "V:R31" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R31\nListes mensuelles de\nvisites après-vente (doc.\n2)"];
+  "V:R32" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R32\nÉtat mensuel de suivi\naprès-vente"];
+  "O:OP31" [shape=point, width=0.06];
+  "V:E31" -> "O:OP31" [label="OP31\nPlanifier les\nvisites après-\nvente"];
+  "O:OP31" -> "V:R31";
+  "O:OP32" [shape=point, width=0.06];
+  "V:E31" -> "O:OP32" [label="OP32\nÉditer le suivi\naprès-vente"];
+  "O:OP32" -> "V:R32";
+}

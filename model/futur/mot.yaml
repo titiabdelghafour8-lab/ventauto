@@ -16,7 +16,7 @@ phases:
     operations: [OP21]
     inputs: [Bon de commande signé par le client]
     tasks:
-      - Rattacher la commande au rapport de visite (résultat C)
+      - Ouvrir ou retrouver le rapport minimal de résultat C et y rattacher le bon
       - Choisir modèle, couleurs et options parmi ceux proposés pour le modèle
       - Saisir remise ou reprise, acompte, mode de paiement, date de livraison prévue
       - Vérifier les totaux calculés, faire signer, remettre le récapitulatif au client
@@ -26,23 +26,25 @@ phases:
     post: CHEF
     nature: conversationnel
     moment: Le jour même
-    operations: [OP22]
+    operations: [OP21]
     inputs: [Commande saisie]
     tasks:
       - Vérifier la cohérence avec le rapport de visite et le client
       - Contrôler remise et reprise
       - Valider, ou renvoyer au vendeur avec un motif
     outputs: [Commande validée, Commande à corriger]
+    branches: [{phase: PH3, when: validation}, {phase: PH4, when: validation et échéance du lot}]
     returns: [{phase: PH1, when: commande à corriger}]
   - code: PH3
     label: Confirmer au client
     post: SYSTEME
     nature: automatique
     moment: À la validation
-    operations: [OP23]
+    operations: [OP21]
     inputs: [Commande validée]
     tasks: [Produire le récapitulatif PDF, Envoyer courriel ou SMS, Tracer l'envoi et signaler les échecs]
-    outputs: [Confirmation envoyée]
+    outputs: [Confirmation envoyée ou échec signalé]
+    terminal: true
   - code: PH4
     label: Préparer les relevés
     post: SYSTEME
@@ -50,7 +52,7 @@ phases:
     moment: Lundi et jeudi, 8 h
     operations: [OP24]
     inputs: [Commandes validées non transmises]
-    tasks: [Regrouper les commandes par constructeur, Produire un relevé par constructeur]
+    tasks: [Regrouper les commandes par constructeur, Produire un relevé par constructeur, Préparer les bases de facturation]
     outputs: [Relevés prêts]
   - code: PH5
     label: Vérifier et envoyer les relevés
@@ -61,6 +63,7 @@ phases:
     inputs: [Relevés prêts]
     tasks: [Vérifier chaque relevé, Envoyer au constructeur, Les commandes passent à l'état transmise]
     outputs: [Relevés envoyés, Échéancier à jour]
+    branches: [{phase: PH6, when: remise effective}]
   - code: PH6
     label: Enregistrer la livraison
     post: VENTE
@@ -68,7 +71,7 @@ phases:
     moment: À la remise du véhicule
     operations: [OP25]
     inputs: [Véhicule livré au client]
-    tasks: [Saisir la date de livraison effective, Encaisser le solde (trésorerie, hors domaine)]
+    tasks: [Saisir la date de livraison effective, "Encaisser le solde (trésorerie, hors domaine)"]
     outputs: [Commande livrée]
   - code: PH7
     label: Facturer et planifier l'après-vente
@@ -77,5 +80,5 @@ phases:
     moment: À la livraison
     operations: [OP25]
     inputs: [Commande livrée]
-    tasks: [Émettre la facture numérotée (HT, TVA, TTC), Calculer les échéances à 3 mois et 3 ans]
+    tasks: ["Émettre la facture numérotée (HT, TVA, TTC)", Calculer les échéances à 3 mois et 3 ans]
     outputs: [Facture émise, Échéances après-vente]

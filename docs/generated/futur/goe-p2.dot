@@ -1,0 +1,34 @@
+// GOE — P2 Vente — généré par merise
+digraph MCT {
+  rankdir=TB; nodesep=0.16; ranksep=0.32;
+  graph [fontname="Arial", label="GOE — P2 Vente", labelloc=t, fontsize=15, pad=0.2];
+  node [fontname="Arial", fontsize=11, margin="0.035,0.02"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  "V:E21" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E21\nBon signé"];
+  "V:R21" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R21\nBon à corriger"];
+  "V:I22" [shape=ellipse, label="I22\nBon validé"];
+  "V:R22" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R22\nConfirmation\nenvoyée"];
+  "V:E22" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E22\nÉchéance du lot"];
+  "V:R23" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R23\nRelevé envoyé"];
+  "V:I23" [shape=ellipse, label="I23\nBon transmis"];
+  "V:E23" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E23\nVéhicule livré"];
+  "V:R24" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R24\nFacture émise"];
+  "O:OP21" [shape=point, width=0.06];
+  "V:E21" -> "O:OP21" [label="OP21\nTraiter la\ncommande ferme"];
+  "O:OP21" -> "V:R21" [label="non conforme"];
+  "O:OP21" -> "V:I22" [label="conforme"];
+  "O:OP21" -> "V:R22" [label="conforme et envoi\nréussi"];
+  "O:OP24" [shape=point, width=0.06];
+  "S:OP24" [shape=invhouse, label="ET\nbons en attente", fontsize=10];
+  "S:OP24" -> "O:OP24" [arrowhead=none];
+  "V:I22" -> "S:OP24" [label="OP24\nÉtablir les\nrelevés de\ncommandes"];
+  "V:E22" -> "S:OP24";
+  "O:OP24" -> "V:R23";
+  "O:OP24" -> "V:I23";
+  "O:OP25" [shape=point, width=0.06];
+  "S:OP25" [shape=invhouse, label="ET\nmême commande", fontsize=10];
+  "S:OP25" -> "O:OP25" [arrowhead=none];
+  "V:I23" -> "S:OP25" [label="OP25\nEnregistrer la\nlivraison et\nfacturer"];
+  "V:E23" -> "S:OP25";
+  "O:OP25" -> "V:R24";
+}

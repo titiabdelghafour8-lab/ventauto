@@ -1,23 +1,14 @@
 # L4 — Modèle conceptuel des données de la situation actuelle
 
-Source unique : [`model/actuel/mcd.yaml`](../../model/actuel/mcd.yaml). Le diagramme, le
-[dictionnaire des données](../generated/actuel/mcd.md), les [règles de gestion](../generated/regles.md)
-et les [hypothèses](../generated/hypotheses.md) en sont générés ; leur cohérence est vérifiée
-automatiquement (identifiants, unicité des propriétés, cardinalités, références aux règles).
+Deux vues présentent l’organisation commerciale et la prise de commande. Une entité en pointillés sert de repère entre les vues. Le [schéma complet](annexe-mcd-complets.md) et le [dictionnaire](../generated/actuel/mcd.md) figurent en annexe.
 
-Pour rester lisible, le MCD est présenté en **deux vues** par domaine. Une entité d'une autre
-vue, utile pour comprendre une association, apparaît en pointillés gris (entité de contexte). Le
-**MCD complet**, figure d'ensemble, est en [annexe](annexe-mcd-complets.md).
+**XT signifie exclusion et totalité.** Le X interdit de cumuler les deux statuts. Le T impose de choisir l’un des deux. Chaque vendeur est donc soit salarié, soit indépendant multicarte, conformément au §2 de l’énoncé.
 
-![MCD — organisation commerciale et prospection](../diagrams/actuel-mcd-organisation-prospection.svg)
+![MCD — organisation commerciale et prospection (XT : un seul statut par vendeur)](../diagrams/actuel-mcd-organisation-prospection.svg)
 
 ![MCD — commandes, catalogue et constructeurs](../diagrams/actuel-mcd-commande-catalogue.svg)
 
-**Notation** : entités en rectangles (identifiant souligné), associations en ellipses,
-cardinalités `min,max` près de l'entité concernée, `(R)` pour l'identification relative, triangle
-`XT` pour une spécialisation avec partition. Les contraintes inter-associations (inclusion, CIF)
-sont présentées dans le tableau du §4.4 plutôt que sur le schéma, dont elles brouillaient la
-lecture.
+**Lecture du MCD.** Un rectangle représente une entité et le soulignement indique son identifiant. L’ellipse nomme l’association. Les cardinalités se lisent du côté de chaque entité. La mention (R) indique une identification relative. La flèche désigne la cible d’une dépendance fonctionnelle. Les contraintes qui portent sur plusieurs associations figurent au §4.4.
 
 ## 4.1 Démarche
 
@@ -30,7 +21,7 @@ lecture.
 4. **Associations et cardinalités** justifiées par une règle de gestion (RG) ou, à défaut,
    par une hypothèse complémentaire (H).
 5. **Contraintes d'intégrité** non exprimables par les cardinalités.
-6. **Validation automatique** du modèle (outil `merise`, intégration continue).
+6. Vérification des identifiants, des propriétés et des cardinalités par rapport aux règles de gestion.
 
 ## 4.2 Dictionnaire brut et épuration
 
@@ -91,15 +82,11 @@ facture, constructeur.
 | FACTURER | FACTURE 1,1 — COMMANDE 0,1 | Une facture par commande livrée (H15). |
 | SUIVI_APRES_VENTE | RAPPORT_VISITE 0,1 — COMMANDE 0,n | Une visite après-vente porte sur un véhicule vendu ; au plus deux par commande (H13, CI07). |
 
-**Spécialisation** : VENDEUR → VENDEUR_SALARIE / VENDEUR_INDEPENDANT avec **partition (XT)** :
-tout vendeur est soit salarié, soit indépendant, jamais les deux (RG05). Les sous-types portent
-les propriétés propres (CNSS et date d'embauche ; ICE et date de contrat) et justifient des
-règles de paie différentes (RG06, RG07).
+Le numéro du vendeur est commun aux deux sous-types. Le salarié porte un numéro CNSS et une date d’embauche. L’indépendant porte un ICE et une date de début de contrat (RG05 à RG07).
 
 ## 4.4 Contraintes d'intégrité
 
-Le détail est généré dans le [dictionnaire](../generated/actuel/mcd.md#contraintes-dintégrité).
-Les plus structurantes :
+Les cardinalités ne suffisent pas à vérifier qu’une commande est réalisable. Un bon peut, par exemple, désigner une option existante qui ne convient pas au modèle choisi. Les contraintes suivantes complètent le schéma. Le [dictionnaire](../generated/actuel/mcd.md#contraintes-dintégrité) les rattache aux associations concernées.
 
 - **CI01 (inclusion)** — les options d'une commande appartiennent au modèle commandé.
 - **CI02 (inclusion)** — les couleurs de la commande sont proposées pour ce modèle et du bon type.

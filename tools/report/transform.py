@@ -124,8 +124,13 @@ def size_attribute(png: Path) -> str:
             width, height = im.size
     except OSError:
         return "width=100%"
+    # Keep short process diagrams upright and near their native print size (160 dpi).
+    if png.stem.startswith(("futur-goe-p", "futur-mct-p")) and png.stem[-1] in "3456":
+        return f"width={min(16.3, width * 2.54 / 160, 15 * width / height):.2f}cm"
     if height / width > PAGE_H_CM / PAGE_W_CM:
         return f"height={PAGE_H_CM:.0f}cm"
+    if png.stem.startswith(("futur-mct-", "futur-goe-")):
+        return "width=16.3cm"
     return "width=100%"
 
 

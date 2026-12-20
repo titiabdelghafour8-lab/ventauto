@@ -1,17 +1,12 @@
-// MCT — solution future — Référentiels et conformité — généré par merise, ne pas modifier à la main
+// MCT — P6 Gestion des référentiels — généré par merise
 digraph MCT {
-  rankdir=TB; nodesep=0.25; ranksep=0.45;
-  graph [fontname="Arial", label="MCT — solution future — P6 Référentiels et conformité", labelloc=t, fontsize=16, pad=0.3];
-  node [fontname="Arial", fontsize=10];
-  edge [fontname="Arial", fontsize=9];
-  "V:E61" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E61\nÉvolution de l'organisation ou du catalogue"];
-  "V:R61" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R61\nRéférentiels à jour"];
-  "V:E62" [shape=ellipse, style="filled,dashed", fillcolor="#fdf3d8", label="E62\nÉchéance annuelle de conservation"];
-  "V:R62" [shape=box, style="rounded,filled", fillcolor="#dbe7f5", label="R62\nProspects inactifs anonymisés"];
-  "O:OP61" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E61</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP61 — Mettre à jour les référentiels</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Créer ou modifier régions, territoires,<BR ALIGN='LEFT'/>   chefs, vendeurs et affectations<BR ALIGN='LEFT'/>• Mettre à jour constructeurs, modèles,<BR ALIGN='LEFT'/>   options, couleurs et SMIG<BR ALIGN='LEFT'/>• Importer de nouveaux prospects<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
+  rankdir=TB; nodesep=0.16; ranksep=0.32;
+  graph [fontname="Arial", label="MCT — P6 Gestion des référentiels", labelloc=t, fontsize=15, pad=0.2];
+  node [fontname="Arial", fontsize=11, margin="0.035,0.02"];
+  edge [fontname="Arial", fontsize=10, arrowsize=0.7];
+  "V:E61" [shape=ellipse, style=filled, fillcolor="#eeeeee", label="E61\nÉvolution de\nl'organisation ou du\ncatalogue"];
+  "V:R61" [shape=ellipse, style=filled, fillcolor="#dbe7f5", label="R61\nRéférentiels à jour"];
+  "O:OP61" [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD COLSPAN="1" BGCOLOR="#dbe7f5"><B>OP61<BR/>Mettre à jour les référentiels</B></TD></TR><TR><TD PORT="r0">toujours</TD></TR></TABLE>>];
   "V:E61" -> "O:OP61";
-  "O:OP61" -> "V:R61" [style=bold];
-  "O:OP62" [shape=plaintext, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4"><TR><TD BGCOLOR="#eeeeee"><FONT POINT-SIZE="9">E62</FONT></TD></TR><TR><TD BGCOLOR="#dbe7f5"><B>OP62 — Anonymiser les prospects inactifs</B></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="9">• Repérer les prospects sans contact depuis<BR ALIGN='LEFT'/>   la durée de conservation<BR ALIGN='LEFT'/>• Anonymiser leurs données<BR ALIGN="LEFT"/></FONT></TD></TR></TABLE>>];
-  "V:E62" -> "O:OP62";
-  "O:OP62" -> "V:R62" [style=bold];
+  "O:OP61":r0:s -> "V:R61";
 }

@@ -13,7 +13,7 @@ Notation : clé primaire en **gras**, clé étrangère préfixée par `#`. 26 ta
 - **VENDEUR_SALARIE** (**#num_vendeur**, num_cnss, date_embauche)
 - **VENDEUR_INDEPENDANT** (**#num_vendeur**, ice_independant, date_debut_contrat)
 - **AFFECTATION** (**num_affectation**, date_debut_affectation, date_fin_affectation, #num_vendeur, #code_territoire)
-- **CLIENT_PROSPECT** (**num_client**, civilite, nom_client, prenom_client, type_client, profession, adresse_client, ville_client, tel_client, email_client, consentement_prospection, date_consentement, date_creation_client, #code_territoire, #num_vendeur)
+- **CLIENT_PROSPECT** (**num_client**, civilite, nom_client, prenom_client, type_client, profession, adresse_client, ville_client, tel_client, email_client, date_creation_client, #code_territoire, #num_vendeur)
 - **SEMAINE** (**date_lundi**)
 - **RENDEZ_VOUS** (**num_rdv**, date_rdv, heure_rdv, objet_rdv, #num_vendeur, #num_client)
 - **RAPPORT_VISITE** (**num_rapport**, date_visite, type_visite, resultat_visite, commentaire_visite, date_saisie_rapport, date_validation_rapport, #num_rdv, #num_vendeur, #num_client, #num_commande)
@@ -29,7 +29,7 @@ Notation : clé primaire en **gras**, clé étrangère préfixée par `#`. 26 ta
 - **FACTURE** (**num_facture**, date_facture, montant_ht, taux_tva, montant_tva, montant_ttc, #num_commande)
 - **SMIG** (**date_effet_smig**, montant_smig_mensuel)
 - **BULLETIN_PAIE** (**num_bulletin**, mois_paie, taux_commission_applique, ca_realise, montant_commission, montant_frais_rembourses, date_cloture, #num_vendeur, #date_effet_smig)
-- **PROGRAMMER** (#num_vendeur, **#num_client**, **#date_lundi**, score_priorite)
+- **PROGRAMMER** (#num_vendeur, **#num_client**, **#date_lundi**)
 - **PROPOSER_COULEUR** (**#code_modele**, **#code_couleur**)
 - **COMPORTER** (**#num_commande**, **#code_modele**, **#num_option**, prix_option_applique)
 
@@ -118,7 +118,7 @@ _Origine : entité._
 _Origine : entité._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|--------------------------|-----------------------------|---|--------------------------|------|------------------------|
+|----------------------|-----------------------------|---|--------------------------|------|----------------------|
 | `num_client` | Entier | ✔ |  | ✔ | num_client |
 | `civilite` | Énuméré{M, MME, MLLE} |  |  |  | civilite |
 | `nom_client` | Texte(100) |  |  | ✔ | nom_client |
@@ -129,8 +129,6 @@ _Origine : entité._
 | `ville_client` | Texte(60) |  |  | ✔ | ville_client |
 | `tel_client` | Texte(20) |  |  |  | tel_client |
 | `email_client` | Texte(100) |  |  |  | email_client |
-| `consentement_prospection` | Booléen |  |  | ✔ | consentement_prospection |
-| `date_consentement` | Date |  |  |  | date_consentement |
 | `date_creation_client` | Date |  |  | ✔ | date_creation_client |
 | `code_territoire` | Texte(10) |  | TERRITOIRE.code_territoire | ✔ | RATTACHER → TERRITOIRE |
 | `num_vendeur` | Entier |  | VENDEUR.num_vendeur |  | SUIVRE → VENDEUR |
@@ -342,11 +340,10 @@ _Origine : entité._
 _Origine : association._
 
 | Colonne | Type | PK | FK → | Oblig. | Origine |
-|----------------|------------|---|--------------------------|------|----------------------------|
+|-------------|------|---|--------------------------|------|----------------------------|
 | `num_vendeur` | Entier |  | VENDEUR.num_vendeur | ✔ | PROGRAMMER → VENDEUR |
 | `num_client` | Entier | ✔ | CLIENT_PROSPECT.num_client | ✔ | PROGRAMMER → CLIENT_PROSPECT |
 | `date_lundi` | Date | ✔ | SEMAINE.date_lundi | ✔ | PROGRAMMER → SEMAINE |
-| `score_priorite` | Décimal(5,2) |  |  |  | score_priorite |
 
 ### PROPOSER_COULEUR
 

@@ -1,10 +1,6 @@
 # L12 — Validation données-traitements
 
-La validation vérifie que le **MCD** (L8), le **MCT** (L10) et le **MOT** (L11) sont cohérents entre
-eux. Chaque opération du MCT déclare les objets du MCD qu'elle **crée (C)**, **lit (R)**, **modifie (U)**
-ou **supprime (D)** ; l'outil du projet en déduit la matrice et exécute les contrôles à chaque
-modification (intégration continue). La matrice complète est dans la
-[validation générée](../generated/futur/validation.md), reproduite en annexe.
+La [matrice en annexe](../generated/futur/validation.md) croise les opérations du MCT avec les objets du MCD. C indique une création, R une lecture, U une modification et D une suppression. Le MOT attribue les opérations de vente aux postes concernés.
 
 ## 12.1 Contrôles et résultats
 
@@ -15,20 +11,28 @@ modification (intégration continue). La matrice complète est dans la
 | Chaque règle de traitement est prise en compte | Les 10 règles de traitement (énoncé et L6) sont portées par au moins une opération | ✔ |
 | Chaque événement interne est produit et utilisé | Aucun maillon manquant dans l'enchaînement des opérations | ✔ |
 | Chaque opération de VENTE est réalisée par une phase | Le MOT couvre tout le processus P2 | ✔ |
-| Aucune erreur de cohérence | Codes inconnus, postes inconnus, doublons | ✔ |
+| Références entre modèles | Chaque code d’opération et de poste renvoie à un élément défini une seule fois | ✔ |
 
-Ces contrôles ne sont pas déclaratifs : ils sont **exécutés** sur les fichiers du modèle et bloquent
-toute modification qui les ferait échouer.
 
 ## 12.2 Lecture de la matrice
 
 - **COMMANDE** est créée par OP21, lue par la prospection (historique d'achat), modifiée par la
-  validation (OP22), la transmission (OP24) et la livraison (OP25) : son cycle de vie (RG30) est
+  validation (OP21), la transmission (OP24) et la livraison (OP25) : son cycle de vie (RG30) est
   entièrement couvert.
-- **NOTE_FRAIS** est créée lors de la saisie des visites (OP13), validée en OP14 puis marquée
+- **NOTE_FRAIS** est créée lors de la saisie des visites (OP13), validée dans cette même opération puis marquée
   remboursée à la clôture de la paie (OP41).
 - **Les référentiels** (régions, territoires, vendeurs, catalogue, SMIG) sont créés par une seule
   opération d'administration (OP61), ce qui en fait un point de contrôle unique.
-- **Aucune suppression (D)** de données métier : les commandes sont annulées (état) et les prospects
-  anonymisés (RG38), ce qui préserve l'historique et les statistiques. Seule la gamme de couleurs
-  d'un modèle peut être réduite (PROPOSER_COULEUR).
+- **Consultation du fichier.** OP51 rapproche le territoire de la fiche et les territoires du chef (RG38). Si le client se trouve hors du périmètre, la réponse R53 ne contient aucune donnée personnelle.
+
+## 12.3 Contrôles métier sur la procédure VENTE
+
+| Cas examiné | Données et phases concernées | Résultat attendu |
+|---|---|---|
+| Bon signé avant la clôture hebdomadaire | OP21, PH1 puis OP13 | Le rapport C est ouvert une seule fois. La saisie des frais retrouve le même numéro. |
+| Option d’un autre modèle | OP21, PH1 et PH2, CI01 | Retour au vendeur. Le bon ne rejoint aucun relevé. |
+| Notification en échec | OP21, PH3, CONFIRMATION | La tentative reste tracée. La commande validée reste admissible en PH4. |
+| Relance du lot constructeur | OP24, PH4 et PH5, CI03 | Une commande transmise ne figure pas une seconde fois sur un relevé. |
+| Remise reportée | OP25, PH6 et PH7, CI08 | La facture définitive et les échéances attendent la date réelle. |
+
+Ces scénarios vérifient la logique du modèle sur papier. Les essais d’exécution sur la base relèvent de l’étape 2.

@@ -202,10 +202,14 @@ def test_mct_rendering(treatments: Callable[..., Study]) -> None:
     dot = mct_to_dot(mct, mct.processes[0])
     assert '"V:E1" [shape=ellipse, style=filled' in dot
     assert '"V:E2" [shape=ellipse, style="filled,dashed"' in dot
-    assert '"V:R1" [shape=box' in dot
-    assert "ET (I1, E2) — commande livrée" in dot
-    assert '"O:OP1" -> "V:R2" [style=bold, label="non conforme"]' in dot
-    assert '"O:OP2" -> "V:R1" [style=bold];' in dot
+    assert '"V:R1" [shape=ellipse' in dot
+    assert 'shape=invhouse, label="ET\\ncommande livrée"' in dot
+    assert 'PORT="r1">non conforme' in dot
+    assert '"O:OP1":r1:s -> "V:R2"' in dot
+    assert '"O:OP2":r0:s -> "V:R1"' in dot
+    goe = mct_to_dot(mct, mct.processes[0], goe=True)
+    assert "GOE" in goe
+    assert 'label="non conforme"' in goe
     md = mct_markdown(mct)
     assert "| E2 | Fin de mois | temporel |" in md
     assert "| **OP2** Facturer | I1 ET E2 (commande livrée) |" in md

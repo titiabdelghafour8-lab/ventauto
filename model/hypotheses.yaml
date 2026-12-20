@@ -80,7 +80,7 @@ hypotheses:
     justification: Le relevé sert au constructeur pour l'envoi des véhicules (§3.4).
   - code: H15
     text: Une commande donne lieu à une seule facture, émise à la livraison du véhicule.
-    justification: Une commande porte sur un véhicule ; facturer avant livraison n'est pas l'usage.
+    justification: Le §3.4 rattache la préparation aux relevés bihebdomadaires. On distingue cette préparation de l’émission à la remise du véhicule. Cette date reste à confirmer.
   - code: H16
     text: Un modèle est fabriqué par un seul constructeur.
     justification: Les constructeurs sont des marques distinctes (§1).
@@ -119,25 +119,13 @@ hypotheses:
       vise la fidélisation : interdire une commande lors d'une visite après-vente ferait perdre
       l'origine des réachats.
   - code: H24
-    text: >-
-      L'auteur d'une validation (rapport, note de frais, commande) est tracé par le journal d'audit
-      technique ; le MCD ne mémorise que la date de validation.
-    justification: >-
-      Le validateur est toujours le chef du territoire concerné (déductible) ; une association par
-      validation alourdirait le modèle sans information de gestion supplémentaire.
+    text: Le chef du territoire contrôle les rapports et les frais. La date de validation distingue le dossier contrôlé du dossier en attente.
+    justification: La procédure exige un contrôle avant remboursement. Une date permet de vérifier sa réalisation avant la clôture.
   - code: H25
     text: Un rendez-vous est fixé à une date et une heure ; sa durée et son lieu (adresse du client) ne sont pas gérés.
     justification: Le besoin est de planifier les visites, pas de gérer un agenda détaillé.
   - code: H26
     text: >-
-      Le taux de TVA appliqué (20 % pour les véhicules neufs) est mémorisé sur chaque facture avec les
+      Le taux de TVA appliqué est mémorisé sur chaque facture avec les
       montants HT, TVA et TTC.
     justification: Une facture émise ne doit pas changer si le taux légal évolue (RG34).
-  - code: H27
-    text: Le score proposé au moment de la présélection est conservé sur la ligne de programmation.
-    justification: Permet d'expliquer a posteriori pourquoi un prospect a été proposé et d'évaluer le score.
-  - code: H28
-    text: >-
-      La durée de conservation d'un prospect sans contact est fixée à 3 ans (proposition à valider
-      avec la direction et la CNDP).
-    justification: La loi 09-08 impose une durée limitée et proportionnée à la finalité ; 3 ans couvre le cycle de visite (≈ 2 ans, L2).

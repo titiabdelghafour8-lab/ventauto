@@ -102,9 +102,15 @@ def pinned_mcd_to_dot(mcd: Mcd, layout: Layout, view: McdView | None = None) -> 
         )
         for i, role in enumerate(a.roles):
             card = f"{role.card}{' (R)' if role.identifying else ''}"
+            # From a single-valued role towards the determined entity.
+            arrow = ""
+            if a.arity == 2:
+                source = a.roles[1 - i].card
+                if source.max == 1 and (role.card.max is None or source.min > role.card.min):
+                    arrow = ", dir=forward, arrowsize=0.7"
             lines.append(
                 f"  {_node_id('A', a.code)} -- {_node_id('E', role.entity)} "
-                f"[headlabel={_q(card)}, id={_q(f'{a.code}.{i}')}];"
+                f"[headlabel={_q(card)}, id={_q(f'{a.code}.{i}')}{arrow}];"
             )
     for spec in mcd.specializations:
         parent = layout.at(spec.parent)
@@ -197,7 +203,9 @@ def pinned_flows_to_dot(d: FlowDiagram, layout: Layout) -> str:
         point = layout.at(a.code)
         if point is None:
             continue
-        style = f'style="filled,dashed", fillcolor="{_EXTERNAL_FILL}"' if a.kind is ActorKind.EXTERNAL else ""
+        style = (
+            f'shape=box, style="filled,dashed", fillcolor="{_EXTERNAL_FILL}"' if a.kind is ActorKind.EXTERNAL else ""
+        )
         extra = f", {style}" if style else ""
         label = _q(*textwrap.wrap(a.label, ACTOR_WIDTH)) if len(a.label) > ACTOR_WIDTH else _q(a.label)
         lines.append(f"  {_node_id('X', a.code)} [label={label}, {_pos(point, s)}{extra}];")

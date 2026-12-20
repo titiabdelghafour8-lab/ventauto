@@ -2,7 +2,7 @@
 
 # Dictionnaire des données — MCD — solution future
 
-Modèle conceptuel des données actualisé pour le système informatisé (livrable L8). Il reprend le MCD actuel et lève ses limites (L4 §4.7) selon les choix d'orientation (L6) : régions, historique des affectations, notes de frais qualifiées, rendez-vous, cycle de vie et confirmation des commandes, factures et bulletins de paie figés, SMIG daté, consentement des prospects.
+Modèle conceptuel des données actualisé pour le système informatisé (livrable L8). Il reprend le MCD actuel et lève ses limites (L4 §4.7) selon les choix d'orientation (L6) : régions, historique des affectations, notes de frais qualifiées, rendez-vous, cycle de vie et confirmation des commandes, factures et bulletins de paie figés, SMIG daté.
 
 ## Entités (23)
 
@@ -15,7 +15,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 | `VENDEUR_SALARIE` | Vendeur salarié | hérité de `VENDEUR` |  | RG06 |
 | `VENDEUR_INDEPENDANT` | Vendeur indépendant multicarte | hérité de `VENDEUR` |  | RG07 |
 | `AFFECTATION` | Affectation d'un vendeur à un territoire | num_affectation | Période pendant laquelle un vendeur appartient à l'équipe d'un territoire. | RG31 |
-| `CLIENT_PROSPECT` | Client-prospect | num_client |  | RG38, H02, H04, H05, H28 |
+| `CLIENT_PROSPECT` | Client-prospect | num_client |  | RG38, H02, H04, H05 |
 | `SEMAINE` | Semaine | date_lundi |  | H20 |
 | `RENDEZ_VOUS` | Rendez-vous | num_rdv |  | RG36, H25 |
 | `RAPPORT_VISITE` | Rapport de visite | num_rapport |  | RG10, H11, H23, H24 |
@@ -42,7 +42,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 | `SUR_TERRITOIRE` | porte sur le territoire | AFFECTATION (1,1) ; TERRITOIRE (0,n) |  | RG04, RG31 |
 | `RATTACHER` | est rattaché à | CLIENT_PROSPECT (1,1) ; TERRITOIRE (0,n) |  | H02 |
 | `SUIVRE` | est suivi par | CLIENT_PROSPECT (0,1) ; VENDEUR (0,n) |  | H03 |
-| `PROGRAMMER` | est programmé pour visite | VENDEUR (0,n) ; CLIENT_PROSPECT (0,n) ; SEMAINE (0,n) | score_priorite | RG09, H27 |
+| `PROGRAMMER` | est programmé pour visite | VENDEUR (0,n) ; CLIENT_PROSPECT (0,n) ; SEMAINE (0,n) |  | RG09 |
 | `PRENDRE_RDV` | prend | VENDEUR (0,n) ; RENDEZ_VOUS (1,1) |  | RG36 |
 | `RDV_AVEC` | est pris avec | RENDEZ_VOUS (1,1) ; CLIENT_PROSPECT (0,n) |  | RG36 |
 | `HONORER` | honore | RAPPORT_VISITE (0,1) ; RENDEZ_VOUS (0,1) |  | RG36 |
@@ -75,7 +75,7 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 |--------|------------------------------------|----------|------|
 | VENDEUR | VENDEUR_SALARIE, VENDEUR_INDEPENDANT | XT | RG05 |
 
-## Propriétés (106)
+## Propriétés (103)
 
 | Code | Libellé | Type | Porteur | Id. | Oblig. | Remarque |
 |--------------------------|----------------------------------------|----------------------------------------|-------------------|---|------|---------------------------------|
@@ -112,8 +112,6 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 | `ville_client` | Ville | Texte(60) | CLIENT_PROSPECT |  | ✔ |  |
 | `tel_client` | Téléphone | Texte(20) | CLIENT_PROSPECT |  |  |  |
 | `email_client` | Courriel | Texte(100) | CLIENT_PROSPECT |  |  |  |
-| `consentement_prospection` | Consentement au démarchage | Booléen | CLIENT_PROSPECT |  | ✔ |  |
-| `date_consentement` | Date du consentement ou du refus | Date | CLIENT_PROSPECT |  |  |  |
 | `date_creation_client` | Date de création de la fiche | Date | CLIENT_PROSPECT |  | ✔ |  |
 | `date_lundi` | Date du lundi de la semaine | Date | SEMAINE | ✔ | ✔ |  |
 | `num_rdv` | Numéro de rendez-vous | Entier | RENDEZ_VOUS | ✔ | ✔ |  |
@@ -183,7 +181,6 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 | `montant_commission` | Commission (DH) | Décimal(12,2) | BULLETIN_PAIE |  | ✔ |  |
 | `montant_frais_rembourses` | Frais remboursés (DH) | Décimal(10,2) | BULLETIN_PAIE |  | ✔ |  |
 | `date_cloture` | Date de clôture | Date | BULLETIN_PAIE |  | ✔ |  |
-| `score_priorite` | Score proposé lors de la présélection | Décimal(5,2) | PROGRAMMER |  |  |  |
 | `prix_option_applique` | Prix de l'option appliqué (DH) | Décimal(10,2) | COMPORTER |  | ✔ |  |
 
 ## Contraintes d'intégrité
@@ -223,4 +220,3 @@ Modèle conceptuel des données actualisé pour le système informatisé (livrab
 | `fixe_bulletin` | Fixe du bulletin (DH) | montant_smig_mensuel du SMIG appliqué (0 pour un indépendant) | RG06, RG07 |
 | `net_bulletin` | Total versé (DH) | fixe_bulletin + montant_commission + montant_frais_rembourses | RG33 |
 | `territoire_courant_vendeur` | Territoire actuel d'un vendeur | territoire de l'affectation sans date de fin | RG31 |
-| `score_prospect` | Score de priorité d'un prospect | pondération explicable : récence de la dernière visite, dernier résultat (E, R, D favorables), véhicules achetés, type SOCIETE, consentement | RG38 |

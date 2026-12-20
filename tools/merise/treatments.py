@@ -114,6 +114,8 @@ class Phase:
     tasks: tuple[str, ...]
     inputs: tuple[str, ...]
     outputs: tuple[str, ...]
+    branches: tuple[Emission, ...] = ()
+    terminal: bool = False
     returns: tuple[Emission, ...] = ()  # loops back to an earlier phase (``event`` holds the phase code)
 
 
@@ -185,7 +187,20 @@ def _post(n: _Node) -> Post:
 
 
 def _phase(n: _Node) -> Phase:
-    n.only("code", "label", "post", "nature", "moment", "operations", "tasks", "inputs", "outputs", "returns")
+    n.only(
+        "code",
+        "label",
+        "post",
+        "nature",
+        "moment",
+        "operations",
+        "tasks",
+        "inputs",
+        "outputs",
+        "returns",
+        "branches",
+        "terminal",
+    )
     return Phase(
         code=n.str_("code"),
         label=n.str_("label"),
@@ -196,6 +211,8 @@ def _phase(n: _Node) -> Phase:
         tasks=n.codes("tasks"),
         inputs=n.codes("inputs"),
         outputs=n.codes("outputs"),
+        branches=n.items("branches", _return),
+        terminal=n.bool_("terminal"),
         returns=n.items("returns", _return),
     )
 
@@ -282,7 +299,7 @@ def validate_mot(mot: Mot, mct: Mct) -> Iterator[Issue]:
         for code in phase.operations:
             if code not in operations:
                 yield _err("MOT001", where, f"opération inconnue '{code}'")
-        for loop in phase.returns:
+        for loop in (*phase.returns, *phase.branches):
             if loop.event not in {p.code for p in mot.phases}:
                 yield _err("MOT001", where, f"phase de retour inconnue '{loop.event}'")
     process = next((p for p in mct.processes if p.code == mot.process), None)

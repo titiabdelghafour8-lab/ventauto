@@ -36,7 +36,7 @@ Traçabilité directe avec les 10 besoins de l'énoncé (§5) — colonne *Besoi
 
 | ID | Besoin | Exigence | Critères d'acceptation |
 |---|---|---|---|
-| EF-01 | 1 | Le chef de territoire présélectionne des prospects par vendeur et par semaine ; le système édite la **liste hebdomadaire à prospecter** (doc. 1) par territoire et par vendeur. | Liste conforme au doc. 1 ; un prospect ne peut être programmé que pour un vendeur de son territoire ; suggestion triée par score de priorité explicable. |
+| EF-01 | 1 | Le chef de territoire présélectionne des prospects par vendeur et par semaine ; le système édite la **liste hebdomadaire à prospecter** (doc. 1) par territoire et par vendeur. | Liste conforme au doc. 1 ; un prospect ne peut être programmé que pour un vendeur de son territoire ; un seul vendeur par prospect et par semaine. |
 | EF-02 | 2 | Édition automatique mensuelle des **visites après-vente** (doc. 2) : 1re visite ≤ 3 mois après livraison, 2e visite à 3 ans. | Échéances générées à la livraison ; visites non réalisées reportées et signalées ; nombre de visites prévues affiché. |
 | EF-03 | 3 | **Saisie des rapports de visite** (doc. 5) avec mise à jour du fichier client et **saisie des frais** dans la même opération. | Résultat ∈ {C, E, R, N, D} ; dates 1re/dernière visite toujours exactes (calculées) ; plafond restaurant 750 DH/semaine contrôlé. |
 | EF-04 | 4 | **Saisie en temps réel des commandes** (doc. 6) et tenue du carnet de commandes / échéancier de livraison. | Options limitées au modèle ; couleurs proposées pour le modèle ; prix figés à la signature ; totaux, remise, reprise, acompte et solde calculés. |

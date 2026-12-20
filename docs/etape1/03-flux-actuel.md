@@ -1,11 +1,12 @@
 # L3 — Diagramme des flux de la situation actuelle
 
-Conformément à l'énoncé, **CLIENT** et **CONSTRUCTEUR** sont des acteurs **externes** au domaine
-étudié : ils figurent en grisé dans le cadre en pointillés « Acteurs externes », sous le cadre bleu du
-domaine étudié qui regroupe les acteurs internes. Chaque flux est numéroté ;
-leur description complète (émetteur, récepteur, support, fréquence) est générée depuis
-[`model/actuel/flux.yaml`](../../model/actuel/flux.yaml) dans
-[le tableau des flux](../generated/actuel/flux.md).
+Le client et le constructeur sont les deux partenaires externes. Dans le circuit détaillé, le cadre en pointillés les sépare des services internes. Le [tableau des flux](../generated/actuel/flux.md) précise pour chaque échange l’émetteur, le destinataire, le support et la fréquence.
+
+**Vue du domaine.** Les rectangles représentent les partenaires externes. Les flèches indiquent le sens des échanges et reprennent les numéros du circuit détaillé. Le traitement des demandes d’essai et de documentation reste hors périmètre.
+
+![DFD de contexte — flux actuels](../diagrams/dfd-actuel.svg)
+
+**Circuit interne.** La vue suivante décompose le domaine par poste. Les échanges internes servent à décrire l’organisation et ne constituent pas tous des événements du MCT.
 
 ![Diagramme des flux — situation actuelle](../diagrams/actuel-flux.svg)
 

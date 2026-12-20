@@ -6,6 +6,7 @@ import argparse
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -19,11 +20,26 @@ from .transform import TransformError, assemble, orient_for_page, prepare
 def _render_pngs(manifest: Manifest, images: Path) -> None:
     if not manifest.diagrams:
         return
-    args = ["render", *map(str, manifest.diagrams), "-o", str(images), "--formats", "png"]
-    if merise_cli.main(args) != 0:
-        raise TransformError("rendu des diagrammes impossible (Graphviz requis)")
+    # Keep the shared MERISE diagrams intact and typeset report copies in the print palette.
+    with tempfile.TemporaryDirectory() as temp:
+        roots = []
+        for i, source in enumerate(manifest.diagrams):
+            root = Path(temp) / str(i)
+            root.mkdir()
+            roots.append(str(root))
+            for dot in source.rglob("*.dot"):
+                target = root / dot.relative_to(source)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                data = dot.read_text(encoding="utf-8")
+                for old, new in (("#335c99", "#762e3b"), ("#dbe7f5", "#e9e4dc"), ("#fdf3d8", "#f6e7e6")):
+                    data = data.replace(old, new)
+                target.write_text(data, encoding="utf-8")
+        args = ["render", *roots, "-o", str(images), "--formats", "png"]
+        if merise_cli.main(args) != 0:
+            raise TransformError("rendu des diagrammes impossible (Graphviz requis)")
     for png in sorted(images.glob("*.png")):
-        orient_for_page(png)
+        if not png.stem.startswith(("dfd-", "gdf-", "futur-goe-p", "futur-mct-p", "futur-mot")):
+            orient_for_page(png)
 
 
 def source_markdown(manifest: Manifest, images: Path) -> str:

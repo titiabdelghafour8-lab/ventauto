@@ -138,8 +138,8 @@ rules:
     kind: traitement
     source: "L6 O-1"
     text: >-
-      Le vendeur saisit ses rapports de visite et ses frais au plus tard le jour ouvré suivant la
-      visite ; le chef de territoire les valide.
+      Le vendeur saisit ensemble les rapports et les frais chaque semaine. Le chef les contrôle.
+      Pour une commande ferme, la référence de visite est ouverte dès la signature.
   - code: RG28
     kind: donnees
     source: "L6 G-1"
@@ -195,16 +195,12 @@ rules:
     text: Les territoires sont regroupés en régions (Casablanca-Settat, puis Rabat-Salé-Kénitra et Marrakech-Safi).
   - code: RG38
     kind: donnees
-    source: "L6 G-9, loi 09-08"
-    text: >-
-      Le consentement du prospect à être démarché est enregistré avec sa date ; un prospect sans
-      contact pendant la durée de conservation est anonymisé.
+    source: "L6 G-9, besoin 10"
+    text: Une fiche client est consultable par le chef responsable du territoire auquel elle est rattachée.
   - code: RG39
     kind: traitement
     source: "L6 O-3, besoin 1"
-    text: >-
-      Chaque semaine, le système propose au chef de territoire, par vendeur, les prospects classés par
-      un score de priorité explicable ; le chef présélectionne la liste.
+    text: Le chef présélectionne les clients et prospects de son territoire. Le système édite chaque semaine une liste par vendeur.
   - code: RG40
     kind: traitement
     source: "L6 G-10, besoin 2"
